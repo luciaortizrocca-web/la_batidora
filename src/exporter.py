@@ -181,9 +181,8 @@ def export_static_site() -> str:
           a.download = `${cleanName}.ris`;
           document.body.appendChild(a);
           a.click();
-          document.body.removeChild(a);
-          showToast('Descargando archivo RIS para Zotero...');
-          loadPapers();
+          showToast('Guardado en Zotero y archivado de Novedades');
+          changePaperStatus(paperId, 'read');
           return;
         }
       }

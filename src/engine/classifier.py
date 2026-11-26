@@ -8,6 +8,18 @@ import re
 from typing import Dict, List, Tuple, Any
 
 CATEGORIES: Dict[str, Dict[str, Any]] = {
+    "canonicos": {
+        "id": "canonicos",
+        "name": "🏆 Descubrimientos Canónicos",
+        "icon": "award",
+        "badge_bg": "bg-amber-500/10 text-amber-300 border-amber-500/40",
+        "dot_color": "#f59e0b",
+        "description": "Lecturas fundamentales e históricas que todo bioinformático debe conocer",
+        "priority_boost": 1.5,
+        "keywords": [
+            r"\blandmark\b", r"\bclassic\b", r"\bfoundational\b"
+        ]
+    },
     "suelo": {
         "id": "suelo",
         "name": "Suelo & Rizósfera",

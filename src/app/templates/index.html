@@ -624,9 +624,10 @@
     }
 
     // ZOTERO EXPORT FUNCTION
-    function addToZotero(paperId) {
+    async function addToZotero(paperId) {
       localStorage.setItem(`zotero_added_${paperId}`, 'true');
       const url = `/api/papers/${encodeURIComponent(paperId)}/ris`;
+      
       // Trigger download of .ris which opens in Zotero
       const a = document.createElement("a");
       a.href = url;
@@ -635,8 +636,9 @@
       a.click();
       document.body.removeChild(a);
 
-      showToast("Descargando archivo RIS para Zotero...");
-      loadPapers();
+      showToast("Guardado en Zotero y archivado de Novedades");
+      // Mark as read/archived so it disappears from Inbox across all categories
+      await changePaperStatus(paperId, 'read');
     }
 
     // APA CITATION MODAL
