@@ -1,6 +1,7 @@
 """
 Lightweight REST & Web Server for Paper Radar.
-Features: Papers API, APA Citations, RIS for Zotero, Stats, and Pipeline trigger.
+Features: Papers API, APA Citations, Direct Zotero Cloud Sync (Consensus-style),
+COinS for Zotero Connector, and RIS fallback.
 """
 
 import os
@@ -13,9 +14,13 @@ PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(_
 if PROJECT_ROOT not in sys.path:
     sys.path.insert(0, PROJECT_ROOT)
 
-from src.data.database import get_papers, update_paper_status, get_stats, get_connection
+from src.data.database import (
+    get_papers, update_paper_status, get_stats, get_connection,
+    get_setting, set_setting
+)
 from src.engine.classifier import get_all_categories
-from src.engine.citation import format_apa, generate_ris, generate_bibtex
+from src.engine.citation import format_apa, generate_ris, generate_bibtex, generate_coins
+from src.engine.zotero_api import push_to_zotero
 from src.engine.pipeline import run_pipeline
 
 
@@ -77,9 +82,15 @@ class RadarRequestHandler(BaseHTTPRequestHandler):
             self._send_json(get_stats())
             return
 
+        # API: Zotero Config (get saved keys)
+        if path == "/api/zotero/config":
+            user_id = get_setting("zotero_user_id", "")
+            has_key = bool(get_setting("zotero_api_key", ""))
+            self._send_json({"user_id": user_id, "has_key": has_key})
+            return
+
         # API: Citation (APA / BibTeX)
         if path.startswith("/api/papers/") and path.endswith("/citation"):
-            # format: /api/papers/<paper_id>/citation?format=apa|bibtex
             parts = path.split("/")
             paper_id = urllib.parse.unquote(parts[3])
             fmt = query.get("format", ["apa"])[0].lower()
@@ -97,9 +108,8 @@ class RadarRequestHandler(BaseHTTPRequestHandler):
                 self._send_json(res)
                 return
 
-        # API: Download RIS for Zotero
+        # API: Download RIS for manual import
         if path.startswith("/api/papers/") and path.endswith("/ris"):
-            # format: /api/papers/<paper_id>/ris
             parts = path.split("/")
             paper_id = urllib.parse.unquote(parts[3])
             with get_connection() as conn:
@@ -128,9 +138,10 @@ class RadarRequestHandler(BaseHTTPRequestHandler):
                 page=page,
                 page_size=page_size
             )
-            # Add APA citation string to each paper for instant UI rendering
+            # Add APA citation and COinS OpenURL tags for Zotero Connector extension
             for p in res["papers"]:
                 p["citation_apa"] = format_apa(p)
+                p["coins"] = generate_coins(p)
                 
             self._send_json(res)
             return
@@ -147,6 +158,51 @@ class RadarRequestHandler(BaseHTTPRequestHandler):
             payload = json.loads(body.decode("utf-8")) if body else {}
         except Exception:
             payload = {}
+
+        # API: Save Zotero credentials
+        if path == "/api/zotero/config":
+            user_id = payload.get("user_id", "").strip()
+            api_key = payload.get("api_key", "").strip()
+            if user_id:
+                set_setting("zotero_user_id", user_id)
+            if api_key:
+                set_setting("zotero_api_key", api_key)
+            self._send_json({"success": True, "user_id": user_id, "has_key": bool(api_key)})
+            return
+
+        # API: Direct Save to Zotero (Consensus style)
+        if path == "/api/zotero/save":
+            paper_id = payload.get("paper_id")
+            if not paper_id:
+                self._send_json({"error": "paper_id is required"}, status_code=400)
+                return
+
+            user_id = payload.get("user_id") or get_setting("zotero_user_id", "")
+            api_key = payload.get("api_key") or get_setting("zotero_api_key", "")
+
+            if not user_id or not api_key:
+                self._send_json({
+                    "needs_config": True,
+                    "message": "Para guardar directamente en Zotero como en Consensus, conectá tu cuenta de Zotero con tu User ID y API Key."
+                }, status_code=401)
+                return
+
+            with get_connection() as conn:
+                row = conn.execute("SELECT * FROM papers WHERE id = ?", (paper_id,)).fetchone()
+                if not row:
+                    self._send_json({"error": "Paper not found"}, status_code=404)
+                    return
+                paper = dict(row)
+
+            # Direct cloud sync to Zotero
+            success, msg = push_to_zotero(paper, user_id, api_key)
+            if success:
+                # Mark as read/archived so it vanishes from Inbox
+                update_paper_status(paper_id, "read")
+                self._send_json({"success": True, "message": msg, "paper_id": paper_id})
+            else:
+                self._send_json({"success": False, "error": msg}, status_code=500)
+            return
 
         # API: Update paper status
         if path.startswith("/api/papers/") and path.endswith("/status"):

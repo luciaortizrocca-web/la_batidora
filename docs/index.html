@@ -89,6 +89,18 @@
           </button>
         </div>
 
+        
+        <!-- Zotero Connection Status -->
+        <button 
+          id="zoteroStatusBtn"
+          onclick="openZoteroConnectModal()"
+          title="Conectar con tu cuenta de Zotero para guardar con un clic (estilo Consensus)"
+          class="flex items-center gap-1.5 px-3 py-1.5 bg-slate-800 hover:bg-slate-700 active:scale-95 text-slate-200 text-xs font-semibold rounded-xl border border-slate-700 transition-all cursor-pointer whitespace-nowrap"
+        >
+          <span class="w-2 h-2 rounded-full bg-slate-500" id="zoteroDot"></span>
+          <span id="zoteroBtnLabel">Conectar Zotero</span>
+        </button>
+
         <!-- Refresh Button -->
         <button 
           id="refreshBtn" 
@@ -261,6 +273,77 @@
     </div>
   </div>
 
+  
+  <!-- ZOTERO CONNECT MODAL -->
+  <div id="zoteroConnectModal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-800 w-full max-w-md rounded-2xl p-5 shadow-2xl flex flex-col gap-4 animate-in fade-in zoom-in-95 duration-150">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-xl bg-red-500/10 text-red-400 flex items-center justify-center">
+            <i data-lucide="bookmark-plus" class="w-4.5 h-4.5"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-sm text-slate-100">Conectar con Zotero</h3>
+            <p class="text-[11px] text-slate-400">Guardar directo en tu biblioteca (igual que en Consensus)</p>
+          </div>
+        </div>
+        <button onclick="closeZoteroConnectModal()" class="text-slate-400 hover:text-slate-200">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <p class="text-xs text-slate-300 leading-relaxed">
+        Para que los papers se guarden <strong>directamente en tu Zotero Desktop sin descargar archivos</strong>, ingresá tu User ID y API Key de Zotero:
+      </p>
+
+      <div class="flex flex-col gap-3">
+        <div>
+          <label class="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1">Zotero User ID (numérico)</label>
+          <input 
+            type="text" 
+            id="zoteroUserIdInput"
+            placeholder="Ej: 12345678"
+            class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:ring-2 focus:ring-red-500/50 font-mono"
+          >
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1">Zotero API Key (con permiso de escritura)</label>
+          <input 
+            type="password" 
+            id="zoteroApiKeyInput"
+            placeholder="Clave de 24 caracteres"
+            class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:ring-2 focus:ring-red-500/50 font-mono"
+          >
+        </div>
+
+        <div class="p-2.5 bg-slate-950/60 rounded-xl border border-slate-800/80 text-[11px] text-slate-400 leading-relaxed flex flex-col gap-1">
+          <span><strong>¿Cómo obtener tu clave en 30 segundos?</strong></span>
+          <span>1. Entrá a <a href="https://www.zotero.org/settings/keys/new" target="_blank" class="text-emerald-400 underline font-semibold">zotero.org/settings/keys/new</a></span>
+          <span>2. Marcá la casilla <strong>&quot;Allow write access&quot;</strong> y dale a <em>Save Key</em>.</span>
+          <span>3. Copiá tu <strong>API Key</strong> y tu <strong>UserID</strong> aquí arriba.</span>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-800">
+        <button 
+          onclick="fallbackDownloadRis()" 
+          class="text-[11px] text-slate-400 hover:text-slate-200 underline"
+        >
+          O descargar .ris
+        </button>
+
+        <button 
+          onclick="saveZoteroCredentialsAndSync()" 
+          class="px-4 py-2 bg-red-600 hover:bg-red-500 text-white text-xs font-semibold rounded-xl shadow-md transition-all cursor-pointer flex items-center gap-1.5"
+        >
+          <i data-lucide="check" class="w-3.5 h-3.5"></i>
+          Guardar y Conectar
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- TOAST NOTIFICATION -->
   <div id="toast" class="fixed bottom-5 right-5 z-50 bg-slate-800 border border-slate-700 text-slate-100 text-xs px-4 py-2.5 rounded-xl shadow-2xl flex items-center gap-2 transition-all translate-y-12 opacity-0 pointer-events-none">
     <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>
@@ -398,6 +481,7 @@
         return `
           <div class="bg-slate-900/70 border border-slate-800/90 hover:border-slate-700 rounded-xl p-3.5 flex flex-col gap-2 transition-all hover:bg-slate-900 group">
             
+            <span class="Z3988" title="${paper.coins || ''}"></span>
             <!-- Row Top Line: Badges & Actions -->
             <div class="flex items-center justify-between gap-3 flex-wrap sm:flex-nowrap">
               
@@ -623,23 +707,185 @@
       await changePaperStatus(paperId, isStarred ? 'starred' : 'inbox');
     }
 
-    // ZOTERO EXPORT FUNCTION
-    async function addToZotero(paperId) {
-      localStorage.setItem(`zotero_added_${paperId}`, 'true');
-      const url = `/api/papers/${encodeURIComponent(paperId)}/ris`;
-      
-      // Trigger download of .ris which opens in Zotero
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "";
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
 
-      showToast("Guardado en Zotero y archivado de Novedades");
-      // Mark as read/archived so it disappears from Inbox across all categories
-      await changePaperStatus(paperId, 'read');
+    // --- ZOTERO INTEGRATION (CONSENSUS STYLE) ---
+    let zoteroConfig = {
+      userId: localStorage.getItem('zotero_user_id') || '',
+      apiKey: localStorage.getItem('zotero_api_key') || ''
+    };
+    let pendingZoteroPaperId = null;
+
+    async function checkZoteroConnection() {
+      try {
+        const res = await fetch('/api/zotero/config');
+        if (res.ok) {
+          const cfg = await res.json();
+          if (cfg.user_id && cfg.has_key) {
+            zoteroConfig.userId = cfg.user_id;
+            zoteroConfig.apiKey = 'CONFIGURED';
+          }
+        }
+      } catch (e) {}
+
+      const dot = document.getElementById('zoteroDot');
+      const label = document.getElementById('zoteroBtnLabel');
+      if (zoteroConfig.userId && zoteroConfig.apiKey) {
+        if (dot) dot.className = "w-2 h-2 rounded-full bg-emerald-400";
+        if (label) label.innerText = "Zotero: Conectado";
+      } else {
+        if (dot) dot.className = "w-2 h-2 rounded-full bg-slate-500";
+        if (label) label.innerText = "Conectar Zotero";
+      }
     }
+
+    function openZoteroConnectModal(paperId = null) {
+      pendingZoteroPaperId = paperId;
+      document.getElementById('zoteroUserIdInput').value = zoteroConfig.userId || '';
+      document.getElementById('zoteroApiKeyInput').value = (zoteroConfig.apiKey === 'CONFIGURED' ? '' : zoteroConfig.apiKey) || '';
+      const modal = document.getElementById('zoteroConnectModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeZoteroConnectModal() {
+      const modal = document.getElementById('zoteroConnectModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    async function saveZoteroCredentialsAndSync() {
+      const uid = document.getElementById('zoteroUserIdInput').value.trim();
+      const key = document.getElementById('zoteroApiKeyInput').value.trim();
+      if (!uid || !key) {
+        showToast("Por favor ingresá tu User ID y API Key");
+        return;
+      }
+
+      zoteroConfig.userId = uid;
+      zoteroConfig.apiKey = key;
+      localStorage.setItem('zotero_user_id', uid);
+      localStorage.setItem('zotero_api_key', key);
+
+      // Save to server if running local API
+      try {
+        await fetch('/api/zotero/config', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ user_id: uid, api_key: key })
+        });
+      } catch (e) {}
+
+      closeZoteroConnectModal();
+      checkZoteroConnection();
+      showToast("✅ Zotero conectado con éxito");
+
+      if (pendingZoteroPaperId) {
+        await addToZotero(pendingZoteroPaperId);
+        pendingZoteroPaperId = null;
+      }
+    }
+
+    async function addToZotero(paperId) {
+      if (!zoteroConfig.userId || !zoteroConfig.apiKey) {
+        openZoteroConnectModal(paperId);
+        return;
+      }
+
+      showToast("Sincronizando directamente con Zotero...");
+      
+      try {
+        const res = await fetch('/api/zotero/save', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            paper_id: paperId,
+            user_id: zoteroConfig.userId,
+            api_key: zoteroConfig.apiKey
+          })
+        });
+
+        const data = await res.json();
+        if (res.ok && data.success) {
+          localStorage.setItem(`zotero_added_${paperId}`, 'true');
+          showToast("✅ Guardado en Zotero (sincronizando con Desktop)");
+          await changePaperStatus(paperId, 'read');
+        } else if (data.needs_config) {
+          openZoteroConnectModal(paperId);
+        } else {
+          showToast(data.error || "Error al sincronizar con Zotero");
+        }
+      } catch (e) {
+        // Fallback for static mode without backend: direct browser fetch to Zotero API!
+        await directBrowserZoteroPush(paperId);
+      }
+    }
+
+    async function directBrowserZoteroPush(paperId) {
+      let paper = null;
+      if (typeof staticData !== 'undefined' && staticData) {
+        paper = staticData.papers.find(p => p.id === paperId);
+      }
+      if (!paper) {
+        fallbackDownloadRis(paperId);
+        return;
+      }
+
+      const itemType = (paper.source === 'biorxiv' || paper.source === 'arxiv') ? 'preprint' : 'journalArticle';
+      const creators = (paper.authors || '').split(',').map(a => {
+        const parts = a.trim().split(' ');
+        return parts.length > 1 ? { creatorType: 'author', lastName: parts.slice(-1)[0], firstName: parts.slice(0, -1).join(' ') } : { creatorType: 'author', name: a.trim() };
+      });
+
+      const zItem = {
+        itemType: itemType,
+        title: paper.title,
+        creators: creators,
+        abstractNote: paper.abstract || '',
+        date: (paper.published_date || '2026').slice(0, 10),
+        url: paper.url || '',
+        DOI: paper.doi || '',
+        tags: [{ tag: 'MetaRadar' }, { tag: paper.category || 'Metagenomics' }]
+      };
+      if (itemType === 'journalArticle') zItem.publicationTitle = paper.journal || '';
+      else zItem.repository = paper.journal || '';
+
+      try {
+        const resp = await fetch(`https://api.zotero.org/users/${zoteroConfig.userId}/items`, {
+          method: 'POST',
+          headers: {
+            'Zotero-API-Key': zoteroConfig.apiKey,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify([zItem])
+        });
+
+        if (resp.ok) {
+          localStorage.setItem(`zotero_added_${paperId}`, 'true');
+          showToast("✅ Guardado en Zotero (sincronizando con Desktop)");
+          await changePaperStatus(paperId, 'read');
+        } else {
+          showToast(`Error de Zotero API: HTTP ${resp.status}`);
+        }
+      } catch (err) {
+        fallbackDownloadRis(paperId);
+      }
+    }
+
+    function fallbackDownloadRis(paperId = null) {
+      const pid = paperId || pendingZoteroPaperId;
+      if (pid) {
+        const a = document.createElement("a");
+        a.href = `/api/papers/${encodeURIComponent(pid)}/ris`;
+        a.download = "";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        showToast("Descargando archivo .ris");
+        closeZoteroConnectModal();
+      }
+    }
+
 
     // APA CITATION MODAL
     function openCiteModal(paper) {

@@ -242,3 +242,26 @@ def get_stats(db_path: str = DB_PATH) -> Dict[str, Any]:
             "dismissed": statuses.get("dismissed", 0),
             "by_category": categories
         }
+
+
+def get_setting(key: str, default=None, db_path: str = DB_PATH):
+    with get_connection(db_path) as conn:
+        row = conn.execute("SELECT value_json FROM user_profile WHERE key = ?", (key,)).fetchone()
+        if row and row["value_json"]:
+            try:
+                return json.loads(row["value_json"])
+            except:
+                return row["value_json"]
+    return default
+
+
+def set_setting(key: str, value: Any, db_path: str = DB_PATH):
+    now = datetime.utcnow().isoformat()
+    val_str = json.dumps(value) if not isinstance(value, str) else value
+    with get_connection(db_path) as conn:
+        conn.execute("""
+            INSERT INTO user_profile (key, value_json, updated_at)
+            VALUES (?, ?, ?)
+            ON CONFLICT(key) DO UPDATE SET value_json = excluded.value_json, updated_at = excluded.updated_at
+        """, (key, val_str, now))
+        conn.commit()

@@ -152,3 +152,31 @@ def generate_bibtex(paper: Dict[str, Any]) -> str:
   doi = {{{doi}}},
   url = {{{paper.get('url', '')}}}
 }}"""
+
+
+def generate_coins(paper: Dict[str, Any]) -> str:
+    """
+    Generates OpenURL / COinS metadata string for Zotero Connector browser extension.
+    Zotero Connector automatically detects <span class="Z3988" title="..."> tags on the page.
+    """
+    import urllib.parse
+    params = [
+        ("ctx_ver", "Z39.88-2004"),
+        ("rft_val_fmt", "info:ofi/fmt:kev:mtx:journal"),
+        ("rft.genre", "article"),
+        ("rft.atitle", paper.get("title", "")),
+        ("rft.jtitle", paper.get("journal", "")),
+        ("rft.date", str(paper.get("published_date", "2026"))[:4]),
+    ]
+    if paper.get("doi"):
+        params.append(("rft_id", f"info:doi/{paper['doi']}"))
+    if paper.get("url"):
+        params.append(("rft_id", paper["url"]))
+        
+    raw_authors = paper.get("authors", "")
+    if raw_authors:
+        for a in re.split(r"[,;]\s*", raw_authors)[:3]:
+            if a.strip():
+                params.append(("rft.au", a.strip()))
+                
+    return urllib.parse.urlencode(params)
