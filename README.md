@@ -1,42 +1,49 @@
-# 🧬 MetaRadar: Metagenomics & Bioinformatics Paper Discovery
+# 🧬 MetaRadar: Paper Discovery & Curation System
 
-> Sistema inteligente y personalizado de descubrimiento, clasificación temática y archivo de literatura científica en **metagenómica, bioinformática ambiental, metabarcoding, ADN total Illumina, tecnologías long-reads e IA genómica**. Inspirado en el concepto de Andrej Karpathy y calibrado con biblioteca de **Zotero**.
+> Plataforma inteligente, rápida y personalizable para descubrimiento, clasificación temática y archivo de literatura científica. Inspirada en el concepto de Andrej Karpathy, con soporte de citas en formato **APA (7ª ed.)**, integración con **Zotero** y búsqueda en **OpenAlex** (la misma base que utiliza Consensus), **PubMed**, **bioRxiv** y **arXiv**.
 
 ---
 
 ## 🌟 Características Principales
 
-- 🎯 **10 Categorías Temáticas Especializadas:**
-  - 🌾 **Ambiental & Suelos:** Dinámica de suelos, pastizales, turberas, ciclos C/N/N2O/CH4, arqueas metanógenas (*mcrA*).
-  - 🧬 **Metabarcoding & Amplicones:** 16S rRNA, ITS, 18S, primers, DADA2, ASVs y bases de referencia (SILVA, Greengenes).
-  - 🔬 **ADN Total / Shotgun Illumina:** Secuenciación de ADN total, k-mers, ensamblado short-read y perfiles funcionales/taxonómicos.
-  - 🧩 **Ensamblado & MAGs:** Metagenome-Assembled Genomes, binning (MetaBAT, MaxBin, SemiBin), evaluación CheckM y desreplicación.
-  - ⚡ **Long-Reads & Híbridos:** Oxford Nanopore (ONT), PacBio HiFi, metagenómica en tiempo real y grafos de ensamblado.
-  - 🤖 **IA & Modelos de Secuencias:** Foundation models (ESM, DNABERT), transformers biológicos y embeddings de secuencias.
-  - 🦠 **Viroma, Fagos & MGEs:** Identificación de fagos/profagos, CRISPR-Cas spacers, plásmidos y resistoma (AMR).
-  - ⚙️ **Pipelines & Herramientas:** Workflows en Nextflow (`nf-core`), Snakemake, herramientas CLI en Rust/Python/C++ y benchmarks.
-  - 📊 **Bioestadística & Ecología:** Abundancia diferencial (ANCOM-BC, ALDEx2), diversidad alfa/beta y redes ecológicas.
-  - 🏥 **Clínica & Salud:** Diagnóstico metagenómico, patógenos y microbioma intestinal.
-
-- 💡 **Highlight Sintético ("Por qué te interesa"):** En lugar de abstracts interminables, extrae el aporte clave (ej. nuevo método, benchmark, pipeline o hallazgo biogeoquímico).
-- 🐦 **Generador de Borradores de Tweet:** Modal de un clic con título, highlight, enlace directo y hashtags listos para copiar o publicar en X.
-- 🔄 **Bucle de Aprendizaje Continuo (Feedback Loop):**
-  - **Tuiteado** / **Leído** / **Favorito**: Refuerza positivamente el peso de los temas asociados en el ranking.
-  - **No me interesa / Descartar**: Aplica un factor atenuador para reducir artículos similares en el futuro.
+- 📑 **Vista en Lista Compacta:** Diseño limpio y de alta densidad de información, ideal para revisar decenas de artículos rápidamente.
+- 🎯 **11 Categorías Especializadas (Personalizables):**
+  - 🏆 **Descubrimientos Canónicos:** Lecturas históricas y fundamentales que todo bioinformático debe conocer (DADA2, Kraken, CheckM, MEGAHIT, MetaBAT 2, Nextflow, etc.).
+  - 🌾 **Suelo & Rizósfera:** Dinámica edáfica, pastizales, turberas, ciclos C/N, N2O, *mcrA*, sequía y manejo.
+  - 🌊 **Agua de Océano & Marino:** Microbioma pelágico, arrecifes, metagenómica de aguas abiertas.
+  - 🪨 **Sedimentos:** Bentos, sedimentos marinos, estuarinos, fluviales y anóxicos.
+  - 💧 **Agua No Oceánica (Dulce):** Ríos, lagos, lagunas, acuíferos subterráneos, humedales.
+  - 🧬 **Metabarcoding & Amplicones:** 16S rRNA, ITS, 18S, primers, DADA2, ASVs, QIIME 2.
+  - 🔬 **ADN Total / Shotgun Illumina:** Metagenómica short-read, k-mers, perfiles taxonómicos y funcionales.
+  - 🧩 **Ensamblado & MAGs:** Binning (MetaBAT, SemiBin), evaluación CheckM y desreplicación.
+  - ⚡ **Long-Reads & Híbridos:** Oxford Nanopore (ONT), PacBio HiFi y grafos de ensamblado.
+  - 🤖 **IA & Modelos de Secuencias:** Foundation models (ESM, DNABERT), transformers biológicos y embeddings.
+  - ⚙️ **Pipelines & Herramientas:** Nextflow (`nf-core`), Snakemake, software bioinformático en Rust/C++/Python y benchmarks.
+- 💡 **Highlight Sintético ("Por qué te interesa"):** En lugar de abstracts interminables, extrae en una línea el aporte clave del paper.
+- 📋 **Citas en APA (7ª ed.) y BibTeX:** Botón directo para copiar la referencia bibliográfica con un solo clic.
+- 📥 **Integración con Zotero:** 
+  - Compatible con la extensión **Zotero Connector** en Chrome/Firefox gracias a etiquetas semánticas universales **COinS** pre-renderizadas.
+  - Botón `📋 DOI` para copiar el identificador y pegarlo en la varita mágica 🪄 de Zotero Desktop.
+  - Botón `Guardado` para archivar el paper y sacarlo de la bandeja de novedades (Inbox).
+- 🌐 **Búsqueda Multifuente (Estilo Consensus):**
+  - **OpenAlex API:** El catálogo científico abierto más grande del mundo (250M+ de publicaciones de IEEE, Elsevier, Nature, Springer, etc.).
+  - **NCBI PubMed:** Artículos peer-reviewed indexados con abstracts y DOIs.
+  - **bioRxiv & arXiv:** Preprints recientes antes de ser revisados por pares.
 - ⚡ **Modo Dual:**
-  - **Local Interactivo:** Servidor rápido (`python run.py server`) en `http://localhost:8000` con cero dependencias externas pesadas.
-  - **GitHub Pages & Actions:** Despliegue estático automatizado en la carpeta `docs/` con actualización programada semanal vía GitHub Actions.
+  - **Local Interactivo:** Servidor ultrarrápido en Python puro (`python run.py server`) en `http://localhost:8000`.
+  - **GitHub Pages:** Web estática auto-contenida en `docs/` con actualización semanal automática mediante **GitHub Actions**.
 
 ---
 
 ## 🚀 Inicio Rápido
 
-### 1. Clonar o ingresar al directorio
+### 1. Clonar el repositorio
 ```bash
+git clone https://github.com/luciaortizrocca-web/metagenomics-paper-radar.git
 cd metagenomics-paper-radar
 ```
 
-### 2. Iniciar el Dashboard Web Local
+### 2. Iniciar el Dashboard Web
 ```bash
 python run.py server
 ```
@@ -44,71 +51,141 @@ Abre tu navegador en [http://localhost:8000](http://localhost:8000).
 
 ---
 
-## 🛠️ Comandos Disponibles
-
-El CLI `run.py` incluye todas las herramientas de gestión:
+## 🛠️ Comandos CLI (`run.py`)
 
 | Comando | Descripción |
 | :--- | :--- |
 | `python run.py server` | Inicia el servidor web interactivo local en el puerto 8000 (o `--port 8080`). |
-| `python run.py update` | Consulta nuevas publicaciones en **bioRxiv**, **Europe PMC / PubMed** y **arXiv**, clasifica y actualiza el ranking. |
+| `python run.py update` | Consulta nuevas publicaciones en **OpenAlex**, **PubMed**, **bioRxiv** y **arXiv**, clasifica y actualiza el ranking. |
 | `python run.py zotero` | Re-analiza la base de datos local de Zotero y recalibra el perfil de intereses. |
 | `python run.py export` | Genera la versión estática auto-contenida en `docs/` para GitHub Pages. |
-| `python run.py stats` | Muestra en consola el resumen de papers indexados, leídos, tuiteados y por categoría. |
+| `python run.py stats` | Muestra en consola el resumen de papers indexados y por categoría. |
+
+---
+
+## 🛠️ Cómo Adaptar este Proyecto a Otra Disciplina (Electrónica, Física, etc.)
+
+El sistema es 100% modular. Si querés adaptarlo a otra área científica (por ejemplo, **Ingeniería Electrónica**), solo tenés que modificar 2 archivos:
+
+### 1. Cambiar las consultas de búsqueda
+En [`src/fetchers/openalex_fetcher.py`](src/fetchers/openalex_fetcher.py):
+Cambiá la lista `TARGET_QUERIES` por los temas de tu área:
+```python
+TARGET_QUERIES = [
+    "microcontrollers embedded systems firmware",
+    "FPGA VHDL Verilog digital signal processing",
+    "analog circuit design RF CMOS",
+    "power electronics inverter GaN MOSFET",
+    "PCB design electromagnetic compatibility EMC",
+    "IoT sensors wireless communication LoRa"
+]
+```
+
+En [`src/fetchers/arxiv_fetcher.py`](src/fetchers/arxiv_fetcher.py):
+Cambiá las categorías de biología (`q-bio`) por las de tu disciplina (en electrónica: `eess.SP` procesamiento de señales, `eess.SY` sistemas y control, `cs.AR` arquitectura de hardware):
+```python
+query = 'cat:eess.SP OR cat:eess.SY OR cat:cs.AR'
+```
+*(Y en `src/engine/pipeline.py`, si no investigás en biología, podés comentar las llamadas a `biorxiv` y `pubmed`).*
+
+### 2. Cambiar las categorías visuales
+En [`src/engine/classifier.py`](src/engine/classifier.py):
+Reemplazá las categorías por las tuyas con sus palabras clave, iconos y colores:
+```python
+CATEGORIES = {
+    "embedded": {
+        "id": "embedded",
+        "name": "Sistemas Embebidos & IoT",
+        "icon": "cpu",
+        "badge_bg": "bg-emerald-500/10 text-emerald-400 border-emerald-500/30",
+        "dot_color": "#10b981",
+        "keywords": [r"\bembedded\b", r"\bmicrocontroller\b", r"\besp32\b", r"\barm\b", r"\bfirmware\b"]
+    },
+    "analog_rf": {
+        "id": "analog_rf",
+        "name": "Circuitos Analógicos & RF",
+        "icon": "radio",
+        "badge_bg": "bg-blue-500/10 text-blue-400 border-blue-500/30",
+        "dot_color": "#3b82f6",
+        "keywords": [r"\banalog\b", r"\brf\b", r"\bamplifier\b", r"\bcmos\b", r"\bmixer\b"]
+    },
+    "fpga": {
+        "id": "fpga",
+        "name": "FPGA & Hardware Digital",
+        "icon": "layers",
+        "badge_bg": "bg-purple-500/10 text-purple-400 border-purple-500/30",
+        "dot_color": "#a855f7",
+        "keywords": [r"\bfpga\b", r"\bvhdl\b", r"\bverilog\b", r"\brisc-v\b", r"\bvlsi\b"]
+    }
+}
+```
+
+### 3. Actualizar la base de datos
+Ejecutás:
+```bash
+python run.py update
+python run.py server
+```
+¡Y listo! Tenés tu Radar especializado con tus propias categorías y fuentes.
 
 ---
 
 ## 🌐 Despliegue en GitHub & GitHub Pages
 
-Para publicar tu radar en tu cuenta de GitHub (`luciaortizrocca-web`):
+Para ver tu radar en el trabajo sin instalar nada:
 
-1. **Crear el repositorio en GitHub:** (ej. `metagenomics-paper-radar`).
-2. **Vincular el origen y subir los cambios:**
+1. **Subir el código a GitHub:**
    ```bash
    git remote add origin https://github.com/luciaortizrocca-web/metagenomics-paper-radar.git
    git branch -M main
    git push -u origin main
    ```
-3. **Activar GitHub Pages:**
-   - En tu repositorio de GitHub, ve a **Settings** > **Pages**.
-   - En **Build and deployment** > **Source**, selecciona **GitHub Actions** (o la rama `main` carpeta `/docs`).
-4. **Actualizaciones automáticas:**
-   - El archivo `.github/workflows/update_radar.yml` ya está configurado para ejecutarse **todos los lunes a las 08:00 UTC** o de forma manual con el botón **Run workflow** desde la pestaña *Actions*.
+2. **Activar GitHub Pages:**
+   - En tu repositorio de GitHub, andá a **Settings** > **Pages**.
+   - En **Build and deployment** > **Source**, seleccioná: **Deploy from a branch** -> Rama **`main`**, carpeta **`/docs`**.
+   - GitHub te dará tu link público o privado:
+     👉 `https://luciaortizrocca-web.github.io/metagenomics-paper-radar/`
+3. **Actualizaciones automáticas:**
+   - El archivo `.github/workflows/update_radar.yml` ya está configurado para ejecutarse **todos los lunes a las 08:00 UTC** en GitHub Actions de forma 100% gratuita.
 
 ---
 
-## 📂 Estructura del Proyecto
+## 📂 Estructura del Repositorio
 
 ```
 metagenomics-paper-radar/
 ├── data/
 │   ├── radar.sqlite            # Base SQLite local (papers, feedback_log, profile)
 │   └── zotero_profile.json     # Perfil léxico y temático extraído de Zotero
-├── docs/                       # Build estático listo para GitHub Pages
-│   ├── index.html              # Interfaz web auto-contenida
-│   └── papers.json             # Catálogo de artículos y metadatos
+├── docs/                       # Web estática lista para GitHub Pages
+│   ├── index.html              # Interfaz web auto-contenida con pre-renderizado
+│   └── papers.json             # Catálogo completo en JSON
 ├── src/
 │   ├── app/
-│   │   ├── server.py           # Servidor HTTP/REST ligero (Python standard library)
+│   │   ├── server.py           # Servidor HTTP/REST ligero en Python estándar
+│   │   ├── renderer.py         # Inyector de papers y COinS pre-renderizados en HTML
 │   │   └── templates/
-│   │       └── index.html      # UI moderna (Tailwind CSS, Lucide icons, Dark mode)
+│   │       └── index.html      # UI moderna en modo lista (Tailwind CSS, Lucide icons)
 │   ├── data/
-│   │   └── database.py         # Capa de datos, queries y registro de feedback
+│   │   ├── database.py         # Capa de datos SQLite y feedback
+│   │   └── canonical_papers.py # Colección curada de descubrimientos canónicos
 │   ├── engine/
-│   │   ├── zotero_ingest.py    # Lector y extractor léxico de Zotero SQLite
-│   │   ├── classifier.py       # Clasificador con taxonomía de 10 categorías
-│   │   ├── summarizer.py       # Generador del 'Por qué te interesa' y tweet draft
+│   │   ├── zotero_ingest.py    # Lector de la base local de Zotero
+│   │   ├── classifier.py       # Clasificador con taxonomía de nichos ambientales
+│   │   ├── summarizer.py       # Generador del 'Por qué te interesa'
+│   │   ├── citation.py         # Generador de citas APA (7ª ed.) y OpenURL COinS
 │   │   ├── scorer.py           # Ponderación semántica y adaptación por feedback
-│   │   └── pipeline.py         # Orquestador del flujo de ingesta y scoring
+│   │   └── pipeline.py         # Orquestador del flujo de búsqueda y scoring
 │   ├── fetchers/
+│   │   ├── openalex_fetcher.py # API de OpenAlex (Consensus & Academic search)
+│   │   ├── pubmed_fetcher.py   # API de NCBI PubMed / Europe PMC
 │   │   ├── biorxiv_fetcher.py  # API oficial de bioRxiv
-│   │   ├── pubmed_fetcher.py   # API REST de Europe PMC / PubMed
-│   │   └── arxiv_fetcher.py    # API de arXiv (q-bio.GN / cs.CE)
+│   │   └── arxiv_fetcher.py    # API de arXiv (q-bio, cs, eess)
 │   └── exporter.py             # Generador de bundle estático para GitHub Pages
 ├── .github/
 │   └── workflows/
 │       └── update_radar.yml    # Workflow de GitHub Actions (actualización semanal)
 ├── requirements.txt            # Dependencias mínimas (requests)
 ├── run.py                      # CLI principal del sistema
-└── README.md                   # Documentación técnica
+└── README.md                   # Documentación técnica completa
 ```
