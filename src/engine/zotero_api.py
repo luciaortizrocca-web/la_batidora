@@ -53,7 +53,7 @@ def build_zotero_item(paper: Dict[str, Any]) -> Dict[str, Any]:
         "url": paper.get("url", ""),
         "DOI": paper.get("doi", "") or "",
         "tags": [
-            {"tag": "MetaRadar"},
+            {"tag": "La Batidora"},
             {"tag": paper.get("category", "Metagenomics")},
             {"tag": "Metagenomics"}
         ]

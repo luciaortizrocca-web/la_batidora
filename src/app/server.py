@@ -250,7 +250,7 @@ class RadarHTTPServer(HTTPServer):
 def run_server(port: int = 8000):
     server_address = ("127.0.0.1", port)
     httpd = RadarHTTPServer(server_address, RadarRequestHandler)
-    print(f"📡 MetaRadar local server running at http://localhost:{port}/")
+    print(f"📡 La Batidora running at http://localhost:{port}/")
     print("Press Ctrl+C to stop.")
     try:
         httpd.serve_forever()

@@ -30,7 +30,7 @@ def fetch_openalex_papers(max_per_query: int = 6) -> List[Dict[str, Any]]:
     current_year = datetime.date.today().year
 
     headers = {
-        "User-Agent": "MetaRadar/2.0 (mailto:luciaortizrocca@gmail.com)"
+        "User-Agent": "LaBatidora/2.0 (mailto:luciaortizrocca@gmail.com)"
     }
 
     for q in TARGET_QUERIES:

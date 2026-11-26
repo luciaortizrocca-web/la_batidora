@@ -62,7 +62,7 @@ def export_static_site() -> str:
         categoriesCache = staticData.categories;
         renderCategoryFilters();
         
-        const localOverrides = JSON.parse(localStorage.getItem('metaRadar_statuses') || '{}');
+        const localOverrides = JSON.parse(localStorage.getItem('batidora_statuses') || localStorage.getItem('metaRadar_statuses') || '{}');
         staticData.papers.forEach(p => {
           if (localOverrides[p.id]) {
             p.status = localOverrides[p.id];
@@ -145,9 +145,9 @@ def export_static_site() -> str:
         const p = staticData.papers.find(item => item.id === paperId);
         if (p) {
           p.status = newStatus;
-          const overrides = JSON.parse(localStorage.getItem('metaRadar_statuses') || '{}');
+          const overrides = JSON.parse(localStorage.getItem('batidora_statuses') || localStorage.getItem('metaRadar_statuses') || '{}');
           overrides[paperId] = newStatus;
-          localStorage.setItem('metaRadar_statuses', JSON.stringify(overrides));
+          localStorage.setItem('batidora_statuses', JSON.stringify(overrides));
           showToast(`Guardado: ${newStatus}`);
           recalculateStaticStats();
           loadPapers();

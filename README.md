@@ -1,34 +1,33 @@
-# 🧬 MetaRadar: Paper Discovery & Curation System
+# 🧉 La Batidora: Paper Discovery & Curation System
 
-> Plataforma inteligente, rápida y personalizable para descubrimiento, clasificación temática y archivo de literatura científica. ISoporte de citas en formato **APA (7ª ed.)**, integración con **Zotero** y búsqueda en **OpenAlex** (la misma base que utiliza Consensus), **PubMed**, **bioRxiv** y **arXiv**.
+> Plataforma inteligente, rápida y personalizable para descubrimiento, clasificación temática y archivo de literatura científica. Soporte de citas en formato **APA (7ª ed.)**, integración con **Zotero** y búsqueda en **OpenAlex**, **PubMed**, **bioRxiv** y **arXiv**.
 
 ------------------------------------------------------------------------
 
 ## 🌟 Características Principales
 
 - 📑 **Vista en Lista Compacta:** Diseño limpio y de alta densidad de información, ideal para revisar decenas de artículos rápidamente.
-- 🎯 **11 Categorías Especializadas (Personalizables):**
-  - 🏆 **Descubrimientos Canónicos:** Lecturas históricas y fundamentales que todo bioinformático debe conocer (DADA2, Kraken, CheckM, MEGAHIT, MetaBAT 2, Nextflow, etc.).
-  - 🌾 **Suelo & Rizósfera:** Dinámica edáfica, pastizales, turberas, ciclos C/N, N2O, *mcrA*, sequía y manejo.
-  - 🌊 **Agua de Océano & Marino:** Microbioma pelágico, arrecifes, metagenómica de aguas abiertas.
-  - 🪨 **Sedimentos:** Bentos, sedimentos marinos, estuarinos, fluviales y anóxicos.
-  - 💧 **Agua No Oceánica (Dulce):** Ríos, lagos, lagunas, acuíferos subterráneos, humedales.
-  - 🧬 **Metabarcoding & Amplicones:** 16S rRNA, ITS, 18S, primers, DADA2, ASVs, QIIME 2.
-  - 🔬 **ADN Total / Shotgun Illumina:** Metagenómica short-read, k-mers, perfiles taxonómicos y funcionales.
-  - 🧩 **Ensamblado & MAGs:** Binning (MetaBAT, SemiBin), evaluación CheckM y desreplicación.
-  - ⚡ **Long-Reads & Híbridos:** Oxford Nanopore (ONT), PacBio HiFi y grafos de ensamblado.
-  - 🤖 **IA & Modelos de Secuencias:** Foundation models (ESM, DNABERT), transformers biológicos y embeddings.
-  - ⚙️ **Pipelines & Herramientas:** Nextflow (`nf-core`), Snakemake, software bioinformático en Rust/C++/Python y benchmarks.
-- 💡 **Highlight Sintético ("Por qué te interesa"):** En lugar de abstracts interminables, extrae en una línea el aporte clave del paper.
+- 🎯 **11 Categorías Especializadas:**
+  - 🏆 **Descubrimientos Canónicos**
+  - 🌾 **Suelo & Rizósfera**
+  - 🌊 **Agua de Océano & Marino**
+  - 🪨 **Sedimentos**
+  - 💧 **Agua No Oceánica**
+  - 🧬 **Metabarcoding & Amplicones**
+  - 🔬 **ADN Total / Shotgun Illumina**.
+  - 🧩 **Ensamblado & MAGs**
+  - ⚡ **Long-Reads**
+  - 🤖 **IA & Modelos de Secuencias**
+  - ⚙️ **Pipelines & Herramientas**
+- 💡 **Highlight Sintético**
 - 📋 **Citas en APA (7ª ed.) y BibTeX:** Botón directo para copiar la referencia bibliográfica con un solo clic.
 - 📥 **Integración con Zotero:**
-  - Compatible con la extensión **Zotero Connector** en Chrome/Firefox gracias a etiquetas semánticas universales **COinS** pre-renderizadas.
+  - Compatible con la extensión **Zotero Connector** en Chrome/Firefox
   - Botón `📋 DOI` para copiar el identificador y pegarlo en la varita mágica 🪄 de Zotero Desktop.
-  - Botón `Guardado` para archivar el paper y sacarlo de la bandeja de novedades (Inbox).
-- 🌐 **Búsqueda Multifuente (Estilo Consensus):**
+- 🌐 **Búsqueda Multifuente:**
   - **OpenAlex API:** El catálogo científico abierto más grande del mundo (250M+ de publicaciones de IEEE, Elsevier, Nature, Springer, etc.).
   - **NCBI PubMed:** Artículos peer-reviewed indexados con abstracts y DOIs.
-  - **bioRxiv & arXiv:** Preprints recientes antes de ser revisados por pares.
+  - **bioRxiv & arXiv:** Preprints recientes
 - ⚡ **Modo Dual:**
   - **Local Interactivo:** Servidor ultrarrápido en Python puro (`python run.py server`) en `http://localhost:8000`.
   - **GitHub Pages:** Web estática auto-contenida en `docs/` con actualización semanal automática mediante **GitHub Actions**.
@@ -66,22 +65,41 @@ Abre tu navegador en <http://localhost:8000>.
 
 ------------------------------------------------------------------------
 
-## 🛠️ Cómo Adaptar el Proyecto a Otra Disciplina
+## 🛠️ Cómo Adaptar este Proyecto a Otra Disciplina
 
-Para cambiar el área temática del radar, los archivos a configurar son:
+El sistema es 100% modular. Si querés adaptarlo a otro área científico tenés que modificar 2 archivos:
 
-1. **Fuentes y consultas de búsqueda:**
-   - [`src/fetchers/openalex_fetcher.py`](src/fetchers/openalex_fetcher.py): lista `TARGET_QUERIES`.
-   - [`src/fetchers/arxiv_fetcher.py`](src/fetchers/arxiv_fetcher.py): categorías en `query`.
-   - [`src/engine/pipeline.py`](src/engine/pipeline.py): fuentes activas a consultar.
+### 1. Cambiar las consultas de búsqueda
 
-2. **Taxonomía y categorías:**
-   - [`src/engine/classifier.py`](src/engine/classifier.py): diccionario `CATEGORIES` (nombres, palabras clave, colores e iconos).
+En [`src/fetchers/openalex_fetcher.py`](src/fetchers/openalex_fetcher.py): Cambiá la lista `TARGET_QUERIES` por los temas de tu área:
 
-Para regenerar con la nueva configuración:
-```bash
+``` python
+TARGET_QUERIES = [
+   "XXX",
+    "XXX"
+]
+```
+
+En [`src/fetchers/arxiv_fetcher.py`](src/fetchers/arxiv_fetcher.py): Cambiá las categorías de biología (`q-bio`) por las de tu disciplina :
+
+``` python
+query = 'XXX OR XXX'
+```
+
+*(Y en `src/engine/pipeline.py`, si no investigás en biología, podés comentar las llamadas a `biorxiv` y `pubmed`).*
+
+### 2. Cambiar las categorías visuales
+
+En [`src/engine/classifier.py`](src/engine/classifier.py): Reemplazá las categorías por las tuyas con sus palabras clave, iconos y colores:
+
+``` python
+```
+
+### 3. Actualizar la base de datos
+
+``` bash
 python run.py update
-python run.py export
+python run.py server
 ```
 
 ------------------------------------------------------------------------

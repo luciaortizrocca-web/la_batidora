@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-MetaRadar - Metagenomics & Bioinformatics Paper Discovery System
+La Batidora - Metagenomics & Bioinformatics Paper Discovery System
 CLI & Runner
 """
 
@@ -22,7 +22,7 @@ from src.app.server import run_server
 
 def main():
     parser = argparse.ArgumentParser(
-        description="MetaRadar: Paper discovery and curation for Metagenomics & Bioinformatics"
+        description="La Batidora: Paper discovery and curation for Metagenomics & Bioinformatics"
     )
     subparsers = parser.add_subparsers(dest="command", help="Available commands")
 
@@ -66,7 +66,7 @@ def main():
     elif args.command == "stats":
         init_db()
         stats = get_stats()
-        print("\n📊 --- MetaRadar Stats ---")
+        print("\n📊 --- La Batidora Stats ---")
         print(f"Total Papers : {stats['total']}")
         print(f"📥 Inbox     : {stats['inbox']}")
         print(f"🐦 Tuiteados : {stats['tweeted']}")

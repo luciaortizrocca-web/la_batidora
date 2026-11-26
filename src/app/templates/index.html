@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MetaRadar | Metagenómica & Bioinformática</title>
+  <title>La Batidora | Metagenómica & Bioinformática</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <script>
@@ -59,7 +59,7 @@
           <div>
             <div class="flex items-center gap-2">
               <h1 class="font-extrabold text-base tracking-tight bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400 bg-clip-text text-transparent">
-                MetaRadar
+                La Batidora
               </h1>
               <span class="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
                 Research Feed
@@ -846,7 +846,7 @@
         date: (paper.published_date || '2026').slice(0, 10),
         url: paper.url || '',
         DOI: paper.doi || '',
-        tags: [{ tag: 'MetaRadar' }, { tag: paper.category || 'Metagenomics' }]
+        tags: [{ tag: 'La Batidora' }, { tag: paper.category || 'Metagenomics' }]
       };
       if (itemType === 'journalArticle') zItem.publicationTitle = paper.journal || '';
       else zItem.repository = paper.journal || '';
