@@ -27,8 +27,8 @@ Plataforma inteligente, rápida y personalizable para descubrimiento, clasificac
 ### 1. Clonar el repositorio
 
 ``` bash
-git clone https://github.com/luciaortizrocca-web/metagenomics-paper-radar.git
-cd metagenomics-paper-radar
+git clone https://github.com/luciaortizrocca-web/la_batidora.git
+cd la_batidora
 ```
 
 ### 2. Iniciar el Dashboard Web
@@ -99,7 +99,7 @@ Para ver tu radar en el trabajo sin instalar nada:
 1.  **Subir el código a GitHub:**
 
     ``` bash
-    git remote add origin https://github.com/luciaortizrocca-web/metagenomics-paper-radar.git
+    git remote add origin https://github.com/luciaortizrocca-web/la_batidora.git
     git branch -M main
     git push -u origin main
     ```
@@ -108,7 +108,7 @@ Para ver tu radar en el trabajo sin instalar nada:
 
     - En tu repositorio de GitHub, andá a **Settings** \> **Pages**.
     - En **Build and deployment** \> **Source**, seleccioná: **Deploy from a branch** -> Rama **`main`**, carpeta **`/docs`**.
-    - GitHub te dará tu link público o privado: `https://luciaortizrocca-web.github.io/metagenomics-paper-radar/`
+    - GitHub te dará tu link público o privado: `https://luciaortizrocca-web.github.io/la_batidora/`
 
 3.  **Actualizaciones automáticas:**
 
@@ -119,7 +119,7 @@ Para ver tu radar en el trabajo sin instalar nada:
 ## Estructura del Repositorio
 
 ```         
-metagenomics-paper-radar/
+la_batidora/
 ├── data/
 │   ├── radar.sqlite            # Base SQLite local (papers, feedback_log, profile)
 │   └── zotero_profile.json     # Perfil léxico y temático extraído de Zotero
