@@ -171,11 +171,1341 @@
 
     <!-- PAPERS LIST CONTAINER (LIST VIEW) -->
     <div id="papersList" class="flex flex-col gap-2.5">
-      <!-- Loading Skeleton -->
-      <div class="py-16 flex flex-col items-center justify-center gap-3 text-slate-400">
-        <i data-lucide="loader" class="w-8 h-8 animate-spin text-emerald-400"></i>
-        <p class="text-xs">Cargando papers recomendados...</p>
+
+    <div class="bg-slate-900/70 border border-slate-800/90 hover:border-slate-700 rounded-xl p-3.5 flex flex-col gap-2 transition-all hover:bg-slate-900 group">
+      <!-- Embedded OpenURL COinS Tag for Zotero Connector extension -->
+      <span class="Z3988" title="url_ver=Z39.88-2004&amp;ctx_ver=Z39.88-2004&amp;rfr_id=info%3Asid%2Fzotero.org%3A2&amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Ajournal&amp;rft.genre=article&amp;rft.atitle=MetaBAT+2%3A+an+adaptive+binning+algorithm+for+robust+and+efficient+genome+reconstruction+from+metagenome+assemblies&amp;rft.jtitle=PeerJ&amp;rft.date=2019&amp;rft_id=info%3Adoi%2F10.7717%2Fpeerj.7359&amp;rft_id=https%3A%2F%2Fdoi.org%2F10.7717%2Fpeerj.7359&amp;rft.au=Kang&amp;rft.au=D.+D.&amp;rft.au=Li&amp;rft.au=F.&amp;rft.au=Kirton"></span>
+
+      <!-- Row Top Line: Badges & Actions -->
+      <div class="flex items-center justify-between gap-3 flex-wrap sm:flex-nowrap">
+        <div class="flex items-center gap-2 flex-wrap text-xs">
+          <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg text-[11px] font-semibold border bg-amber-500/10 text-amber-300 border-amber-500/40">
+            <span class="w-1.5 h-1.5 rounded-full" style="background-color: #f59e0b"></span>
+            🏆 Descubrimientos Canónicos
+          </span>
+
+          <span class="text-slate-300 font-semibold text-[11px]">PeerJ</span>
+          <span class="text-slate-500 text-[11px]">•</span>
+          <span class="text-slate-400 text-[11px]">2019-07-26</span>
+          <span class="px-1.5 py-0.2 rounded text-[10px] font-mono font-bold bg-slate-800 text-slate-400 border border-slate-700">★ 97.0</span>
+        </div>
+
+        <!-- Action buttons toolbar -->
+        <div class="flex items-center gap-1">
+          
+        <button 
+          onclick="copyDoi('10.7717/peerj.7359')" 
+          title="Copiar DOI para la varita mágica 🪄 de Zotero"
+          class="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-mono font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-all cursor-pointer"
+        >
+          <i data-lucide="copy" class="w-3 h-3 text-emerald-400"></i>
+          <span>DOI</span>
+        </button>
+        
+
+          <a 
+            href="https://doi.org/10.7717/peerj.7359" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            title="Abrir publicación original (bioRxiv, PubMed, Journal)"
+            class="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold bg-slate-800 hover:bg-sky-950/40 hover:text-sky-300 text-slate-300 border border-slate-700 transition-all cursor-pointer"
+          >
+            <i data-lucide="external-link" class="w-3 h-3 text-sky-400"></i>
+            <span>Abrir</span>
+          </a>
+
+          <button 
+            onclick="openCiteModalById('canonical:metabat2_2019')" 
+            title="Ver cita en formato APA"
+            class="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold bg-slate-800 hover:bg-emerald-950/40 hover:text-emerald-400 text-slate-300 border border-slate-700 transition-all cursor-pointer"
+          >
+            <i data-lucide="quote" class="w-3 h-3 text-emerald-400"></i>
+            <span>Citar (APA)</span>
+          </button>
+
+          <button 
+            onclick="markSavedToZotero('canonical:metabat2_2019')" 
+            title="Marcar como guardado en Zotero (archivar de novedades)"
+            class="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold bg-slate-800 hover:bg-red-950/40 hover:text-red-400 text-slate-300 border border-slate-700 transition-all cursor-pointer"
+          >
+            <i data-lucide="bookmark-check" class="w-3 h-3 text-red-400"></i>
+            <span>Guardado</span>
+          </button>
+
+          <button 
+            onclick="changePaperStatus('canonical:metabat2_2019', 'dismissed')" 
+            title="No me interesa (ocultar)"
+            class="p-1 rounded-lg text-slate-500 hover:text-rose-400 transition-colors cursor-pointer"
+          >
+            <i data-lucide="eye-off" class="w-4 h-4"></i>
+          </button>
+        </div>
       </div>
+
+      <!-- Title & Authors -->
+      <div>
+        <h3 class="font-bold text-sm text-slate-100 group-hover:text-emerald-300 transition-colors leading-snug">
+          <a href="https://doi.org/10.7717/peerj.7359" target="_blank" rel="noopener noreferrer" class="hover:underline flex items-center gap-1.5">
+            <span>MetaBAT 2: an adaptive binning algorithm for robust and efficient genome reconstruction from metagenome assemblies</span>
+            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 opacity-60 flex-shrink-0"></i>
+          </a>
+        </h3>
+        <p class="text-[11px] text-slate-400 mt-0.5 truncate">Kang, D. D., Li, F., Kirton, E., Thomas, A., Egan, R., An, H., &amp; Wang, Z.</p>
+      </div>
+
+      <!-- Highlight -->
+      <div class="flex items-center gap-2 text-xs text-emerald-300/90 bg-emerald-950/20 border border-emerald-500/20 px-2.5 py-1 rounded-lg">
+        <i data-lucide="lightbulb" class="w-3.5 h-3.5 text-emerald-400 flex-shrink-0"></i>
+        <span class="font-medium">CANÓNICO: El algoritmo de binning más utilizado en el mundo, combinando perfiles de tetranucleótidos y abundancia diferencial.</span>
+      </div>
+    </div>
+    
+
+    <div class="bg-slate-900/70 border border-slate-800/90 hover:border-slate-700 rounded-xl p-3.5 flex flex-col gap-2 transition-all hover:bg-slate-900 group">
+      <!-- Embedded OpenURL COinS Tag for Zotero Connector extension -->
+      <span class="Z3988" title="url_ver=Z39.88-2004&amp;ctx_ver=Z39.88-2004&amp;rfr_id=info%3Asid%2Fzotero.org%3A2&amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Ajournal&amp;rft.genre=article&amp;rft.atitle=MEGAHIT%3A+an+ultra-fast+single-node+solution+for+large+and+complex+metagenomics+assembly+via+succinct+de+Bruijn+graph&amp;rft.jtitle=Bioinformatics&amp;rft.date=2015&amp;rft_id=info%3Adoi%2F10.1093%2Fbioinformatics%2Fbtv033&amp;rft_id=https%3A%2F%2Fdoi.org%2F10.1093%2Fbioinformatics%2Fbtv033&amp;rft.au=Li&amp;rft.au=D.&amp;rft.au=Liu&amp;rft.au=C.-M.&amp;rft.au=Luo"></span>
+
+      <!-- Row Top Line: Badges & Actions -->
+      <div class="flex items-center justify-between gap-3 flex-wrap sm:flex-nowrap">
+        <div class="flex items-center gap-2 flex-wrap text-xs">
+          <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg text-[11px] font-semibold border bg-amber-500/10 text-amber-300 border-amber-500/40">
+            <span class="w-1.5 h-1.5 rounded-full" style="background-color: #f59e0b"></span>
+            🏆 Descubrimientos Canónicos
+          </span>
+
+          <span class="text-slate-300 font-semibold text-[11px]">Bioinformatics</span>
+          <span class="text-slate-500 text-[11px]">•</span>
+          <span class="text-slate-400 text-[11px]">2015-01-20</span>
+          <span class="px-1.5 py-0.2 rounded text-[10px] font-mono font-bold bg-slate-800 text-slate-400 border border-slate-700">★ 97.0</span>
+        </div>
+
+        <!-- Action buttons toolbar -->
+        <div class="flex items-center gap-1">
+          
+        <button 
+          onclick="copyDoi('10.1093/bioinformatics/btv033')" 
+          title="Copiar DOI para la varita mágica 🪄 de Zotero"
+          class="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-mono font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-all cursor-pointer"
+        >
+          <i data-lucide="copy" class="w-3 h-3 text-emerald-400"></i>
+          <span>DOI</span>
+        </button>
+        
+
+          <a 
+            href="https://doi.org/10.1093/bioinformatics/btv033" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            title="Abrir publicación original (bioRxiv, PubMed, Journal)"
+            class="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold bg-slate-800 hover:bg-sky-950/40 hover:text-sky-300 text-slate-300 border border-slate-700 transition-all cursor-pointer"
+          >
+            <i data-lucide="external-link" class="w-3 h-3 text-sky-400"></i>
+            <span>Abrir</span>
+          </a>
+
+          <button 
+            onclick="openCiteModalById('canonical:megahit_2015')" 
+            title="Ver cita en formato APA"
+            class="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold bg-slate-800 hover:bg-emerald-950/40 hover:text-emerald-400 text-slate-300 border border-slate-700 transition-all cursor-pointer"
+          >
+            <i data-lucide="quote" class="w-3 h-3 text-emerald-400"></i>
+            <span>Citar (APA)</span>
+          </button>
+
+          <button 
+            onclick="markSavedToZotero('canonical:megahit_2015')" 
+            title="Marcar como guardado en Zotero (archivar de novedades)"
+            class="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold bg-slate-800 hover:bg-red-950/40 hover:text-red-400 text-slate-300 border border-slate-700 transition-all cursor-pointer"
+          >
+            <i data-lucide="bookmark-check" class="w-3 h-3 text-red-400"></i>
+            <span>Guardado</span>
+          </button>
+
+          <button 
+            onclick="changePaperStatus('canonical:megahit_2015', 'dismissed')" 
+            title="No me interesa (ocultar)"
+            class="p-1 rounded-lg text-slate-500 hover:text-rose-400 transition-colors cursor-pointer"
+          >
+            <i data-lucide="eye-off" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Title & Authors -->
+      <div>
+        <h3 class="font-bold text-sm text-slate-100 group-hover:text-emerald-300 transition-colors leading-snug">
+          <a href="https://doi.org/10.1093/bioinformatics/btv033" target="_blank" rel="noopener noreferrer" class="hover:underline flex items-center gap-1.5">
+            <span>MEGAHIT: an ultra-fast single-node solution for large and complex metagenomics assembly via succinct de Bruijn graph</span>
+            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 opacity-60 flex-shrink-0"></i>
+          </a>
+        </h3>
+        <p class="text-[11px] text-slate-400 mt-0.5 truncate">Li, D., Liu, C.-M., Luo, R., Sadakane, K., &amp; Lam, T.-W.</p>
+      </div>
+
+      <!-- Highlight -->
+      <div class="flex items-center gap-2 text-xs text-emerald-300/90 bg-emerald-950/20 border border-emerald-500/20 px-2.5 py-1 rounded-lg">
+        <i data-lucide="lightbulb" class="w-3.5 h-3.5 text-emerald-400 flex-shrink-0"></i>
+        <span class="font-medium">CANÓNICO: El ensamblador más veloz y eficiente en memoria para grandes conjuntos de datos de ADN total usando grafos de Bruijn sucintos.</span>
+      </div>
+    </div>
+    
+
+    <div class="bg-slate-900/70 border border-slate-800/90 hover:border-slate-700 rounded-xl p-3.5 flex flex-col gap-2 transition-all hover:bg-slate-900 group">
+      <!-- Embedded OpenURL COinS Tag for Zotero Connector extension -->
+      <span class="Z3988" title="url_ver=Z39.88-2004&amp;ctx_ver=Z39.88-2004&amp;rfr_id=info%3Asid%2Fzotero.org%3A2&amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Ajournal&amp;rft.genre=article&amp;rft.atitle=Evolutionary-scale+prediction+of+atomic-level+protein+structure+with+a+language+model&amp;rft.jtitle=Science&amp;rft.date=2023&amp;rft_id=info%3Adoi%2F10.1126%2Fscience.ade2574&amp;rft_id=https%3A%2F%2Fdoi.org%2F10.1126%2Fscience.ade2574&amp;rft.au=Lin&amp;rft.au=Z.&amp;rft.au=Akin&amp;rft.au=H.&amp;rft.au=Rao"></span>
+
+      <!-- Row Top Line: Badges & Actions -->
+      <div class="flex items-center justify-between gap-3 flex-wrap sm:flex-nowrap">
+        <div class="flex items-center gap-2 flex-wrap text-xs">
+          <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg text-[11px] font-semibold border bg-amber-500/10 text-amber-300 border-amber-500/40">
+            <span class="w-1.5 h-1.5 rounded-full" style="background-color: #f59e0b"></span>
+            🏆 Descubrimientos Canónicos
+          </span>
+
+          <span class="text-slate-300 font-semibold text-[11px]">Science</span>
+          <span class="text-slate-500 text-[11px]">•</span>
+          <span class="text-slate-400 text-[11px]">2023-03-16</span>
+          <span class="px-1.5 py-0.2 rounded text-[10px] font-mono font-bold bg-slate-800 text-slate-400 border border-slate-700">★ 96.0</span>
+        </div>
+
+        <!-- Action buttons toolbar -->
+        <div class="flex items-center gap-1">
+          
+        <button 
+          onclick="copyDoi('10.1126/science.ade2574')" 
+          title="Copiar DOI para la varita mágica 🪄 de Zotero"
+          class="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-mono font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-all cursor-pointer"
+        >
+          <i data-lucide="copy" class="w-3 h-3 text-emerald-400"></i>
+          <span>DOI</span>
+        </button>
+        
+
+          <a 
+            href="https://doi.org/10.1126/science.ade2574" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            title="Abrir publicación original (bioRxiv, PubMed, Journal)"
+            class="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold bg-slate-800 hover:bg-sky-950/40 hover:text-sky-300 text-slate-300 border border-slate-700 transition-all cursor-pointer"
+          >
+            <i data-lucide="external-link" class="w-3 h-3 text-sky-400"></i>
+            <span>Abrir</span>
+          </a>
+
+          <button 
+            onclick="openCiteModalById('canonical:esm2_2023')" 
+            title="Ver cita en formato APA"
+            class="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold bg-slate-800 hover:bg-emerald-950/40 hover:text-emerald-400 text-slate-300 border border-slate-700 transition-all cursor-pointer"
+          >
+            <i data-lucide="quote" class="w-3 h-3 text-emerald-400"></i>
+            <span>Citar (APA)</span>
+          </button>
+
+          <button 
+            onclick="markSavedToZotero('canonical:esm2_2023')" 
+            title="Marcar como guardado en Zotero (archivar de novedades)"
+            class="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold bg-slate-800 hover:bg-red-950/40 hover:text-red-400 text-slate-300 border border-slate-700 transition-all cursor-pointer"
+          >
+            <i data-lucide="bookmark-check" class="w-3 h-3 text-red-400"></i>
+            <span>Guardado</span>
+          </button>
+
+          <button 
+            onclick="changePaperStatus('canonical:esm2_2023', 'dismissed')" 
+            title="No me interesa (ocultar)"
+            class="p-1 rounded-lg text-slate-500 hover:text-rose-400 transition-colors cursor-pointer"
+          >
+            <i data-lucide="eye-off" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Title & Authors -->
+      <div>
+        <h3 class="font-bold text-sm text-slate-100 group-hover:text-emerald-300 transition-colors leading-snug">
+          <a href="https://doi.org/10.1126/science.ade2574" target="_blank" rel="noopener noreferrer" class="hover:underline flex items-center gap-1.5">
+            <span>Evolutionary-scale prediction of atomic-level protein structure with a language model</span>
+            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 opacity-60 flex-shrink-0"></i>
+          </a>
+        </h3>
+        <p class="text-[11px] text-slate-400 mt-0.5 truncate">Lin, Z., Akin, H., Rao, R., Hie, B., Zhu, Z., Lu, W., &amp; Rives, A.</p>
+      </div>
+
+      <!-- Highlight -->
+      <div class="flex items-center gap-2 text-xs text-emerald-300/90 bg-emerald-950/20 border border-emerald-500/20 px-2.5 py-1 rounded-lg">
+        <i data-lucide="lightbulb" class="w-3.5 h-3.5 text-emerald-400 flex-shrink-0"></i>
+        <span class="font-medium">CANÓNICO: El modelo de lenguaje biológico a escala evolutiva (ESM-2 / ESMFold) que demostró que los transformers aprenden estructura y función a partir de secuencias.</span>
+      </div>
+    </div>
+    
+
+    <div class="bg-slate-900/70 border border-slate-800/90 hover:border-slate-700 rounded-xl p-3.5 flex flex-col gap-2 transition-all hover:bg-slate-900 group">
+      <!-- Embedded OpenURL COinS Tag for Zotero Connector extension -->
+      <span class="Z3988" title="url_ver=Z39.88-2004&amp;ctx_ver=Z39.88-2004&amp;rfr_id=info%3Asid%2Fzotero.org%3A2&amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Ajournal&amp;rft.genre=article&amp;rft.atitle=GTDB-Tk%3A+a+toolkit+to+classify+genomes+with+the+Genome+Taxonomy+Database&amp;rft.jtitle=Bioinformatics&amp;rft.date=2020&amp;rft_id=info%3Adoi%2F10.1093%2Fbioinformatics%2Fbtz848&amp;rft_id=https%3A%2F%2Fdoi.org%2F10.1093%2Fbioinformatics%2Fbtz848&amp;rft.au=Chaumeil&amp;rft.au=P.-A.&amp;rft.au=Mussig&amp;rft.au=A.+J.&amp;rft.au=Hugenholtz"></span>
+
+      <!-- Row Top Line: Badges & Actions -->
+      <div class="flex items-center justify-between gap-3 flex-wrap sm:flex-nowrap">
+        <div class="flex items-center gap-2 flex-wrap text-xs">
+          <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg text-[11px] font-semibold border bg-amber-500/10 text-amber-300 border-amber-500/40">
+            <span class="w-1.5 h-1.5 rounded-full" style="background-color: #f59e0b"></span>
+            🏆 Descubrimientos Canónicos
+          </span>
+
+          <span class="text-slate-300 font-semibold text-[11px]">Bioinformatics</span>
+          <span class="text-slate-500 text-[11px]">•</span>
+          <span class="text-slate-400 text-[11px]">2020-06-01</span>
+          <span class="px-1.5 py-0.2 rounded text-[10px] font-mono font-bold bg-slate-800 text-slate-400 border border-slate-700">★ 96.0</span>
+        </div>
+
+        <!-- Action buttons toolbar -->
+        <div class="flex items-center gap-1">
+          
+        <button 
+          onclick="copyDoi('10.1093/bioinformatics/btz848')" 
+          title="Copiar DOI para la varita mágica 🪄 de Zotero"
+          class="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-mono font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-all cursor-pointer"
+        >
+          <i data-lucide="copy" class="w-3 h-3 text-emerald-400"></i>
+          <span>DOI</span>
+        </button>
+        
+
+          <a 
+            href="https://doi.org/10.1093/bioinformatics/btz848" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            title="Abrir publicación original (bioRxiv, PubMed, Journal)"
+            class="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold bg-slate-800 hover:bg-sky-950/40 hover:text-sky-300 text-slate-300 border border-slate-700 transition-all cursor-pointer"
+          >
+            <i data-lucide="external-link" class="w-3 h-3 text-sky-400"></i>
+            <span>Abrir</span>
+          </a>
+
+          <button 
+            onclick="openCiteModalById('canonical:gtdb_2020')" 
+            title="Ver cita en formato APA"
+            class="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold bg-slate-800 hover:bg-emerald-950/40 hover:text-emerald-400 text-slate-300 border border-slate-700 transition-all cursor-pointer"
+          >
+            <i data-lucide="quote" class="w-3 h-3 text-emerald-400"></i>
+            <span>Citar (APA)</span>
+          </button>
+
+          <button 
+            onclick="markSavedToZotero('canonical:gtdb_2020')" 
+            title="Marcar como guardado en Zotero (archivar de novedades)"
+            class="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold bg-slate-800 hover:bg-red-950/40 hover:text-red-400 text-slate-300 border border-slate-700 transition-all cursor-pointer"
+          >
+            <i data-lucide="bookmark-check" class="w-3 h-3 text-red-400"></i>
+            <span>Guardado</span>
+          </button>
+
+          <button 
+            onclick="changePaperStatus('canonical:gtdb_2020', 'dismissed')" 
+            title="No me interesa (ocultar)"
+            class="p-1 rounded-lg text-slate-500 hover:text-rose-400 transition-colors cursor-pointer"
+          >
+            <i data-lucide="eye-off" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Title & Authors -->
+      <div>
+        <h3 class="font-bold text-sm text-slate-100 group-hover:text-emerald-300 transition-colors leading-snug">
+          <a href="https://doi.org/10.1093/bioinformatics/btz848" target="_blank" rel="noopener noreferrer" class="hover:underline flex items-center gap-1.5">
+            <span>GTDB-Tk: a toolkit to classify genomes with the Genome Taxonomy Database</span>
+            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 opacity-60 flex-shrink-0"></i>
+          </a>
+        </h3>
+        <p class="text-[11px] text-slate-400 mt-0.5 truncate">Chaumeil, P.-A., Mussig, A. J., Hugenholtz, P., &amp; Parks, D. H.</p>
+      </div>
+
+      <!-- Highlight -->
+      <div class="flex items-center gap-2 text-xs text-emerald-300/90 bg-emerald-950/20 border border-emerald-500/20 px-2.5 py-1 rounded-lg">
+        <i data-lucide="lightbulb" class="w-3.5 h-3.5 text-emerald-400 flex-shrink-0"></i>
+        <span class="font-medium">CANÓNICO: Estableció la taxonomía filogenética filogenéticamente coherente estandarizada para bacterias y arqueas.</span>
+      </div>
+    </div>
+    
+
+    <div class="bg-slate-900/70 border border-slate-800/90 hover:border-slate-700 rounded-xl p-3.5 flex flex-col gap-2 transition-all hover:bg-slate-900 group">
+      <!-- Embedded OpenURL COinS Tag for Zotero Connector extension -->
+      <span class="Z3988" title="url_ver=Z39.88-2004&amp;ctx_ver=Z39.88-2004&amp;rfr_id=info%3Asid%2Fzotero.org%3A2&amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Ajournal&amp;rft.genre=article&amp;rft.atitle=Nextflow+enables+reproducible+computational+workflows&amp;rft.jtitle=Nature+Biotechnology&amp;rft.date=2017&amp;rft_id=info%3Adoi%2F10.1038%2Fnbt.3820&amp;rft_id=https%3A%2F%2Fdoi.org%2F10.1038%2Fnbt.3820&amp;rft.au=Di+Tommaso&amp;rft.au=P.&amp;rft.au=Chatzou&amp;rft.au=M.&amp;rft.au=Floden"></span>
+
+      <!-- Row Top Line: Badges & Actions -->
+      <div class="flex items-center justify-between gap-3 flex-wrap sm:flex-nowrap">
+        <div class="flex items-center gap-2 flex-wrap text-xs">
+          <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg text-[11px] font-semibold border bg-amber-500/10 text-amber-300 border-amber-500/40">
+            <span class="w-1.5 h-1.5 rounded-full" style="background-color: #f59e0b"></span>
+            🏆 Descubrimientos Canónicos
+          </span>
+
+          <span class="text-slate-300 font-semibold text-[11px]">Nature Biotechnology</span>
+          <span class="text-slate-500 text-[11px]">•</span>
+          <span class="text-slate-400 text-[11px]">2017-04-11</span>
+          <span class="px-1.5 py-0.2 rounded text-[10px] font-mono font-bold bg-slate-800 text-slate-400 border border-slate-700">★ 96.0</span>
+        </div>
+
+        <!-- Action buttons toolbar -->
+        <div class="flex items-center gap-1">
+          
+        <button 
+          onclick="copyDoi('10.1038/nbt.3820')" 
+          title="Copiar DOI para la varita mágica 🪄 de Zotero"
+          class="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-mono font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-all cursor-pointer"
+        >
+          <i data-lucide="copy" class="w-3 h-3 text-emerald-400"></i>
+          <span>DOI</span>
+        </button>
+        
+
+          <a 
+            href="https://doi.org/10.1038/nbt.3820" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            title="Abrir publicación original (bioRxiv, PubMed, Journal)"
+            class="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold bg-slate-800 hover:bg-sky-950/40 hover:text-sky-300 text-slate-300 border border-slate-700 transition-all cursor-pointer"
+          >
+            <i data-lucide="external-link" class="w-3 h-3 text-sky-400"></i>
+            <span>Abrir</span>
+          </a>
+
+          <button 
+            onclick="openCiteModalById('canonical:nextflow_2017')" 
+            title="Ver cita en formato APA"
+            class="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold bg-slate-800 hover:bg-emerald-950/40 hover:text-emerald-400 text-slate-300 border border-slate-700 transition-all cursor-pointer"
+          >
+            <i data-lucide="quote" class="w-3 h-3 text-emerald-400"></i>
+            <span>Citar (APA)</span>
+          </button>
+
+          <button 
+            onclick="markSavedToZotero('canonical:nextflow_2017')" 
+            title="Marcar como guardado en Zotero (archivar de novedades)"
+            class="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold bg-slate-800 hover:bg-red-950/40 hover:text-red-400 text-slate-300 border border-slate-700 transition-all cursor-pointer"
+          >
+            <i data-lucide="bookmark-check" class="w-3 h-3 text-red-400"></i>
+            <span>Guardado</span>
+          </button>
+
+          <button 
+            onclick="changePaperStatus('canonical:nextflow_2017', 'dismissed')" 
+            title="No me interesa (ocultar)"
+            class="p-1 rounded-lg text-slate-500 hover:text-rose-400 transition-colors cursor-pointer"
+          >
+            <i data-lucide="eye-off" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Title & Authors -->
+      <div>
+        <h3 class="font-bold text-sm text-slate-100 group-hover:text-emerald-300 transition-colors leading-snug">
+          <a href="https://doi.org/10.1038/nbt.3820" target="_blank" rel="noopener noreferrer" class="hover:underline flex items-center gap-1.5">
+            <span>Nextflow enables reproducible computational workflows</span>
+            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 opacity-60 flex-shrink-0"></i>
+          </a>
+        </h3>
+        <p class="text-[11px] text-slate-400 mt-0.5 truncate">Di Tommaso, P., Chatzou, M., Floden, E. W., Barja, P. P., Palumbo, E., &amp; Notredame, C.</p>
+      </div>
+
+      <!-- Highlight -->
+      <div class="flex items-center gap-2 text-xs text-emerald-300/90 bg-emerald-950/20 border border-emerald-500/20 px-2.5 py-1 rounded-lg">
+        <i data-lucide="lightbulb" class="w-3.5 h-3.5 text-emerald-400 flex-shrink-0"></i>
+        <span class="font-medium">CANÓNICO: El sistema de flujos de trabajo reactivo que revolucionó la reproducibilidad ómica y dio origen al ecosistema nf-core.</span>
+      </div>
+    </div>
+    
+
+    <div class="bg-slate-900/70 border border-slate-800/90 hover:border-slate-700 rounded-xl p-3.5 flex flex-col gap-2 transition-all hover:bg-slate-900 group">
+      <!-- Embedded OpenURL COinS Tag for Zotero Connector extension -->
+      <span class="Z3988" title="url_ver=Z39.88-2004&amp;ctx_ver=Z39.88-2004&amp;rfr_id=info%3Asid%2Fzotero.org%3A2&amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Ajournal&amp;rft.genre=article&amp;rft.atitle=Structure+and+function+of+the+global+ocean+microbiome&amp;rft.jtitle=Science&amp;rft.date=2015&amp;rft_id=info%3Adoi%2F10.1126%2Fscience.1261359&amp;rft_id=https%3A%2F%2Fdoi.org%2F10.1126%2Fscience.1261359&amp;rft.au=Sunagawa&amp;rft.au=S.&amp;rft.au=Coelho&amp;rft.au=L.+P.&amp;rft.au=Chaffron"></span>
+
+      <!-- Row Top Line: Badges & Actions -->
+      <div class="flex items-center justify-between gap-3 flex-wrap sm:flex-nowrap">
+        <div class="flex items-center gap-2 flex-wrap text-xs">
+          <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg text-[11px] font-semibold border bg-amber-500/10 text-amber-300 border-amber-500/40">
+            <span class="w-1.5 h-1.5 rounded-full" style="background-color: #f59e0b"></span>
+            🏆 Descubrimientos Canónicos
+          </span>
+
+          <span class="text-slate-300 font-semibold text-[11px]">Science</span>
+          <span class="text-slate-500 text-[11px]">•</span>
+          <span class="text-slate-400 text-[11px]">2015-05-22</span>
+          <span class="px-1.5 py-0.2 rounded text-[10px] font-mono font-bold bg-slate-800 text-slate-400 border border-slate-700">★ 96.0</span>
+        </div>
+
+        <!-- Action buttons toolbar -->
+        <div class="flex items-center gap-1">
+          
+        <button 
+          onclick="copyDoi('10.1126/science.1261359')" 
+          title="Copiar DOI para la varita mágica 🪄 de Zotero"
+          class="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-mono font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-all cursor-pointer"
+        >
+          <i data-lucide="copy" class="w-3 h-3 text-emerald-400"></i>
+          <span>DOI</span>
+        </button>
+        
+
+          <a 
+            href="https://doi.org/10.1126/science.1261359" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            title="Abrir publicación original (bioRxiv, PubMed, Journal)"
+            class="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold bg-slate-800 hover:bg-sky-950/40 hover:text-sky-300 text-slate-300 border border-slate-700 transition-all cursor-pointer"
+          >
+            <i data-lucide="external-link" class="w-3 h-3 text-sky-400"></i>
+            <span>Abrir</span>
+          </a>
+
+          <button 
+            onclick="openCiteModalById('canonical:tara_oceans_2015')" 
+            title="Ver cita en formato APA"
+            class="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold bg-slate-800 hover:bg-emerald-950/40 hover:text-emerald-400 text-slate-300 border border-slate-700 transition-all cursor-pointer"
+          >
+            <i data-lucide="quote" class="w-3 h-3 text-emerald-400"></i>
+            <span>Citar (APA)</span>
+          </button>
+
+          <button 
+            onclick="markSavedToZotero('canonical:tara_oceans_2015')" 
+            title="Marcar como guardado en Zotero (archivar de novedades)"
+            class="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold bg-slate-800 hover:bg-red-950/40 hover:text-red-400 text-slate-300 border border-slate-700 transition-all cursor-pointer"
+          >
+            <i data-lucide="bookmark-check" class="w-3 h-3 text-red-400"></i>
+            <span>Guardado</span>
+          </button>
+
+          <button 
+            onclick="changePaperStatus('canonical:tara_oceans_2015', 'dismissed')" 
+            title="No me interesa (ocultar)"
+            class="p-1 rounded-lg text-slate-500 hover:text-rose-400 transition-colors cursor-pointer"
+          >
+            <i data-lucide="eye-off" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Title & Authors -->
+      <div>
+        <h3 class="font-bold text-sm text-slate-100 group-hover:text-emerald-300 transition-colors leading-snug">
+          <a href="https://doi.org/10.1126/science.1261359" target="_blank" rel="noopener noreferrer" class="hover:underline flex items-center gap-1.5">
+            <span>Structure and function of the global ocean microbiome</span>
+            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 opacity-60 flex-shrink-0"></i>
+          </a>
+        </h3>
+        <p class="text-[11px] text-slate-400 mt-0.5 truncate">Sunagawa, S., Coelho, L. P., Chaffron, S., Kultima, J. R., Labadie, K., Salazar, G., &amp; Bork, P.</p>
+      </div>
+
+      <!-- Highlight -->
+      <div class="flex items-center gap-2 text-xs text-emerald-300/90 bg-emerald-950/20 border border-emerald-500/20 px-2.5 py-1 rounded-lg">
+        <i data-lucide="lightbulb" class="w-3.5 h-3.5 text-emerald-400 flex-shrink-0"></i>
+        <span class="font-medium">CANÓNICO: El catálogo global de referencia de la metagenómica marina (Tara Oceans), revelando la estratificación térmica del microbioma pelágico.</span>
+      </div>
+    </div>
+    
+
+    <div class="bg-slate-900/70 border border-slate-800/90 hover:border-slate-700 rounded-xl p-3.5 flex flex-col gap-2 transition-all hover:bg-slate-900 group">
+      <!-- Embedded OpenURL COinS Tag for Zotero Connector extension -->
+      <span class="Z3988" title="url_ver=Z39.88-2004&amp;ctx_ver=Z39.88-2004&amp;rfr_id=info%3Asid%2Fzotero.org%3A2&amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Ajournal&amp;rft.genre=article&amp;rft.atitle=Species-level+functional+profiling+of+metagenomes+and+metatranscriptomes&amp;rft.jtitle=Nature+Methods&amp;rft.date=2018&amp;rft_id=info%3Adoi%2F10.1038%2Fs41592-018-0176-y&amp;rft_id=https%3A%2F%2Fdoi.org%2F10.1038%2Fs41592-018-0176-y&amp;rft.au=Franzosa&amp;rft.au=E.+A.&amp;rft.au=McIver&amp;rft.au=L.+J.&amp;rft.au=Rahnavard"></span>
+
+      <!-- Row Top Line: Badges & Actions -->
+      <div class="flex items-center justify-between gap-3 flex-wrap sm:flex-nowrap">
+        <div class="flex items-center gap-2 flex-wrap text-xs">
+          <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg text-[11px] font-semibold border bg-amber-500/10 text-amber-300 border-amber-500/40">
+            <span class="w-1.5 h-1.5 rounded-full" style="background-color: #f59e0b"></span>
+            🏆 Descubrimientos Canónicos
+          </span>
+
+          <span class="text-slate-300 font-semibold text-[11px]">Nature Methods</span>
+          <span class="text-slate-500 text-[11px]">•</span>
+          <span class="text-slate-400 text-[11px]">2018-10-15</span>
+          <span class="px-1.5 py-0.2 rounded text-[10px] font-mono font-bold bg-slate-800 text-slate-400 border border-slate-700">★ 95.0</span>
+        </div>
+
+        <!-- Action buttons toolbar -->
+        <div class="flex items-center gap-1">
+          
+        <button 
+          onclick="copyDoi('10.1038/s41592-018-0176-y')" 
+          title="Copiar DOI para la varita mágica 🪄 de Zotero"
+          class="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-mono font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-all cursor-pointer"
+        >
+          <i data-lucide="copy" class="w-3 h-3 text-emerald-400"></i>
+          <span>DOI</span>
+        </button>
+        
+
+          <a 
+            href="https://doi.org/10.1038/s41592-018-0176-y" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            title="Abrir publicación original (bioRxiv, PubMed, Journal)"
+            class="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold bg-slate-800 hover:bg-sky-950/40 hover:text-sky-300 text-slate-300 border border-slate-700 transition-all cursor-pointer"
+          >
+            <i data-lucide="external-link" class="w-3 h-3 text-sky-400"></i>
+            <span>Abrir</span>
+          </a>
+
+          <button 
+            onclick="openCiteModalById('canonical:humann2_2018')" 
+            title="Ver cita en formato APA"
+            class="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold bg-slate-800 hover:bg-emerald-950/40 hover:text-emerald-400 text-slate-300 border border-slate-700 transition-all cursor-pointer"
+          >
+            <i data-lucide="quote" class="w-3 h-3 text-emerald-400"></i>
+            <span>Citar (APA)</span>
+          </button>
+
+          <button 
+            onclick="markSavedToZotero('canonical:humann2_2018')" 
+            title="Marcar como guardado en Zotero (archivar de novedades)"
+            class="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold bg-slate-800 hover:bg-red-950/40 hover:text-red-400 text-slate-300 border border-slate-700 transition-all cursor-pointer"
+          >
+            <i data-lucide="bookmark-check" class="w-3 h-3 text-red-400"></i>
+            <span>Guardado</span>
+          </button>
+
+          <button 
+            onclick="changePaperStatus('canonical:humann2_2018', 'dismissed')" 
+            title="No me interesa (ocultar)"
+            class="p-1 rounded-lg text-slate-500 hover:text-rose-400 transition-colors cursor-pointer"
+          >
+            <i data-lucide="eye-off" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Title & Authors -->
+      <div>
+        <h3 class="font-bold text-sm text-slate-100 group-hover:text-emerald-300 transition-colors leading-snug">
+          <a href="https://doi.org/10.1038/s41592-018-0176-y" target="_blank" rel="noopener noreferrer" class="hover:underline flex items-center gap-1.5">
+            <span>Species-level functional profiling of metagenomes and metatranscriptomes</span>
+            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 opacity-60 flex-shrink-0"></i>
+          </a>
+        </h3>
+        <p class="text-[11px] text-slate-400 mt-0.5 truncate">Franzosa, E. A., McIver, L. J., Rahnavard, G., Thompson, L. R., Schirmer, M., Weingart, G., &amp; Huttenhower, C.</p>
+      </div>
+
+      <!-- Highlight -->
+      <div class="flex items-center gap-2 text-xs text-emerald-300/90 bg-emerald-950/20 border border-emerald-500/20 px-2.5 py-1 rounded-lg">
+        <i data-lucide="lightbulb" class="w-3.5 h-3.5 text-emerald-400 flex-shrink-0"></i>
+        <span class="font-medium">CANÓNICO: El método estándar para cuantificar abundancia y cobertura de vías metabólicas (UniRef/MetaCyc) atribuibles a especies.</span>
+      </div>
+    </div>
+    
+
+    <div class="bg-slate-900/70 border border-slate-800/90 hover:border-slate-700 rounded-xl p-3.5 flex flex-col gap-2 transition-all hover:bg-slate-900 group">
+      <!-- Embedded OpenURL COinS Tag for Zotero Connector extension -->
+      <span class="Z3988" title="url_ver=Z39.88-2004&amp;ctx_ver=Z39.88-2004&amp;rfr_id=info%3Asid%2Fzotero.org%3A2&amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Ajournal&amp;rft.genre=article&amp;rft.atitle=Snakemake%E2%80%94a+scalable+bioinformatics+workflow+engine&amp;rft.jtitle=Bioinformatics&amp;rft.date=2012&amp;rft_id=info%3Adoi%2F10.1093%2Fbioinformatics%2Fbts480&amp;rft_id=https%3A%2F%2Fdoi.org%2F10.1093%2Fbioinformatics%2Fbts480&amp;rft.au=K%C3%B6ster&amp;rft.au=J.&amp;rft.au=%26+Rahmann&amp;rft.au=S."></span>
+
+      <!-- Row Top Line: Badges & Actions -->
+      <div class="flex items-center justify-between gap-3 flex-wrap sm:flex-nowrap">
+        <div class="flex items-center gap-2 flex-wrap text-xs">
+          <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg text-[11px] font-semibold border bg-amber-500/10 text-amber-300 border-amber-500/40">
+            <span class="w-1.5 h-1.5 rounded-full" style="background-color: #f59e0b"></span>
+            🏆 Descubrimientos Canónicos
+          </span>
+
+          <span class="text-slate-300 font-semibold text-[11px]">Bioinformatics</span>
+          <span class="text-slate-500 text-[11px]">•</span>
+          <span class="text-slate-400 text-[11px]">2012-08-20</span>
+          <span class="px-1.5 py-0.2 rounded text-[10px] font-mono font-bold bg-slate-800 text-slate-400 border border-slate-700">★ 95.0</span>
+        </div>
+
+        <!-- Action buttons toolbar -->
+        <div class="flex items-center gap-1">
+          
+        <button 
+          onclick="copyDoi('10.1093/bioinformatics/bts480')" 
+          title="Copiar DOI para la varita mágica 🪄 de Zotero"
+          class="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-mono font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-all cursor-pointer"
+        >
+          <i data-lucide="copy" class="w-3 h-3 text-emerald-400"></i>
+          <span>DOI</span>
+        </button>
+        
+
+          <a 
+            href="https://doi.org/10.1093/bioinformatics/bts480" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            title="Abrir publicación original (bioRxiv, PubMed, Journal)"
+            class="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold bg-slate-800 hover:bg-sky-950/40 hover:text-sky-300 text-slate-300 border border-slate-700 transition-all cursor-pointer"
+          >
+            <i data-lucide="external-link" class="w-3 h-3 text-sky-400"></i>
+            <span>Abrir</span>
+          </a>
+
+          <button 
+            onclick="openCiteModalById('canonical:snakemake_2012')" 
+            title="Ver cita en formato APA"
+            class="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold bg-slate-800 hover:bg-emerald-950/40 hover:text-emerald-400 text-slate-300 border border-slate-700 transition-all cursor-pointer"
+          >
+            <i data-lucide="quote" class="w-3 h-3 text-emerald-400"></i>
+            <span>Citar (APA)</span>
+          </button>
+
+          <button 
+            onclick="markSavedToZotero('canonical:snakemake_2012')" 
+            title="Marcar como guardado en Zotero (archivar de novedades)"
+            class="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold bg-slate-800 hover:bg-red-950/40 hover:text-red-400 text-slate-300 border border-slate-700 transition-all cursor-pointer"
+          >
+            <i data-lucide="bookmark-check" class="w-3 h-3 text-red-400"></i>
+            <span>Guardado</span>
+          </button>
+
+          <button 
+            onclick="changePaperStatus('canonical:snakemake_2012', 'dismissed')" 
+            title="No me interesa (ocultar)"
+            class="p-1 rounded-lg text-slate-500 hover:text-rose-400 transition-colors cursor-pointer"
+          >
+            <i data-lucide="eye-off" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Title & Authors -->
+      <div>
+        <h3 class="font-bold text-sm text-slate-100 group-hover:text-emerald-300 transition-colors leading-snug">
+          <a href="https://doi.org/10.1093/bioinformatics/bts480" target="_blank" rel="noopener noreferrer" class="hover:underline flex items-center gap-1.5">
+            <span>Snakemake—a scalable bioinformatics workflow engine</span>
+            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 opacity-60 flex-shrink-0"></i>
+          </a>
+        </h3>
+        <p class="text-[11px] text-slate-400 mt-0.5 truncate">Köster, J., &amp; Rahmann, S.</p>
+      </div>
+
+      <!-- Highlight -->
+      <div class="flex items-center gap-2 text-xs text-emerald-300/90 bg-emerald-950/20 border border-emerald-500/20 px-2.5 py-1 rounded-lg">
+        <i data-lucide="lightbulb" class="w-3.5 h-3.5 text-emerald-400 flex-shrink-0"></i>
+        <span class="font-medium">CANÓNICO: El motor de workflows basado en Python que transformó la automatización de análisis reproducibles en bioinformática.</span>
+      </div>
+    </div>
+    
+
+    <div class="bg-slate-900/70 border border-slate-800/90 hover:border-slate-700 rounded-xl p-3.5 flex flex-col gap-2 transition-all hover:bg-slate-900 group">
+      <!-- Embedded OpenURL COinS Tag for Zotero Connector extension -->
+      <span class="Z3988" title="url_ver=Z39.88-2004&amp;ctx_ver=Z39.88-2004&amp;rfr_id=info%3Asid%2Fzotero.org%3A2&amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Ajournal&amp;rft.genre=article&amp;rft.atitle=Metagenomic+microbial+community+profiling+using+unique+clade-specific+marker+genes&amp;rft.jtitle=Nature+Methods&amp;rft.date=2012&amp;rft_id=info%3Adoi%2F10.1038%2Fnmeth.2066&amp;rft_id=https%3A%2F%2Fdoi.org%2F10.1038%2Fnmeth.2066&amp;rft.au=Segata&amp;rft.au=N.&amp;rft.au=Waldron&amp;rft.au=L.&amp;rft.au=Ballarini"></span>
+
+      <!-- Row Top Line: Badges & Actions -->
+      <div class="flex items-center justify-between gap-3 flex-wrap sm:flex-nowrap">
+        <div class="flex items-center gap-2 flex-wrap text-xs">
+          <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg text-[11px] font-semibold border bg-amber-500/10 text-amber-300 border-amber-500/40">
+            <span class="w-1.5 h-1.5 rounded-full" style="background-color: #f59e0b"></span>
+            🏆 Descubrimientos Canónicos
+          </span>
+
+          <span class="text-slate-300 font-semibold text-[11px]">Nature Methods</span>
+          <span class="text-slate-500 text-[11px]">•</span>
+          <span class="text-slate-400 text-[11px]">2012-06-10</span>
+          <span class="px-1.5 py-0.2 rounded text-[10px] font-mono font-bold bg-slate-800 text-slate-400 border border-slate-700">★ 95.0</span>
+        </div>
+
+        <!-- Action buttons toolbar -->
+        <div class="flex items-center gap-1">
+          
+        <button 
+          onclick="copyDoi('10.1038/nmeth.2066')" 
+          title="Copiar DOI para la varita mágica 🪄 de Zotero"
+          class="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-mono font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-all cursor-pointer"
+        >
+          <i data-lucide="copy" class="w-3 h-3 text-emerald-400"></i>
+          <span>DOI</span>
+        </button>
+        
+
+          <a 
+            href="https://doi.org/10.1038/nmeth.2066" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            title="Abrir publicación original (bioRxiv, PubMed, Journal)"
+            class="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold bg-slate-800 hover:bg-sky-950/40 hover:text-sky-300 text-slate-300 border border-slate-700 transition-all cursor-pointer"
+          >
+            <i data-lucide="external-link" class="w-3 h-3 text-sky-400"></i>
+            <span>Abrir</span>
+          </a>
+
+          <button 
+            onclick="openCiteModalById('canonical:metaphlan_2012')" 
+            title="Ver cita en formato APA"
+            class="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold bg-slate-800 hover:bg-emerald-950/40 hover:text-emerald-400 text-slate-300 border border-slate-700 transition-all cursor-pointer"
+          >
+            <i data-lucide="quote" class="w-3 h-3 text-emerald-400"></i>
+            <span>Citar (APA)</span>
+          </button>
+
+          <button 
+            onclick="markSavedToZotero('canonical:metaphlan_2012')" 
+            title="Marcar como guardado en Zotero (archivar de novedades)"
+            class="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold bg-slate-800 hover:bg-red-950/40 hover:text-red-400 text-slate-300 border border-slate-700 transition-all cursor-pointer"
+          >
+            <i data-lucide="bookmark-check" class="w-3 h-3 text-red-400"></i>
+            <span>Guardado</span>
+          </button>
+
+          <button 
+            onclick="changePaperStatus('canonical:metaphlan_2012', 'dismissed')" 
+            title="No me interesa (ocultar)"
+            class="p-1 rounded-lg text-slate-500 hover:text-rose-400 transition-colors cursor-pointer"
+          >
+            <i data-lucide="eye-off" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Title & Authors -->
+      <div>
+        <h3 class="font-bold text-sm text-slate-100 group-hover:text-emerald-300 transition-colors leading-snug">
+          <a href="https://doi.org/10.1038/nmeth.2066" target="_blank" rel="noopener noreferrer" class="hover:underline flex items-center gap-1.5">
+            <span>Metagenomic microbial community profiling using unique clade-specific marker genes</span>
+            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 opacity-60 flex-shrink-0"></i>
+          </a>
+        </h3>
+        <p class="text-[11px] text-slate-400 mt-0.5 truncate">Segata, N., Waldron, L., Ballarini, A., Narasimhan, V., Jousson, O., &amp; Huttenhower, C.</p>
+      </div>
+
+      <!-- Highlight -->
+      <div class="flex items-center gap-2 text-xs text-emerald-300/90 bg-emerald-950/20 border border-emerald-500/20 px-2.5 py-1 rounded-lg">
+        <i data-lucide="lightbulb" class="w-3.5 h-3.5 text-emerald-400 flex-shrink-0"></i>
+        <span class="font-medium">CANÓNICO: Introdujo el perfilado taxonómico por marcadores únicos de clado, permitiendo estimar abundancias relativas con bajo cómputo.</span>
+      </div>
+    </div>
+    
+
+    <div class="bg-slate-900/70 border border-slate-800/90 hover:border-slate-700 rounded-xl p-3.5 flex flex-col gap-2 transition-all hover:bg-slate-900 group">
+      <!-- Embedded OpenURL COinS Tag for Zotero Connector extension -->
+      <span class="Z3988" title="url_ver=Z39.88-2004&amp;ctx_ver=Z39.88-2004&amp;rfr_id=info%3Asid%2Fzotero.org%3A2&amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Ajournal&amp;rft.genre=article&amp;rft.atitle=SPAdes%3A+a+new+genome+assembly+algorithm+and+its+applications+to+single-cell+sequencing&amp;rft.jtitle=Journal+of+Computational+Biology&amp;rft.date=2012&amp;rft_id=info%3Adoi%2F10.1089%2Fcmb.2012.0021&amp;rft_id=https%3A%2F%2Fdoi.org%2F10.1089%2Fcmb.2012.0021&amp;rft.au=Bankevich&amp;rft.au=A.&amp;rft.au=Nurk&amp;rft.au=S.&amp;rft.au=Antipov"></span>
+
+      <!-- Row Top Line: Badges & Actions -->
+      <div class="flex items-center justify-between gap-3 flex-wrap sm:flex-nowrap">
+        <div class="flex items-center gap-2 flex-wrap text-xs">
+          <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg text-[11px] font-semibold border bg-amber-500/10 text-amber-300 border-amber-500/40">
+            <span class="w-1.5 h-1.5 rounded-full" style="background-color: #f59e0b"></span>
+            🏆 Descubrimientos Canónicos
+          </span>
+
+          <span class="text-slate-300 font-semibold text-[11px]">Journal of Computational Biology</span>
+          <span class="text-slate-500 text-[11px]">•</span>
+          <span class="text-slate-400 text-[11px]">2012-05-01</span>
+          <span class="px-1.5 py-0.2 rounded text-[10px] font-mono font-bold bg-slate-800 text-slate-400 border border-slate-700">★ 95.0</span>
+        </div>
+
+        <!-- Action buttons toolbar -->
+        <div class="flex items-center gap-1">
+          
+        <button 
+          onclick="copyDoi('10.1089/cmb.2012.0021')" 
+          title="Copiar DOI para la varita mágica 🪄 de Zotero"
+          class="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-mono font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-all cursor-pointer"
+        >
+          <i data-lucide="copy" class="w-3 h-3 text-emerald-400"></i>
+          <span>DOI</span>
+        </button>
+        
+
+          <a 
+            href="https://doi.org/10.1089/cmb.2012.0021" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            title="Abrir publicación original (bioRxiv, PubMed, Journal)"
+            class="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold bg-slate-800 hover:bg-sky-950/40 hover:text-sky-300 text-slate-300 border border-slate-700 transition-all cursor-pointer"
+          >
+            <i data-lucide="external-link" class="w-3 h-3 text-sky-400"></i>
+            <span>Abrir</span>
+          </a>
+
+          <button 
+            onclick="openCiteModalById('canonical:spades_2012')" 
+            title="Ver cita en formato APA"
+            class="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold bg-slate-800 hover:bg-emerald-950/40 hover:text-emerald-400 text-slate-300 border border-slate-700 transition-all cursor-pointer"
+          >
+            <i data-lucide="quote" class="w-3 h-3 text-emerald-400"></i>
+            <span>Citar (APA)</span>
+          </button>
+
+          <button 
+            onclick="markSavedToZotero('canonical:spades_2012')" 
+            title="Marcar como guardado en Zotero (archivar de novedades)"
+            class="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold bg-slate-800 hover:bg-red-950/40 hover:text-red-400 text-slate-300 border border-slate-700 transition-all cursor-pointer"
+          >
+            <i data-lucide="bookmark-check" class="w-3 h-3 text-red-400"></i>
+            <span>Guardado</span>
+          </button>
+
+          <button 
+            onclick="changePaperStatus('canonical:spades_2012', 'dismissed')" 
+            title="No me interesa (ocultar)"
+            class="p-1 rounded-lg text-slate-500 hover:text-rose-400 transition-colors cursor-pointer"
+          >
+            <i data-lucide="eye-off" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Title & Authors -->
+      <div>
+        <h3 class="font-bold text-sm text-slate-100 group-hover:text-emerald-300 transition-colors leading-snug">
+          <a href="https://doi.org/10.1089/cmb.2012.0021" target="_blank" rel="noopener noreferrer" class="hover:underline flex items-center gap-1.5">
+            <span>SPAdes: a new genome assembly algorithm and its applications to single-cell sequencing</span>
+            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 opacity-60 flex-shrink-0"></i>
+          </a>
+        </h3>
+        <p class="text-[11px] text-slate-400 mt-0.5 truncate">Bankevich, A., Nurk, S., Antipov, D., Gurevich, A. A., Dvorkin, M., Kulikov, A. S., &amp; Pevzner, P. A.</p>
+      </div>
+
+      <!-- Highlight -->
+      <div class="flex items-center gap-2 text-xs text-emerald-300/90 bg-emerald-950/20 border border-emerald-500/20 px-2.5 py-1 rounded-lg">
+        <i data-lucide="lightbulb" class="w-3.5 h-3.5 text-emerald-400 flex-shrink-0"></i>
+        <span class="font-medium">CANÓNICO: Algoritmo de ensamblado de Bruijn multiescala (metaSPAdes) que redefinió la reconstrucción de genomas aislados y metagenomas.</span>
+      </div>
+    </div>
+    
+
+    <div class="bg-slate-900/70 border border-slate-800/90 hover:border-slate-700 rounded-xl p-3.5 flex flex-col gap-2 transition-all hover:bg-slate-900 group">
+      <!-- Embedded OpenURL COinS Tag for Zotero Connector extension -->
+      <span class="Z3988" title="url_ver=Z39.88-2004&amp;ctx_ver=Z39.88-2004&amp;rfr_id=info%3Asid%2Fzotero.org%3A2&amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Ajournal&amp;rft.genre=article&amp;rft.atitle=Anvi%27o%3A+an+advanced+analysis+and+visualization+platform+for+%27omics+data&amp;rft.jtitle=PeerJ&amp;rft.date=2015&amp;rft_id=info%3Adoi%2F10.7717%2Fpeerj.1319&amp;rft_id=https%3A%2F%2Fdoi.org%2F10.7717%2Fpeerj.1319&amp;rft.au=Eren&amp;rft.au=A.+M.&amp;rft.au=Esen&amp;rft.au=%C3%96.+C.&amp;rft.au=Quince"></span>
+
+      <!-- Row Top Line: Badges & Actions -->
+      <div class="flex items-center justify-between gap-3 flex-wrap sm:flex-nowrap">
+        <div class="flex items-center gap-2 flex-wrap text-xs">
+          <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg text-[11px] font-semibold border bg-amber-500/10 text-amber-300 border-amber-500/40">
+            <span class="w-1.5 h-1.5 rounded-full" style="background-color: #f59e0b"></span>
+            🏆 Descubrimientos Canónicos
+          </span>
+
+          <span class="text-slate-300 font-semibold text-[11px]">PeerJ</span>
+          <span class="text-slate-500 text-[11px]">•</span>
+          <span class="text-slate-400 text-[11px]">2015-10-08</span>
+          <span class="px-1.5 py-0.2 rounded text-[10px] font-mono font-bold bg-slate-800 text-slate-400 border border-slate-700">★ 94.0</span>
+        </div>
+
+        <!-- Action buttons toolbar -->
+        <div class="flex items-center gap-1">
+          
+        <button 
+          onclick="copyDoi('10.7717/peerj.1319')" 
+          title="Copiar DOI para la varita mágica 🪄 de Zotero"
+          class="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-mono font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-all cursor-pointer"
+        >
+          <i data-lucide="copy" class="w-3 h-3 text-emerald-400"></i>
+          <span>DOI</span>
+        </button>
+        
+
+          <a 
+            href="https://doi.org/10.7717/peerj.1319" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            title="Abrir publicación original (bioRxiv, PubMed, Journal)"
+            class="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold bg-slate-800 hover:bg-sky-950/40 hover:text-sky-300 text-slate-300 border border-slate-700 transition-all cursor-pointer"
+          >
+            <i data-lucide="external-link" class="w-3 h-3 text-sky-400"></i>
+            <span>Abrir</span>
+          </a>
+
+          <button 
+            onclick="openCiteModalById('canonical:anvio_2015')" 
+            title="Ver cita en formato APA"
+            class="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold bg-slate-800 hover:bg-emerald-950/40 hover:text-emerald-400 text-slate-300 border border-slate-700 transition-all cursor-pointer"
+          >
+            <i data-lucide="quote" class="w-3 h-3 text-emerald-400"></i>
+            <span>Citar (APA)</span>
+          </button>
+
+          <button 
+            onclick="markSavedToZotero('canonical:anvio_2015')" 
+            title="Marcar como guardado en Zotero (archivar de novedades)"
+            class="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold bg-slate-800 hover:bg-red-950/40 hover:text-red-400 text-slate-300 border border-slate-700 transition-all cursor-pointer"
+          >
+            <i data-lucide="bookmark-check" class="w-3 h-3 text-red-400"></i>
+            <span>Guardado</span>
+          </button>
+
+          <button 
+            onclick="changePaperStatus('canonical:anvio_2015', 'dismissed')" 
+            title="No me interesa (ocultar)"
+            class="p-1 rounded-lg text-slate-500 hover:text-rose-400 transition-colors cursor-pointer"
+          >
+            <i data-lucide="eye-off" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Title & Authors -->
+      <div>
+        <h3 class="font-bold text-sm text-slate-100 group-hover:text-emerald-300 transition-colors leading-snug">
+          <a href="https://doi.org/10.7717/peerj.1319" target="_blank" rel="noopener noreferrer" class="hover:underline flex items-center gap-1.5">
+            <span>Anvi&#x27;o: an advanced analysis and visualization platform for &#x27;omics data</span>
+            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 opacity-60 flex-shrink-0"></i>
+          </a>
+        </h3>
+        <p class="text-[11px] text-slate-400 mt-0.5 truncate">Eren, A. M., Esen, Ö. C., Quince, C., Vineis, J. H., Morrison, H. G., Sogin, M. L., &amp; Delmont, T. O.</p>
+      </div>
+
+      <!-- Highlight -->
+      <div class="flex items-center gap-2 text-xs text-emerald-300/90 bg-emerald-950/20 border border-emerald-500/20 px-2.5 py-1 rounded-lg">
+        <i data-lucide="lightbulb" class="w-3.5 h-3.5 text-emerald-400 flex-shrink-0"></i>
+        <span class="font-medium">CANÓNICO: Plataforma interactiva e integral para refinamiento manual de MAGs, pangenómica y visualización multi-ómica.</span>
+      </div>
+    </div>
+    
+
+    <div class="bg-slate-900/70 border border-slate-800/90 hover:border-slate-700 rounded-xl p-3.5 flex flex-col gap-2 transition-all hover:bg-slate-900 group">
+      <!-- Embedded OpenURL COinS Tag for Zotero Connector extension -->
+      <span class="Z3988" title="url_ver=Z39.88-2004&amp;ctx_ver=Z39.88-2004&amp;rfr_id=info%3Asid%2Fzotero.org%3A2&amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Ajournal&amp;rft.genre=article&amp;rft.atitle=MultiQC%3A+summarize+analysis+results+for+multiple+tools+and+samples+in+a+single+report&amp;rft.jtitle=Bioinformatics&amp;rft.date=2016&amp;rft_id=info%3Adoi%2F10.1093%2Fbioinformatics%2Fbtw354&amp;rft_id=https%3A%2F%2Fdoi.org%2F10.1093%2Fbioinformatics%2Fbtw354&amp;rft.au=Ewels&amp;rft.au=P.&amp;rft.au=Magnusson&amp;rft.au=M.&amp;rft.au=Lundin"></span>
+
+      <!-- Row Top Line: Badges & Actions -->
+      <div class="flex items-center justify-between gap-3 flex-wrap sm:flex-nowrap">
+        <div class="flex items-center gap-2 flex-wrap text-xs">
+          <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg text-[11px] font-semibold border bg-amber-500/10 text-amber-300 border-amber-500/40">
+            <span class="w-1.5 h-1.5 rounded-full" style="background-color: #f59e0b"></span>
+            🏆 Descubrimientos Canónicos
+          </span>
+
+          <span class="text-slate-300 font-semibold text-[11px]">Bioinformatics</span>
+          <span class="text-slate-500 text-[11px]">•</span>
+          <span class="text-slate-400 text-[11px]">2016-06-16</span>
+          <span class="px-1.5 py-0.2 rounded text-[10px] font-mono font-bold bg-slate-800 text-slate-400 border border-slate-700">★ 93.0</span>
+        </div>
+
+        <!-- Action buttons toolbar -->
+        <div class="flex items-center gap-1">
+          
+        <button 
+          onclick="copyDoi('10.1093/bioinformatics/btw354')" 
+          title="Copiar DOI para la varita mágica 🪄 de Zotero"
+          class="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-mono font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-all cursor-pointer"
+        >
+          <i data-lucide="copy" class="w-3 h-3 text-emerald-400"></i>
+          <span>DOI</span>
+        </button>
+        
+
+          <a 
+            href="https://doi.org/10.1093/bioinformatics/btw354" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            title="Abrir publicación original (bioRxiv, PubMed, Journal)"
+            class="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold bg-slate-800 hover:bg-sky-950/40 hover:text-sky-300 text-slate-300 border border-slate-700 transition-all cursor-pointer"
+          >
+            <i data-lucide="external-link" class="w-3 h-3 text-sky-400"></i>
+            <span>Abrir</span>
+          </a>
+
+          <button 
+            onclick="openCiteModalById('canonical:multiqc_2016')" 
+            title="Ver cita en formato APA"
+            class="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold bg-slate-800 hover:bg-emerald-950/40 hover:text-emerald-400 text-slate-300 border border-slate-700 transition-all cursor-pointer"
+          >
+            <i data-lucide="quote" class="w-3 h-3 text-emerald-400"></i>
+            <span>Citar (APA)</span>
+          </button>
+
+          <button 
+            onclick="markSavedToZotero('canonical:multiqc_2016')" 
+            title="Marcar como guardado en Zotero (archivar de novedades)"
+            class="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold bg-slate-800 hover:bg-red-950/40 hover:text-red-400 text-slate-300 border border-slate-700 transition-all cursor-pointer"
+          >
+            <i data-lucide="bookmark-check" class="w-3 h-3 text-red-400"></i>
+            <span>Guardado</span>
+          </button>
+
+          <button 
+            onclick="changePaperStatus('canonical:multiqc_2016', 'dismissed')" 
+            title="No me interesa (ocultar)"
+            class="p-1 rounded-lg text-slate-500 hover:text-rose-400 transition-colors cursor-pointer"
+          >
+            <i data-lucide="eye-off" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Title & Authors -->
+      <div>
+        <h3 class="font-bold text-sm text-slate-100 group-hover:text-emerald-300 transition-colors leading-snug">
+          <a href="https://doi.org/10.1093/bioinformatics/btw354" target="_blank" rel="noopener noreferrer" class="hover:underline flex items-center gap-1.5">
+            <span>MultiQC: summarize analysis results for multiple tools and samples in a single report</span>
+            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 opacity-60 flex-shrink-0"></i>
+          </a>
+        </h3>
+        <p class="text-[11px] text-slate-400 mt-0.5 truncate">Ewels, P., Magnusson, M., Lundin, S., &amp; Käller, M.</p>
+      </div>
+
+      <!-- Highlight -->
+      <div class="flex items-center gap-2 text-xs text-emerald-300/90 bg-emerald-950/20 border border-emerald-500/20 px-2.5 py-1 rounded-lg">
+        <i data-lucide="lightbulb" class="w-3.5 h-3.5 text-emerald-400 flex-shrink-0"></i>
+        <span class="font-medium">CANÓNICO: Herramienta estándar indispensable para consolidar reportes de control de calidad (FastQC, Bowtie, etc.) en un único HTML.</span>
+      </div>
+    </div>
+    
+
+    <div class="bg-slate-900/70 border border-slate-800/90 hover:border-slate-700 rounded-xl p-3.5 flex flex-col gap-2 transition-all hover:bg-slate-900 group">
+      <!-- Embedded OpenURL COinS Tag for Zotero Connector extension -->
+      <span class="Z3988" title="url_ver=Z39.88-2004&amp;ctx_ver=Z39.88-2004&amp;rfr_id=info%3Asid%2Fzotero.org%3A2&amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Ajournal&amp;rft.genre=article&amp;rft.atitle=Evaluating+metagenomic+analyses+for+undercharacterized+environments&amp;rft.jtitle=Genome+biology&amp;rft.date=2026&amp;rft_id=info%3Adoi%2F10.1186%2Fs13059-026-04318-1&amp;rft_id=https%3A%2F%2Fdoi.org%2F10.1186%2Fs13059-026-04318-1&amp;rft.au=William+A.+Nickols&amp;rft.au=Lauren+J.+McIver&amp;rft.au=Aaron+M.+Walsh&amp;rft.au=Yancong+Zhang&amp;rft.au=Jacob+T.+Nearing"></span>
+
+      <!-- Row Top Line: Badges & Actions -->
+      <div class="flex items-center justify-between gap-3 flex-wrap sm:flex-nowrap">
+        <div class="flex items-center gap-2 flex-wrap text-xs">
+          <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg text-[11px] font-semibold border bg-indigo-500/10 text-indigo-400 border-indigo-500/30">
+            <span class="w-1.5 h-1.5 rounded-full" style="background-color: #6366f1"></span>
+            ADN Total / Shotgun Illumina
+          </span>
+
+          <span class="text-slate-300 font-semibold text-[11px]">Genome biology</span>
+          <span class="text-slate-500 text-[11px]">•</span>
+          <span class="text-slate-400 text-[11px]">2026-11-25</span>
+          <span class="px-1.5 py-0.2 rounded text-[10px] font-mono font-bold bg-slate-800 text-slate-400 border border-slate-700">★ 92.8</span>
+        </div>
+
+        <!-- Action buttons toolbar -->
+        <div class="flex items-center gap-1">
+          
+        <button 
+          onclick="copyDoi('10.1186/s13059-026-04318-1')" 
+          title="Copiar DOI para la varita mágica 🪄 de Zotero"
+          class="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-mono font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-all cursor-pointer"
+        >
+          <i data-lucide="copy" class="w-3 h-3 text-emerald-400"></i>
+          <span>DOI</span>
+        </button>
+        
+
+          <a 
+            href="https://doi.org/10.1186/s13059-026-04318-1" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            title="Abrir publicación original (bioRxiv, PubMed, Journal)"
+            class="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold bg-slate-800 hover:bg-sky-950/40 hover:text-sky-300 text-slate-300 border border-slate-700 transition-all cursor-pointer"
+          >
+            <i data-lucide="external-link" class="w-3 h-3 text-sky-400"></i>
+            <span>Abrir</span>
+          </a>
+
+          <button 
+            onclick="openCiteModalById('openalex:10.1186/s13059-026-04318-1')" 
+            title="Ver cita en formato APA"
+            class="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold bg-slate-800 hover:bg-emerald-950/40 hover:text-emerald-400 text-slate-300 border border-slate-700 transition-all cursor-pointer"
+          >
+            <i data-lucide="quote" class="w-3 h-3 text-emerald-400"></i>
+            <span>Citar (APA)</span>
+          </button>
+
+          <button 
+            onclick="markSavedToZotero('openalex:10.1186/s13059-026-04318-1')" 
+            title="Marcar como guardado en Zotero (archivar de novedades)"
+            class="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold bg-slate-800 hover:bg-red-950/40 hover:text-red-400 text-slate-300 border border-slate-700 transition-all cursor-pointer"
+          >
+            <i data-lucide="bookmark-check" class="w-3 h-3 text-red-400"></i>
+            <span>Guardado</span>
+          </button>
+
+          <button 
+            onclick="changePaperStatus('openalex:10.1186/s13059-026-04318-1', 'dismissed')" 
+            title="No me interesa (ocultar)"
+            class="p-1 rounded-lg text-slate-500 hover:text-rose-400 transition-colors cursor-pointer"
+          >
+            <i data-lucide="eye-off" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Title & Authors -->
+      <div>
+        <h3 class="font-bold text-sm text-slate-100 group-hover:text-emerald-300 transition-colors leading-snug">
+          <a href="https://doi.org/10.1186/s13059-026-04318-1" target="_blank" rel="noopener noreferrer" class="hover:underline flex items-center gap-1.5">
+            <span>Evaluating metagenomic analyses for undercharacterized environments</span>
+            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 opacity-60 flex-shrink-0"></i>
+          </a>
+        </h3>
+        <p class="text-[11px] text-slate-400 mt-0.5 truncate">William A. Nickols, Lauren J. McIver, Aaron M. Walsh, Yancong Zhang, Jacob T. Nearing</p>
+      </div>
+
+      <!-- Highlight -->
+      <div class="flex items-center gap-2 text-xs text-emerald-300/90 bg-emerald-950/20 border border-emerald-500/20 px-2.5 py-1 rounded-lg">
+        <i data-lucide="lightbulb" class="w-3.5 h-3.5 text-emerald-400 flex-shrink-0"></i>
+        <span class="font-medium">Metodología y aplicaciones de secuenciación metagenómica shotgun con Illumina.</span>
+      </div>
+    </div>
+    
+
+    <div class="bg-slate-900/70 border border-slate-800/90 hover:border-slate-700 rounded-xl p-3.5 flex flex-col gap-2 transition-all hover:bg-slate-900 group">
+      <!-- Embedded OpenURL COinS Tag for Zotero Connector extension -->
+      <span class="Z3988" title="url_ver=Z39.88-2004&amp;ctx_ver=Z39.88-2004&amp;rfr_id=info%3Asid%2Fzotero.org%3A2&amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Ajournal&amp;rft.genre=article&amp;rft.atitle=A+long-read+metagenomic+catalog+of+near-finished+bacterial+genomes+from+Shanghai+pet+dogs+captures+gut+microbial+diversity+across+geographically+distinct+cohorts&amp;rft.jtitle=Genome+biology&amp;rft.date=2026&amp;rft_id=info%3Adoi%2F10.1186%2Fs13059-026-04360-z&amp;rft_id=https%3A%2F%2Fdoi.org%2F10.1186%2Fs13059-026-04360-z&amp;rft.au=Anna+Cusc%C3%B3&amp;rft.au=Yiqian+Duan&amp;rft.au=Fernando+Gil&amp;rft.au=Alex+Chklovski&amp;rft.au=M+Nithya+Kruthi"></span>
+
+      <!-- Row Top Line: Badges & Actions -->
+      <div class="flex items-center justify-between gap-3 flex-wrap sm:flex-nowrap">
+        <div class="flex items-center gap-2 flex-wrap text-xs">
+          <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg text-[11px] font-semibold border bg-purple-500/10 text-purple-400 border-purple-500/30">
+            <span class="w-1.5 h-1.5 rounded-full" style="background-color: #a855f7"></span>
+            Ensamblado & MAGs
+          </span>
+
+          <span class="text-slate-300 font-semibold text-[11px]">Genome biology</span>
+          <span class="text-slate-500 text-[11px]">•</span>
+          <span class="text-slate-400 text-[11px]">2026-11-25</span>
+          <span class="px-1.5 py-0.2 rounded text-[10px] font-mono font-bold bg-slate-800 text-slate-400 border border-slate-700">★ 89.4</span>
+        </div>
+
+        <!-- Action buttons toolbar -->
+        <div class="flex items-center gap-1">
+          
+        <button 
+          onclick="copyDoi('10.1186/s13059-026-04360-z')" 
+          title="Copiar DOI para la varita mágica 🪄 de Zotero"
+          class="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-mono font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-all cursor-pointer"
+        >
+          <i data-lucide="copy" class="w-3 h-3 text-emerald-400"></i>
+          <span>DOI</span>
+        </button>
+        
+
+          <a 
+            href="https://doi.org/10.1186/s13059-026-04360-z" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            title="Abrir publicación original (bioRxiv, PubMed, Journal)"
+            class="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold bg-slate-800 hover:bg-sky-950/40 hover:text-sky-300 text-slate-300 border border-slate-700 transition-all cursor-pointer"
+          >
+            <i data-lucide="external-link" class="w-3 h-3 text-sky-400"></i>
+            <span>Abrir</span>
+          </a>
+
+          <button 
+            onclick="openCiteModalById('openalex:10.1186/s13059-026-04360-z')" 
+            title="Ver cita en formato APA"
+            class="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold bg-slate-800 hover:bg-emerald-950/40 hover:text-emerald-400 text-slate-300 border border-slate-700 transition-all cursor-pointer"
+          >
+            <i data-lucide="quote" class="w-3 h-3 text-emerald-400"></i>
+            <span>Citar (APA)</span>
+          </button>
+
+          <button 
+            onclick="markSavedToZotero('openalex:10.1186/s13059-026-04360-z')" 
+            title="Marcar como guardado en Zotero (archivar de novedades)"
+            class="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold bg-slate-800 hover:bg-red-950/40 hover:text-red-400 text-slate-300 border border-slate-700 transition-all cursor-pointer"
+          >
+            <i data-lucide="bookmark-check" class="w-3 h-3 text-red-400"></i>
+            <span>Guardado</span>
+          </button>
+
+          <button 
+            onclick="changePaperStatus('openalex:10.1186/s13059-026-04360-z', 'dismissed')" 
+            title="No me interesa (ocultar)"
+            class="p-1 rounded-lg text-slate-500 hover:text-rose-400 transition-colors cursor-pointer"
+          >
+            <i data-lucide="eye-off" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Title & Authors -->
+      <div>
+        <h3 class="font-bold text-sm text-slate-100 group-hover:text-emerald-300 transition-colors leading-snug">
+          <a href="https://doi.org/10.1186/s13059-026-04360-z" target="_blank" rel="noopener noreferrer" class="hover:underline flex items-center gap-1.5">
+            <span>A long-read metagenomic catalog of near-finished bacterial genomes from Shanghai pet dogs captures gut microbial diversity across geographically distinct cohorts</span>
+            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 opacity-60 flex-shrink-0"></i>
+          </a>
+        </h3>
+        <p class="text-[11px] text-slate-400 mt-0.5 truncate">Anna Cuscó, Yiqian Duan, Fernando Gil, Alex Chklovski, M Nithya Kruthi</p>
+      </div>
+
+      <!-- Highlight -->
+      <div class="flex items-center gap-2 text-xs text-emerald-300/90 bg-emerald-950/20 border border-emerald-500/20 px-2.5 py-1 rounded-lg">
+        <i data-lucide="lightbulb" class="w-3.5 h-3.5 text-emerald-400 flex-shrink-0"></i>
+        <span class="font-medium">Criterios rigurosos y herramientas para control de calidad y desreplicación de MAGs.</span>
+      </div>
+    </div>
+    
+
+    <div class="bg-slate-900/70 border border-slate-800/90 hover:border-slate-700 rounded-xl p-3.5 flex flex-col gap-2 transition-all hover:bg-slate-900 group">
+      <!-- Embedded OpenURL COinS Tag for Zotero Connector extension -->
+      <span class="Z3988" title="url_ver=Z39.88-2004&amp;ctx_ver=Z39.88-2004&amp;rfr_id=info%3Asid%2Fzotero.org%3A2&amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Ajournal&amp;rft.genre=article&amp;rft.atitle=Reclamation+of+wetlands+into+aquaculture+ponds+alters+community+structure+of+methanogenic+archaea+and+associated+methanogenic+pathways+along+China%27s+east+coast&amp;rft.jtitle=Environmental+research&amp;rft.date=2026&amp;rft_id=info%3Adoi%2F10.1016%2Fj.envres.2026.126276&amp;rft_id=https%3A%2F%2Fdoi.org%2F10.1016%2Fj.envres.2026.126276&amp;rft.au=Song+Y&amp;rft.au=Wang+W&amp;rft.au=Yang+W&amp;rft.au=Jin+Y&amp;rft.au=Shen+L."></span>
+
+      <!-- Row Top Line: Badges & Actions -->
+      <div class="flex items-center justify-between gap-3 flex-wrap sm:flex-nowrap">
+        <div class="flex items-center gap-2 flex-wrap text-xs">
+          <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg text-[11px] font-semibold border bg-sky-500/10 text-sky-400 border-sky-500/30">
+            <span class="w-1.5 h-1.5 rounded-full" style="background-color: #0ea5e9"></span>
+            Agua No Oceánica (Dulce)
+          </span>
+
+          <span class="text-slate-300 font-semibold text-[11px]">Environmental research</span>
+          <span class="text-slate-500 text-[11px]">•</span>
+          <span class="text-slate-400 text-[11px]">2026-11-24</span>
+          <span class="px-1.5 py-0.2 rounded text-[10px] font-mono font-bold bg-slate-800 text-slate-400 border border-slate-700">★ 89.4</span>
+        </div>
+
+        <!-- Action buttons toolbar -->
+        <div class="flex items-center gap-1">
+          
+        <button 
+          onclick="copyDoi('10.1016/j.envres.2026.126276')" 
+          title="Copiar DOI para la varita mágica 🪄 de Zotero"
+          class="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-mono font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-all cursor-pointer"
+        >
+          <i data-lucide="copy" class="w-3 h-3 text-emerald-400"></i>
+          <span>DOI</span>
+        </button>
+        
+
+          <a 
+            href="https://doi.org/10.1016/j.envres.2026.126276" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            title="Abrir publicación original (bioRxiv, PubMed, Journal)"
+            class="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold bg-slate-800 hover:bg-sky-950/40 hover:text-sky-300 text-slate-300 border border-slate-700 transition-all cursor-pointer"
+          >
+            <i data-lucide="external-link" class="w-3 h-3 text-sky-400"></i>
+            <span>Abrir</span>
+          </a>
+
+          <button 
+            onclick="openCiteModalById('doi:10.1016/j.envres.2026.126276')" 
+            title="Ver cita en formato APA"
+            class="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold bg-slate-800 hover:bg-emerald-950/40 hover:text-emerald-400 text-slate-300 border border-slate-700 transition-all cursor-pointer"
+          >
+            <i data-lucide="quote" class="w-3 h-3 text-emerald-400"></i>
+            <span>Citar (APA)</span>
+          </button>
+
+          <button 
+            onclick="markSavedToZotero('doi:10.1016/j.envres.2026.126276')" 
+            title="Marcar como guardado en Zotero (archivar de novedades)"
+            class="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold bg-slate-800 hover:bg-red-950/40 hover:text-red-400 text-slate-300 border border-slate-700 transition-all cursor-pointer"
+          >
+            <i data-lucide="bookmark-check" class="w-3 h-3 text-red-400"></i>
+            <span>Guardado</span>
+          </button>
+
+          <button 
+            onclick="changePaperStatus('doi:10.1016/j.envres.2026.126276', 'dismissed')" 
+            title="No me interesa (ocultar)"
+            class="p-1 rounded-lg text-slate-500 hover:text-rose-400 transition-colors cursor-pointer"
+          >
+            <i data-lucide="eye-off" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Title & Authors -->
+      <div>
+        <h3 class="font-bold text-sm text-slate-100 group-hover:text-emerald-300 transition-colors leading-snug">
+          <a href="https://doi.org/10.1016/j.envres.2026.126276" target="_blank" rel="noopener noreferrer" class="hover:underline flex items-center gap-1.5">
+            <span>Reclamation of wetlands into aquaculture ponds alters community structure of methanogenic archaea and associated methanogenic pathways along China&#x27;s east coast</span>
+            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 opacity-60 flex-shrink-0"></i>
+          </a>
+        </h3>
+        <p class="text-[11px] text-slate-400 mt-0.5 truncate">Song Y, Wang W, Yang W, Jin Y, Shen L.</p>
+      </div>
+
+      <!-- Highlight -->
+      <div class="flex items-center gap-2 text-xs text-emerald-300/90 bg-emerald-950/20 border border-emerald-500/20 px-2.5 py-1 rounded-lg">
+        <i data-lucide="lightbulb" class="w-3.5 h-3.5 text-emerald-400 flex-shrink-0"></i>
+        <span class="font-medium">Variación espacio-temporal del microbioma y resistoma en sistemas fluviales.</span>
+      </div>
+    </div>
+    
     </div>
 
     <!-- EMPTY STATE -->
@@ -369,7 +1699,11 @@
       await loadStats();
       await loadPapers();
       setupSearchInput();
-      lucide.createIcons();
+            lucide.createIcons();
+      // Notify Zotero Connector extension of new items on the page
+      try {
+        document.dispatchEvent(new Event('ZoteroItemUpdated', { bubbles: true }));
+      } catch (e) {}
     });
 
     async function loadCategories() {
@@ -889,6 +2223,24 @@
       localStorage.setItem(`zotero_added_${paperId}`, 'true');
       showToast("✓ Guardado en Zotero: archivado de Novedades");
       await changePaperStatus(paperId, 'read');
+    }
+
+    
+    // Helper to copy clean DOI for Zotero's magic wand
+    async function copyDoi(doi) {
+      if (!doi) return;
+      await navigator.clipboard.writeText(doi);
+      showToast(`DOI copiado: ${doi} (pegálo en Zotero con la varita mágica 🪄)`);
+    }
+
+    function openCiteModalById(paperId) {
+      fetch(`/api/papers?search=${encodeURIComponent(paperId)}&page_size=1`)
+        .then(r => r.json())
+        .then(data => {
+          if (data.papers && data.papers.length > 0) {
+            openCiteModal(data.papers[0]);
+          }
+        });
     }
 
     // APA CITATION MODAL

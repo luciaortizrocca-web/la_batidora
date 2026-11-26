@@ -66,10 +66,18 @@ class RadarRequestHandler(BaseHTTPRequestHandler):
         path = parsed.path
         query = urllib.parse.parse_qs(parsed.query)
 
-        # Index page
+        # Index page (pre-rendered with initial papers & COinS tags for Zotero Connector)
         if path in ("/", "/index.html"):
             template_path = os.path.join(PROJECT_ROOT, "src", "app", "templates", "index.html")
-            self._send_html(template_path)
+            with open(template_path, "r", encoding="utf-8") as f:
+                template_content = f.read()
+            try:
+                from src.app.renderer import render_initial_page
+                papers_res = get_papers(status="inbox", page=1, page_size=15)
+                rendered = render_initial_page(template_content, papers_res["papers"])
+                self._send_text(rendered, content_type="text/html; charset=utf-8")
+            except Exception as e:
+                self._send_html(template_path)
             return
 
         # API: Categories

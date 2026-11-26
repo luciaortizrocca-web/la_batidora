@@ -60,11 +60,11 @@
       ],
       "score": 98.0,
       "why_relevant": "CANÓNICO: Definió el estándar mundial de completitud y contaminación para MAGs basado en marcadores de copia única.",
-      "status": "inbox",
+      "status": "read",
       "tweet_draft": "",
       "metadata_json": "{}",
       "created_at": "2026-11-26T18:14:56.812991",
-      "updated_at": "2026-11-26T18:14:56.812991",
+      "updated_at": "2026-11-26T18:30:07.602685",
       "citation_apa": "Parks, H., D., Imelfort, M., Skennerton, T., C., Hugenholtz, & et al. (2015). CheckM: assessing the quality of microbial genomes recovered from isolates, single cells, and metagenomes. *Genome Research*. https://doi.org/10.1101/gr.186072.114"
     },
     {
@@ -83,11 +83,11 @@
       ],
       "score": 98.0,
       "why_relevant": "CANÓNICO: Revolucionó la clasificación taxonómica de metagenomas usando coincidencia exacta de k-mers en LCA.",
-      "status": "inbox",
+      "status": "read",
       "tweet_draft": "",
       "metadata_json": "{}",
       "created_at": "2026-11-26T18:14:56.811280",
-      "updated_at": "2026-11-26T18:14:56.811280",
+      "updated_at": "2026-11-26T18:30:14.323771",
       "citation_apa": "Wood, E., D., Salzberg, &., & L., S. (2014). Kraken: ultrafast metagenomic sequence classification using exact alignments. *Genome Biology*. https://doi.org/10.1186/gb-2014-15-3-r46"
     },
     {
@@ -6399,8 +6399,8 @@
   ],
   "stats": {
     "total": 285,
-    "inbox": 231,
-    "read": 53,
+    "inbox": 229,
+    "read": 55,
     "tweeted": 0,
     "starred": 1,
     "dismissed": 0,

@@ -45,7 +45,12 @@ def export_static_site() -> str:
     with open(template_path, "r", encoding="utf-8") as f:
         html_content = f.read()
         
-    # Static mode overrides
+    try:
+        from src.app.renderer import render_initial_page
+        inbox_sample = [p for p in all_papers_res["papers"] if p.get("status") == "inbox"][:15]
+        html_content = render_initial_page(html_content, inbox_sample)
+    except Exception as e:
+        pass
     static_override = """
     // --- GITHUB PAGES STATIC MODE OVERRIDES ---
     let staticData = null;
