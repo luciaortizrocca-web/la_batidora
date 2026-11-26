@@ -1,36 +1,24 @@
 # La Batidora: Paper Discovery & Curation System
 
-> Plataforma inteligente, rápida y personalizable para descubrimiento, clasificación temática y archivo de literatura científica. Soporte de citas en formato **APA (7ª ed.)**, integración con **Zotero** y búsqueda en **OpenAlex**, **PubMed**, **bioRxiv** y **arXiv**.
+Plataforma inteligente, rápida y personalizable para descubrimiento, clasificación temática y archivo de literatura científica. Soporte de citas en formato APA (7ª ed.), integración con Zotero y búsqueda en OpenAlex, PubMed, bioRxiv y arXiv.
 
 ------------------------------------------------------------------------
 
 ## Características Principales
 
 - **Vista en Lista Compacta:** Diseño limpio y de alta densidad de información, ideal para revisar decenas de artículos rápidamente.
-- **11 Categorías Especializadas:**
-  - **Descubrimientos Canónicos**
-  - **Suelo & Rizósfera**
-  - **Agua de Océano & Marino**
-  - **Sedimentos**
-  - **Agua No Oceánica**
-  - **Metabarcoding & Amplicones**
-  - **ADN Total / Shotgun Illumina**
-  - **Ensamblado & MAGs**
-  - **Long-Reads**
-  - **IA & Modelos de Secuencias**
-  - **Pipelines & Herramientas**
-- **Highlight Sintético:** Extrae el aporte clave de cada publicación.
-- **Citas en APA (7ª ed.) y BibTeX:** Botón directo para copiar la referencia bibliográfica con un solo clic.
-- **Integración con Zotero:**
-  - Compatible con la extensión **Zotero Connector** en Chrome/Firefox.
-  - Botón `DOI` para copiar el identificador y pegarlo en Zotero Desktop.
-- **Búsqueda Multifuente:**
-  - **OpenAlex API:** El catálogo científico abierto más grande del mundo (250M+ de publicaciones de IEEE, Elsevier, Nature, Springer, etc.).
-  - **NCBI PubMed:** Artículos peer-reviewed indexados con abstracts y DOIs.
-  - **bioRxiv & arXiv:** Preprints recientes.
-- **Modo Dual:**
-  - **Local Interactivo:** Servidor en Python puro (`python run.py server`) en `http://localhost:8000`.
-  - **GitHub Pages:** Web estática auto-contenida en `docs/` con actualización semanal automática mediante **GitHub Actions**.
+- **Categorías Especializadas:**
+  - Descubrimientos Canónicos
+  - Suelo & Rizósfera
+  - Agua de Océano & Marino
+  - Sedimentos
+  - Agua No Oceánica
+  - Metabarcoding & Amplicones
+  - ADN Total / Shotgun Illumina
+- **Citas en APA (7ª ed.) y BibTeX:** Copia directa de referencias bibliográficas.
+- **Integración con Zotero:** Compatible con Zotero Connector y copia rápida de DOI.
+- **Búsqueda Multifuente:** OpenAlex, NCBI PubMed, bioRxiv y arXiv.
+- **Modo Dual:** Servidor local interactivo (`python run.py server`) y versión estática para GitHub Pages (`docs/`).
 
 ------------------------------------------------------------------------
 
