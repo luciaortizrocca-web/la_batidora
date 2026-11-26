@@ -1,0 +1,147 @@
+"""
+Lightweight REST & Web Server for Paper Radar.
+Zero external dependencies (uses standard library http.server).
+"""
+
+import os
+import sys
+import json
+import urllib.parse
+from http.server import HTTPServer, BaseHTTPRequestHandler
+
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+if PROJECT_ROOT not in sys.path:
+    sys.path.insert(0, PROJECT_ROOT)
+
+from src.data.database import get_papers, update_paper_status, get_stats
+from src.engine.classifier import get_all_categories
+from src.engine.pipeline import run_pipeline
+
+
+class RadarRequestHandler(BaseHTTPRequestHandler):
+    def _send_json(self, data, status_code=200):
+        self.send_response(status_code)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type")
+        self.end_headers()
+        self.wfile.write(json.dumps(data, ensure_ascii=False).encode("utf-8"))
+
+    def _send_html(self, html_path):
+        if not os.path.exists(html_path):
+            self.send_error(404, "File not found")
+            return
+        with open(html_path, "rb") as f:
+            content = f.read()
+        self.send_response(200)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.end_headers()
+        self.wfile.write(content)
+
+    def do_OPTIONS(self):
+        self.send_response(200)
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type")
+        self.end_headers()
+
+    def do_GET(self):
+        parsed = urllib.parse.urlparse(self.path)
+        path = parsed.path
+        query = urllib.parse.parse_qs(parsed.query)
+
+        # Static / index
+        if path in ("/", "/index.html"):
+            template_path = os.path.join(PROJECT_ROOT, "src", "app", "templates", "index.html")
+            self._send_html(template_path)
+            return
+
+        # API: Categories
+        if path == "/api/categories":
+            self._send_json(get_all_categories())
+            return
+
+        # API: Stats
+        if path == "/api/stats":
+            self._send_json(get_stats())
+            return
+
+        # API: Papers
+        if path == "/api/papers":
+            status = query.get("status", ["inbox"])[0]
+            category = query.get("category", ["all"])[0]
+            search = query.get("search", [""])[0]
+            page = int(query.get("page", [1])[0])
+            page_size = int(query.get("page_size", [12])[0])
+
+            res = get_papers(
+                status=status,
+                category=category,
+                search=search,
+                page=page,
+                page_size=page_size
+            )
+            self._send_json(res)
+            return
+
+        self.send_error(404, "Endpoint not found")
+
+    def do_POST(self):
+        parsed = urllib.parse.urlparse(self.path)
+        path = parsed.path
+        content_length = int(self.headers.get("Content-Length", 0))
+        body = self.rfile.read(content_length) if content_length > 0 else b"{}"
+
+        try:
+            payload = json.loads(body.decode("utf-8")) if body else {}
+        except Exception:
+            payload = {}
+
+        # API: Update paper status
+        if path.startswith("/api/papers/") and path.endswith("/status"):
+            parts = path.split("/")
+            # format: /api/papers/<paper_id>/status
+            paper_id = urllib.parse.unquote(parts[3])
+            new_status = payload.get("status", "inbox")
+            success = update_paper_status(paper_id, new_status)
+            self._send_json({"success": success, "paper_id": paper_id, "new_status": new_status})
+            return
+
+        # API: Update pipeline
+        if path == "/api/update":
+            try:
+                result = run_pipeline(include_network=True, seed_zotero=False)
+                self._send_json(result)
+            except Exception as e:
+                self._send_json({"error": str(e)}, status_code=500)
+            return
+
+        # API: Export static
+        if path == "/api/export":
+            try:
+                from src.exporter import export_static_site
+                out = export_static_site()
+                self._send_json({"success": True, "output": out})
+            except Exception as e:
+                self._send_json({"error": str(e)}, status_code=500)
+            return
+
+        self.send_error(404, "Endpoint not found")
+
+
+def run_server(port: int = 8000):
+    server_address = ("127.0.0.1", port)
+    httpd = HTTPServer(server_address, RadarRequestHandler)
+    print(f"📡 MetaRadar local server running at http://localhost:{port}/")
+    print("Press Ctrl+C to stop.")
+    try:
+        httpd.serve_forever()
+    except KeyboardInterrupt:
+        print("\nShutting down server.")
+        httpd.server_close()
+
+
+if __name__ == "__main__":
+    port = int(sys.argv[1]) if len(sys.argv) > 1 else 8000
+    run_server(port)
