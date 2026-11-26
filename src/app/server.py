@@ -243,9 +243,13 @@ class RadarRequestHandler(BaseHTTPRequestHandler):
         self.send_error(404, "Endpoint not found")
 
 
+class RadarHTTPServer(HTTPServer):
+    allow_reuse_address = True
+
+
 def run_server(port: int = 8000):
     server_address = ("127.0.0.1", port)
-    httpd = HTTPServer(server_address, RadarRequestHandler)
+    httpd = RadarHTTPServer(server_address, RadarRequestHandler)
     print(f"📡 MetaRadar local server running at http://localhost:{port}/")
     print("Press Ctrl+C to stop.")
     try:
