@@ -161,7 +161,9 @@ def generate_coins(paper: Dict[str, Any]) -> str:
     """
     import urllib.parse
     params = [
+        ("url_ver", "Z39.88-2004"),
         ("ctx_ver", "Z39.88-2004"),
+        ("rfr_id", "info:sid/zotero.org:2"),
         ("rft_val_fmt", "info:ofi/fmt:kev:mtx:journal"),
         ("rft.genre", "article"),
         ("rft.atitle", paper.get("title", "")),
@@ -175,7 +177,7 @@ def generate_coins(paper: Dict[str, Any]) -> str:
         
     raw_authors = paper.get("authors", "")
     if raw_authors:
-        for a in re.split(r"[,;]\s*", raw_authors)[:3]:
+        for a in re.split(r"[,;]\s*", raw_authors)[:5]:
             if a.strip():
                 params.append(("rft.au", a.strip()))
                 

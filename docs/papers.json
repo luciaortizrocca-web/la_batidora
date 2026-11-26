@@ -37,11 +37,11 @@
       ],
       "score": 99.0,
       "why_relevant": "CANÓNICO: Sustituyó los clusters de OTUs al 97% por ASVs (Exact Sequence Variants) modelando el error de Illumina.",
-      "status": "inbox",
+      "status": "read",
       "tweet_draft": "",
       "metadata_json": "{}",
       "created_at": "2026-11-26T18:14:56.809344",
-      "updated_at": "2026-11-26T18:14:56.809344",
+      "updated_at": "2026-11-26T18:24:06.322833",
       "citation_apa": "Callahan, J., B., McMurdie, J., P., Rosen, J., M., Han, & et al. (2016). DADA2: High-resolution sample inference from Illumina amplicon data. *Nature Methods*. https://doi.org/10.1038/nmeth.3869"
     },
     {
@@ -272,11 +272,11 @@
       ],
       "score": 95.0,
       "why_relevant": "CANÓNICO: Ecosistema estandarizado de ciencia de datos de microbiomas con trazabilidad semántica y reproducibilidad integrada.",
-      "status": "inbox",
+      "status": "read",
       "tweet_draft": "",
       "metadata_json": "{}",
       "created_at": "2026-11-26T18:14:56.832922",
-      "updated_at": "2026-11-26T18:14:56.832922",
+      "updated_at": "2026-11-26T18:24:09.561506",
       "citation_apa": "Bolyen, E., Rideout, R., J., Dillon, R., M., Bokulich, & et al. (2019). Reproducible, interactive, scalable and extensible microbiome data science using QIIME 2. *Nature Biotechnology*. https://doi.org/10.1038/s41587-019-0209-9"
     },
     {
@@ -6399,8 +6399,8 @@
   ],
   "stats": {
     "total": 285,
-    "inbox": 233,
-    "read": 51,
+    "inbox": 231,
+    "read": 53,
     "tweeted": 0,
     "starred": 1,
     "dismissed": 0,

@@ -90,16 +90,13 @@
         </div>
 
         
-        <!-- Zotero Connection Status -->
-        <button 
-          id="zoteroStatusBtn"
-          onclick="openZoteroConnectModal()"
-          title="Conectar con tu cuenta de Zotero para guardar con un clic (estilo Consensus)"
-          class="flex items-center gap-1.5 px-3 py-1.5 bg-slate-800 hover:bg-slate-700 active:scale-95 text-slate-200 text-xs font-semibold rounded-xl border border-slate-700 transition-all cursor-pointer whitespace-nowrap"
-        >
-          <span class="w-2 h-2 rounded-full bg-slate-500" id="zoteroDot"></span>
-          <span id="zoteroBtnLabel">Conectar Zotero</span>
-        </button>
+        <!-- Zotero Connector Extension Indicator -->
+        <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 bg-slate-900 border border-slate-800 rounded-xl text-[11px] text-slate-300 font-medium">
+          <span class="w-2 h-2 rounded-full bg-red-400"></span>
+          <span>Zotero Connector</span>
+          <span class="text-slate-500">•</span>
+          <span class="text-slate-400">Extensión Chrome activa</span>
+        </div>
 
         <!-- Refresh Button -->
         <button 
@@ -516,14 +513,14 @@
               <!-- Right action buttons toolbar -->
               <div class="flex items-center gap-1">
                 
-                <!-- Zotero Export Button -->
+                <!-- Mark as saved in Zotero -->
                 <button 
-                  onclick="addToZotero('${paper.id}')" 
-                  title="Agregar a Zotero (descarga .ris)"
+                  onclick="markSavedToZotero('${paper.id}')" 
+                  title="Marcar como guardado en Zotero (lo retira de Novedades)"
                   class="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold bg-slate-800 hover:bg-red-950/40 hover:text-red-400 text-slate-300 border border-slate-700/80 transition-all cursor-pointer"
                 >
-                  <i data-lucide="download" class="w-3 h-3 text-red-400"></i>
-                  <span>Zotero</span>
+                  <i data-lucide="bookmark-check" class="w-3 h-3 text-red-400"></i>
+                  <span>Guardado en Zotero</span>
                 </button>
 
                 <!-- Citar en APA Button -->
@@ -886,6 +883,13 @@
       }
     }
 
+
+    
+    async function markSavedToZotero(paperId) {
+      localStorage.setItem(`zotero_added_${paperId}`, 'true');
+      showToast("✓ Guardado en Zotero: archivado de Novedades");
+      await changePaperStatus(paperId, 'read');
+    }
 
     // APA CITATION MODAL
     function openCiteModal(paper) {
