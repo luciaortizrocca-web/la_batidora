@@ -504,7 +504,7 @@
                 </span>
 
                 <span class="px-1.5 py-0.2 rounded text-[10px] font-mono font-bold bg-slate-800 text-slate-400 border border-slate-700">
-                  ★ ${paper.score}
+                  ${paper.score} pts
                 </span>
 
                 ${hasZotero ? `
@@ -779,7 +779,7 @@
 
       closeZoteroConnectModal();
       checkZoteroConnection();
-      showToast("✅ Zotero conectado con éxito");
+      showToast("Zotero conectado con éxito");
 
       if (pendingZoteroPaperId) {
         await addToZotero(pendingZoteroPaperId);
@@ -809,7 +809,7 @@
         const data = await res.json();
         if (res.ok && data.success) {
           localStorage.setItem(`zotero_added_${paperId}`, 'true');
-          showToast("✅ Guardado en Zotero (sincronizando con Desktop)");
+          showToast("Guardado en Zotero (sincronizando con Desktop)");
           await changePaperStatus(paperId, 'read');
         } else if (data.needs_config) {
           openZoteroConnectModal(paperId);
@@ -863,7 +863,7 @@
 
         if (resp.ok) {
           localStorage.setItem(`zotero_added_${paperId}`, 'true');
-          showToast("✅ Guardado en Zotero (sincronizando con Desktop)");
+          showToast("Guardado en Zotero (sincronizando con Desktop)");
           await changePaperStatus(paperId, 'read');
         } else {
           showToast(`Error de Zotero API: HTTP ${resp.status}`);
@@ -891,16 +891,16 @@
     
     async function markSavedToZotero(paperId) {
       localStorage.setItem(`zotero_added_${paperId}`, 'true');
-      showToast("✓ Guardado en Zotero: archivado de Novedades");
+      showToast("Guardado en Zotero: archivado de Novedades");
       await changePaperStatus(paperId, 'read');
     }
 
     
-    // Helper to copy clean DOI for Zotero's magic wand
+    // Helper to copy clean DOI for Zotero
     async function copyDoi(doi) {
       if (!doi) return;
       await navigator.clipboard.writeText(doi);
-      showToast(`DOI copiado: ${doi} (pegálo en Zotero con la varita mágica 🪄)`);
+      showToast(`DOI copiado: ${doi}`);
     }
 
     function openCiteModalById(paperId) {

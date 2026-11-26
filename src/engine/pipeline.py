@@ -77,7 +77,7 @@ def seed_from_zotero(max_items: int = 50) -> List[Dict[str, Any]]:
 
 
 def run_pipeline(include_network: bool = True, seed_zotero: bool = False) -> Dict[str, Any]:
-    print("🚀 Running Paper Radar discovery pipeline...")
+    print("Running Paper Radar discovery pipeline...")
     init_db()
     
     if not os.path.exists(PROFILE_OUTPUT):
@@ -90,7 +90,7 @@ def run_pipeline(include_network: bool = True, seed_zotero: bool = False) -> Dic
     all_raw_papers = []
     
     if seed_zotero:
-        print("🌱 Seeding Zotero library papers into archive...")
+        print("Seeding Zotero library papers into archive...")
         try:
             z_papers = seed_from_zotero(max_items=50)
             all_raw_papers.extend(z_papers)
@@ -98,27 +98,27 @@ def run_pipeline(include_network: bool = True, seed_zotero: bool = False) -> Dic
             print(f"Notice: Zotero seed skipped ({e})")
             
     if include_network:
-        print("🌐 [1/4] Fetching from OpenAlex (Consensus & Academic search)...")
+        print("[1/4] Fetching from OpenAlex (Consensus & Academic search)...")
         alex_papers = fetch_openalex_papers(max_per_query=6)
         print(f"   OpenAlex returned {len(alex_papers)} papers.")
         all_raw_papers.extend(alex_papers)
 
-        print("📚 [2/4] Fetching peer-reviewed literature from NCBI PubMed...")
+        print("[2/4] Fetching peer-reviewed literature from NCBI PubMed...")
         pmc_papers = fetch_pubmed_papers(max_total=50)
         print(f"   PubMed returned {len(pmc_papers)} papers.")
         all_raw_papers.extend(pmc_papers)
 
-        print("🧬 [3/4] Fetching preprints from bioRxiv...")
+        print("[3/4] Fetching preprints from bioRxiv...")
         bx_papers = fetch_biorxiv_papers(days_back=10, max_papers=35)
         print(f"   bioRxiv returned {len(bx_papers)} papers.")
         all_raw_papers.extend(bx_papers)
         
-        print("🤖 [4/4] Fetching genomics & AI preprints from arXiv...")
+        print("[4/4] Fetching genomics & AI preprints from arXiv...")
         ax_papers = fetch_arxiv_papers(max_results=15)
         print(f"   arXiv returned {len(ax_papers)} papers.")
         all_raw_papers.extend(ax_papers)
         
-    print(f"🔍 Classifying and scoring {len(all_raw_papers)} papers...")
+    print(f"Classifying and scoring {len(all_raw_papers)} papers...")
     new_count = 0
     updated_count = 0
     
@@ -141,7 +141,7 @@ def run_pipeline(include_network: bool = True, seed_zotero: bool = False) -> Dic
             updated_count += 1
             
     stats = get_stats()
-    print(f"✨ Pipeline complete! New: {new_count}, Updated: {updated_count}. Total in DB: {stats['total']}")
+    print(f"Pipeline complete. New: {new_count}, Updated: {updated_count}. Total in DB: {stats['total']}")
     return {
         "new": new_count,
         "updated": updated_count,

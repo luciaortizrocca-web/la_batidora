@@ -1,40 +1,40 @@
-# 🧉 La Batidora: Paper Discovery & Curation System
+# La Batidora: Paper Discovery & Curation System
 
 > Plataforma inteligente, rápida y personalizable para descubrimiento, clasificación temática y archivo de literatura científica. Soporte de citas en formato **APA (7ª ed.)**, integración con **Zotero** y búsqueda en **OpenAlex**, **PubMed**, **bioRxiv** y **arXiv**.
 
 ------------------------------------------------------------------------
 
-## 🌟 Características Principales
+## Características Principales
 
-- 📑 **Vista en Lista Compacta:** Diseño limpio y de alta densidad de información, ideal para revisar decenas de artículos rápidamente.
-- 🎯 **11 Categorías Especializadas:**
-  - 🏆 **Descubrimientos Canónicos**
-  - 🌾 **Suelo & Rizósfera**
-  - 🌊 **Agua de Océano & Marino**
-  - 🪨 **Sedimentos**
-  - 💧 **Agua No Oceánica**
-  - 🧬 **Metabarcoding & Amplicones**
-  - 🔬 **ADN Total / Shotgun Illumina**.
-  - 🧩 **Ensamblado & MAGs**
-  - ⚡ **Long-Reads**
-  - 🤖 **IA & Modelos de Secuencias**
-  - ⚙️ **Pipelines & Herramientas**
-- 💡 **Highlight Sintético**
-- 📋 **Citas en APA (7ª ed.) y BibTeX:** Botón directo para copiar la referencia bibliográfica con un solo clic.
-- 📥 **Integración con Zotero:**
-  - Compatible con la extensión **Zotero Connector** en Chrome/Firefox
-  - Botón `📋 DOI` para copiar el identificador y pegarlo en la varita mágica 🪄 de Zotero Desktop.
-- 🌐 **Búsqueda Multifuente:**
+- **Vista en Lista Compacta:** Diseño limpio y de alta densidad de información, ideal para revisar decenas de artículos rápidamente.
+- **11 Categorías Especializadas:**
+  - **Descubrimientos Canónicos**
+  - **Suelo & Rizósfera**
+  - **Agua de Océano & Marino**
+  - **Sedimentos**
+  - **Agua No Oceánica**
+  - **Metabarcoding & Amplicones**
+  - **ADN Total / Shotgun Illumina**
+  - **Ensamblado & MAGs**
+  - **Long-Reads**
+  - **IA & Modelos de Secuencias**
+  - **Pipelines & Herramientas**
+- **Highlight Sintético:** Extrae el aporte clave de cada publicación.
+- **Citas en APA (7ª ed.) y BibTeX:** Botón directo para copiar la referencia bibliográfica con un solo clic.
+- **Integración con Zotero:**
+  - Compatible con la extensión **Zotero Connector** en Chrome/Firefox.
+  - Botón `DOI` para copiar el identificador y pegarlo en Zotero Desktop.
+- **Búsqueda Multifuente:**
   - **OpenAlex API:** El catálogo científico abierto más grande del mundo (250M+ de publicaciones de IEEE, Elsevier, Nature, Springer, etc.).
   - **NCBI PubMed:** Artículos peer-reviewed indexados con abstracts y DOIs.
-  - **bioRxiv & arXiv:** Preprints recientes
-- ⚡ **Modo Dual:**
-  - **Local Interactivo:** Servidor ultrarrápido en Python puro (`python run.py server`) en `http://localhost:8000`.
+  - **bioRxiv & arXiv:** Preprints recientes.
+- **Modo Dual:**
+  - **Local Interactivo:** Servidor en Python puro (`python run.py server`) en `http://localhost:8000`.
   - **GitHub Pages:** Web estática auto-contenida en `docs/` con actualización semanal automática mediante **GitHub Actions**.
 
 ------------------------------------------------------------------------
 
-## 🚀 Inicio Rápido
+## Inicio Rápido
 
 ### 1. Clonar el repositorio
 
@@ -53,7 +53,7 @@ Abre tu navegador en <http://localhost:8000>.
 
 ------------------------------------------------------------------------
 
-## 🛠️ Comandos CLI (`run.py`)
+## Comandos CLI (`run.py`)
 
 | Comando | Descripción |
 |:-----------------------------------|:-----------------------------------|
@@ -65,7 +65,7 @@ Abre tu navegador en <http://localhost:8000>.
 
 ------------------------------------------------------------------------
 
-## 🛠️ Cómo Adaptar este Proyecto a Otra Disciplina
+## Cómo Adaptar este Proyecto a Otra Disciplina
 
 El sistema es 100% modular. Si querés adaptarlo a otro área científico tenés que modificar 2 archivos:
 
@@ -104,7 +104,7 @@ python run.py server
 
 ------------------------------------------------------------------------
 
-## 🌐 Despliegue en GitHub & GitHub Pages
+## Despliegue en GitHub & GitHub Pages
 
 Para ver tu radar en el trabajo sin instalar nada:
 
@@ -119,8 +119,8 @@ Para ver tu radar en el trabajo sin instalar nada:
 2.  **Activar GitHub Pages:**
 
     - En tu repositorio de GitHub, andá a **Settings** \> **Pages**.
-    - En **Build and deployment** \> **Source**, seleccioná: **Deploy from a branch** -\> Rama **`main`**, carpeta **`/docs`**.
-    - GitHub te dará tu link público o privado: 👉 `https://luciaortizrocca-web.github.io/metagenomics-paper-radar/`
+    - En **Build and deployment** \> **Source**, seleccioná: **Deploy from a branch** -> Rama **`main`**, carpeta **`/docs`**.
+    - GitHub te dará tu link público o privado: `https://luciaortizrocca-web.github.io/metagenomics-paper-radar/`
 
 3.  **Actualizaciones automáticas:**
 
@@ -128,7 +128,7 @@ Para ver tu radar en el trabajo sin instalar nada:
 
 ------------------------------------------------------------------------
 
-## 📂 Estructura del Repositorio
+## Estructura del Repositorio
 
 ```         
 metagenomics-paper-radar/

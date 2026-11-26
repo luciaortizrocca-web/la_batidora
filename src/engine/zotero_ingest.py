@@ -136,7 +136,7 @@ def extract_zotero_profile(zotero_path: str = None) -> Dict[str, Any]:
     with open(PROFILE_OUTPUT, "w", encoding="utf-8") as f:
         json.dump(profile, f, indent=2, ensure_ascii=False)
         
-    print(f"✅ Zotero profile successfully created from {len(titles)} papers.")
+    print(f"Zotero profile successfully created from {len(titles)} papers.")
     print(f"Top tags: {list(tags.keys())[:8]}")
     print(f"Top journals: {top_journals[:5]}")
     return profile

@@ -207,7 +207,7 @@ def export_static_site() -> str:
     with open(index_path, "w", encoding="utf-8") as f:
         f.write(html_content)
         
-    print(f"📦 Static site successfully exported to {DOCS_DIR}")
+    print(f"Static site successfully exported to {DOCS_DIR}")
     return DOCS_DIR
 
 

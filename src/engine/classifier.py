@@ -10,7 +10,7 @@ from typing import Dict, List, Tuple, Any
 CATEGORIES: Dict[str, Dict[str, Any]] = {
     "canonicos": {
         "id": "canonicos",
-        "name": "🏆 Descubrimientos Canónicos",
+        "name": "Descubrimientos Canónicos",
         "icon": "award",
         "badge_bg": "bg-amber-500/10 text-amber-300 border-amber-500/40",
         "dot_color": "#f59e0b",

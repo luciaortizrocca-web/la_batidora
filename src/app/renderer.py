@@ -34,7 +34,7 @@ def render_paper_row_html(paper: Dict[str, Any], categories: List[Dict[str, Any]
         doi_button = f"""
         <button 
           onclick="copyDoi('{html.escape(doi, quote=True)}')" 
-          title="Copiar DOI para la varita mágica 🪄 de Zotero"
+          title="Copiar DOI para Zotero"
           class="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-mono font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-all cursor-pointer"
         >
           <i data-lucide="copy" class="w-3 h-3 text-emerald-400"></i>
@@ -58,7 +58,7 @@ def render_paper_row_html(paper: Dict[str, Any], categories: List[Dict[str, Any]
           <span class="text-slate-300 font-semibold text-[11px]">{journal_escaped}</span>
           <span class="text-slate-500 text-[11px]">•</span>
           <span class="text-slate-400 text-[11px]">{date}</span>
-          <span class="px-1.5 py-0.2 rounded text-[10px] font-mono font-bold bg-slate-800 text-slate-400 border border-slate-700">★ {score}</span>
+          <span class="px-1.5 py-0.2 rounded text-[10px] font-mono font-bold bg-slate-800 text-slate-400 border border-slate-700">{score} pts</span>
         </div>
 
         <!-- Action buttons toolbar -->
