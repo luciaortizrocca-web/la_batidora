@@ -24,8 +24,8 @@ from src.fetchers.pubmed_fetcher import fetch_pubmed_papers
 from src.fetchers.arxiv_fetcher import fetch_arxiv_papers
 
 
-def seed_from_zotero(max_items: int = 30) -> List[Dict[str, Any]]:
-    """Seeds database with items directly from user's Zotero library."""
+def seed_from_zotero(max_items: int = 50) -> List[Dict[str, Any]]:
+    """Seeds database with items directly from user's Zotero library as 'read' (Archive)."""
     zotero_path = find_zotero_db()
     conn = sqlite3.connect(zotero_path)
     cur = conn.cursor()
@@ -68,6 +68,7 @@ def seed_from_zotero(max_items: int = 30) -> List[Dict[str, Any]]:
             "published_date": date,
             "url": url,
             "source": "zotero",
+            "status": "read",  # Placed in Reading Archive, NOT Inbox!
             "metadata": {"zotero_id": r[0]}
         })
         if len(papers) >= max_items:
@@ -77,7 +78,7 @@ def seed_from_zotero(max_items: int = 30) -> List[Dict[str, Any]]:
     return papers
 
 
-def run_pipeline(include_network: bool = True, seed_zotero: bool = True) -> Dict[str, Any]:
+def run_pipeline(include_network: bool = True, seed_zotero: bool = False) -> Dict[str, Any]:
     """Runs the full paper radar discovery and update pipeline."""
     print("🚀 Initializing Paper Radar pipeline...")
     init_db()
@@ -93,30 +94,30 @@ def run_pipeline(include_network: bool = True, seed_zotero: bool = True) -> Dict
         
     all_raw_papers = []
     
-    # 2. Seed from Zotero if DB is new
+    # 2. Seed from Zotero into 'read' archive if requested
     if seed_zotero:
-        print("🌱 Seeding papers from Zotero collection...")
+        print("🌱 Seeding papers from Zotero collection into archive...")
         try:
-            z_papers = seed_from_zotero(max_items=35)
+            z_papers = seed_from_zotero(max_items=50)
             all_raw_papers.extend(z_papers)
-            print(f"   Loaded {len(z_papers)} papers from Zotero.")
+            print(f"   Loaded {len(z_papers)} papers from Zotero into archive.")
         except Exception as e:
             print(f"   Notice: Zotero seed skipped ({e})")
             
-    # 3. Fetch from online sources
+    # 3. Fetch fresh papers from online sources (default status: 'inbox')
     if include_network:
-        print("🌐 Fetching preprints from bioRxiv...")
-        bx_papers = fetch_biorxiv_papers(days_back=21, max_papers=25)
+        print("📚 Fetching recent peer-reviewed articles from NCBI PubMed (2026)...")
+        pmc_papers = fetch_pubmed_papers(max_total=50)
+        print(f"   PubMed returned {len(pmc_papers)} papers.")
+        all_raw_papers.extend(pmc_papers)
+
+        print("🌐 Fetching preprints from bioRxiv (last 10 days)...")
+        bx_papers = fetch_biorxiv_papers(days_back=10, max_papers=35)
         print(f"   bioRxiv returned {len(bx_papers)} papers.")
         all_raw_papers.extend(bx_papers)
         
-        print("📚 Fetching articles from Europe PMC / PubMed...")
-        pmc_papers = fetch_pubmed_papers(max_per_query=15)
-        print(f"   Europe PMC returned {len(pmc_papers)} papers.")
-        all_raw_papers.extend(pmc_papers)
-        
         print("🤖 Fetching genomics & AI preprints from arXiv...")
-        ax_papers = fetch_arxiv_papers(max_results=12)
+        ax_papers = fetch_arxiv_papers(max_results=15)
         print(f"   arXiv returned {len(ax_papers)} papers.")
         all_raw_papers.extend(ax_papers)
         
@@ -164,4 +165,4 @@ def run_pipeline(include_network: bool = True, seed_zotero: bool = True) -> Dict
 
 
 if __name__ == "__main__":
-    run_pipeline(include_network=False, seed_zotero=True)
+    run_pipeline(include_network=True, seed_zotero=False)
