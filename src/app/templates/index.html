@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MetaRadar | Metagenómica & Bioinformática Paper Discovery</title>
+  <title>MetaRadar | Metagenómica & Bioinformática</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <script>
@@ -13,10 +13,8 @@
         extend: {
           colors: {
             brand: {
-              50: '#f0fdf4',
               500: '#10b981',
-              600: '#059669',
-              900: '#064e3b'
+              600: '#059669'
             }
           }
         }
@@ -47,45 +45,44 @@
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col antialiased selection:bg-emerald-500/30 selection:text-emerald-300">
 
   <!-- TOP NAVIGATION BAR -->
-  <header class="sticky top-0 z-40 bg-slate-900/80 backdrop-blur-md border-b border-slate-800/80 px-4 lg:px-8 py-3.5 transition-all">
+  <header class="sticky top-0 z-40 bg-slate-900/90 backdrop-blur-md border-b border-slate-800 px-4 lg:px-8 py-3 transition-all">
     <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-3">
       
       <!-- Brand & Subtitle -->
       <div class="flex items-center gap-3 w-full md:w-auto justify-between md:justify-start">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-500 to-cyan-500 p-0.5 shadow-lg shadow-emerald-500/20">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-emerald-500 to-cyan-500 p-0.5 shadow-md shadow-emerald-500/20">
             <div class="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center">
-              <i data-lucide="dna" class="w-5 h-5 text-emerald-400"></i>
+              <i data-lucide="dna" class="w-4.5 h-4.5 text-emerald-400"></i>
             </div>
           </div>
           <div>
             <div class="flex items-center gap-2">
-              <h1 class="font-extrabold text-lg tracking-tight bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400 bg-clip-text text-transparent">
+              <h1 class="font-extrabold text-base tracking-tight bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400 bg-clip-text text-transparent">
                 MetaRadar
               </h1>
               <span class="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
-                v2.0
+                Research Feed
               </span>
             </div>
-            <p class="text-xs text-slate-400 font-medium hidden sm:block">Metagenómica & Bioinformática Discovery</p>
+            <p class="text-[11px] text-slate-400 font-medium hidden sm:block">Metagenómica Ambiental & Herramientas Bioinformáticas</p>
           </div>
         </div>
 
-        <!-- Quick Mobile Status -->
         <div class="md:hidden flex items-center gap-2 text-xs">
           <span id="mobileInboxCount" class="px-2 py-0.5 rounded-full bg-slate-800 text-emerald-400 font-semibold border border-slate-700">0</span>
         </div>
       </div>
 
-      <!-- Live Search & Actions -->
-      <div class="flex items-center gap-2.5 w-full md:w-auto">
-        <div class="relative flex-1 md:w-72">
+      <!-- Search & Controls -->
+      <div class="flex items-center gap-2 w-full md:w-auto">
+        <div class="relative flex-1 md:w-80">
           <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
           <input 
             type="text" 
             id="searchInput"
-            placeholder="Buscar por título, autor, método..." 
-            class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl pl-9 pr-8 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500/50 focus:border-emerald-500 text-slate-200 placeholder-slate-500 transition-all"
+            placeholder="Buscar por título, autor, método, DOI..." 
+            class="w-full bg-slate-900 border border-slate-700/80 rounded-xl pl-9 pr-8 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500/50 focus:border-emerald-500 text-slate-200 placeholder-slate-500 transition-all"
           >
           <button id="clearSearchBtn" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-300">
             <i data-lucide="x" class="w-3.5 h-3.5"></i>
@@ -96,8 +93,8 @@
         <button 
           id="refreshBtn" 
           onclick="triggerRefresh()"
-          title="Buscar nuevos papers en bioRxiv, PubMed y arXiv"
-          class="flex items-center gap-1.5 px-3 py-2 bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white text-xs font-semibold rounded-xl shadow-lg shadow-emerald-900/30 transition-all cursor-pointer whitespace-nowrap"
+          title="Buscar nuevos papers en OpenAlex, PubMed, bioRxiv y arXiv"
+          class="flex items-center gap-1.5 px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white text-xs font-semibold rounded-xl shadow-md shadow-emerald-900/30 transition-all cursor-pointer whitespace-nowrap"
         >
           <i data-lucide="refresh-cw" id="refreshIcon" class="w-3.5 h-3.5"></i>
           <span class="hidden sm:inline">Actualizar</span>
@@ -107,7 +104,7 @@
         <button 
           onclick="exportStaticSite()"
           title="Exportar sitio estático listo para GitHub Pages"
-          class="flex items-center gap-1.5 px-3 py-2 bg-slate-800 hover:bg-slate-700 active:scale-95 text-slate-200 text-xs font-semibold rounded-xl border border-slate-700 transition-all cursor-pointer whitespace-nowrap"
+          class="flex items-center gap-1.5 px-3 py-1.5 bg-slate-800 hover:bg-slate-700 active:scale-95 text-slate-200 text-xs font-semibold rounded-xl border border-slate-700 transition-all cursor-pointer whitespace-nowrap"
         >
           <i data-lucide="github" class="w-3.5 h-3.5"></i>
           <span class="hidden sm:inline">Exportar GitHub</span>
@@ -118,46 +115,41 @@
   </header>
 
   <!-- MAIN CONTAINER -->
-  <main class="max-w-7xl mx-auto px-4 lg:px-8 py-6 flex-1 w-full flex flex-col gap-5">
+  <main class="max-w-7xl mx-auto px-4 lg:px-8 py-5 flex-1 w-full flex flex-col gap-4">
     
     <!-- STATS & STATUS TABS -->
-    <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-slate-900/50 p-2 rounded-2xl border border-slate-800/80">
+    <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 bg-slate-900/60 p-2 rounded-2xl border border-slate-800/80">
       
       <!-- Primary Tabs -->
-      <div class="flex items-center gap-1 overflow-x-auto custom-scrollbar p-1">
-        <button onclick="setStatusFilter('inbox')" id="tab-inbox" class="tab-btn active-tab flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all">
-          <i data-lucide="inbox" class="w-4 h-4 text-emerald-400"></i>
-          <span>Inbox</span>
+      <div class="flex items-center gap-1 overflow-x-auto custom-scrollbar p-0.5">
+        <button onclick="setStatusFilter('inbox')" id="tab-inbox" class="tab-btn active-tab flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-bold transition-all bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+          <i data-lucide="sparkles" class="w-4 h-4 text-emerald-400"></i>
+          <span>Novedades (Inbox)</span>
           <span id="badge-inbox" class="px-1.5 py-0.2 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px]">0</span>
         </button>
 
-        <button onclick="setStatusFilter('tweeted')" id="tab-tweeted" class="tab-btn flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 transition-all">
-          <i data-lucide="twitter" class="w-4 h-4 text-sky-400"></i>
-          <span>Tuiteados</span>
-          <span id="badge-tweeted" class="px-1.5 py-0.2 rounded-full bg-slate-800 text-slate-400 text-[10px]">0</span>
-        </button>
-
-        <button onclick="setStatusFilter('read')" id="tab-read" class="tab-btn flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 transition-all">
-          <i data-lucide="book-check" class="w-4 h-4 text-indigo-400"></i>
-          <span>Leídos</span>
-          <span id="badge-read" class="px-1.5 py-0.2 rounded-full bg-slate-800 text-slate-400 text-[10px]">0</span>
-        </button>
-
-        <button onclick="setStatusFilter('starred')" id="tab-starred" class="tab-btn flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 transition-all">
-          <i data-lucide="star" class="w-4 h-4 text-amber-400"></i>
-          <span>Favoritos</span>
+        <button onclick="setStatusFilter('starred')" id="tab-starred" class="tab-btn flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 transition-all">
+          <i data-lucide="bookmark" class="w-4 h-4 text-amber-400"></i>
+          <span>Guardados / Favoritos</span>
           <span id="badge-starred" class="px-1.5 py-0.2 rounded-full bg-slate-800 text-slate-400 text-[10px]">0</span>
+        </button>
+
+        <button onclick="setStatusFilter('read')" id="tab-read" class="tab-btn flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 transition-all">
+          <i data-lucide="archive" class="w-4 h-4 text-indigo-400"></i>
+          <span>Archivo / Leídos</span>
+          <span id="badge-read" class="px-1.5 py-0.2 rounded-full bg-slate-800 text-slate-400 text-[10px]">0</span>
         </button>
       </div>
 
-      <!-- Total Papers in Radar -->
-      <div class="px-3 py-1 flex items-center justify-end gap-2 text-xs text-slate-400">
-        <span>Total indexados: <strong id="totalPapersCount" class="text-slate-200 font-bold">0</strong></span>
+      <!-- Quick info & Sources note -->
+      <div class="px-2 flex items-center justify-end gap-3 text-xs text-slate-400">
+        <span class="hidden md:inline text-[11px] text-slate-500">Fuentes: OpenAlex • PubMed • bioRxiv • arXiv</span>
+        <span>Total: <strong id="totalPapersCount" class="text-slate-200 font-bold">0</strong></span>
       </div>
     </div>
 
     <!-- CATEGORIES FILTER BAR -->
-    <div class="flex items-center gap-2 overflow-x-auto pb-1.5 custom-scrollbar" id="categoryFiltersContainer">
+    <div class="flex items-center gap-1.5 overflow-x-auto pb-1 custom-scrollbar" id="categoryFiltersContainer">
       <button 
         onclick="setCategoryFilter('all')" 
         id="cat-all" 
@@ -165,31 +157,31 @@
       >
         Todas las categorías
       </button>
-      <!-- Dynamic Category Pills Injected by JS -->
+      <!-- Dynamic Category Pills -->
     </div>
 
-    <!-- PAPERS GRID (12 CARDS PER PAGE) -->
-    <div id="papersGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4.5">
+    <!-- PAPERS LIST CONTAINER (LIST VIEW) -->
+    <div id="papersList" class="flex flex-col gap-2.5">
       <!-- Loading Skeleton -->
-      <div class="col-span-full py-16 flex flex-col items-center justify-center gap-3 text-slate-400">
+      <div class="py-16 flex flex-col items-center justify-center gap-3 text-slate-400">
         <i data-lucide="loader" class="w-8 h-8 animate-spin text-emerald-400"></i>
         <p class="text-xs">Cargando papers recomendados...</p>
       </div>
     </div>
 
     <!-- EMPTY STATE -->
-    <div id="emptyState" class="hidden py-16 flex-col items-center justify-center text-center gap-3 bg-slate-900/20 rounded-3xl border border-slate-800/60 p-8">
+    <div id="emptyState" class="hidden py-16 flex-col items-center justify-center text-center gap-3 bg-slate-900/30 rounded-2xl border border-slate-800 p-8">
       <div class="w-12 h-12 rounded-2xl bg-slate-800 flex items-center justify-center text-slate-400">
-        <i data-lucide="sparkles" class="w-6 h-6 text-emerald-400"></i>
+        <i data-lucide="book-open" class="w-6 h-6 text-emerald-400"></i>
       </div>
-      <h3 class="font-bold text-base text-slate-200">No hay papers en esta vista</h3>
-      <p class="text-xs text-slate-400 max-w-md">No se encontraron artículos con los filtros aplicados. Podés cambiar de categoría o presionar 'Actualizar' para consultar bioRxiv y PubMed.</p>
+      <h3 class="font-bold text-sm text-slate-200">No hay papers con estos filtros</h3>
+      <p class="text-xs text-slate-400 max-w-md">No se encontraron artículos con la categoría o búsqueda seleccionada.</p>
     </div>
 
     <!-- PAGINATION BAR -->
-    <footer class="mt-auto pt-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400 border-t border-slate-800/80">
+    <footer class="mt-auto pt-3 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400 border-t border-slate-800">
       <div id="paginationInfo">
-        Mostrando <span id="pageStart" class="text-slate-200 font-semibold">1</span> - <span id="pageEnd" class="text-slate-200 font-semibold">12</span> de <span id="pageTotal" class="text-slate-200 font-semibold">0</span> artículos
+        Mostrando <span id="pageStart" class="text-slate-200 font-semibold">1</span> - <span id="pageEnd" class="text-slate-200 font-semibold">15</span> de <span id="pageTotal" class="text-slate-200 font-semibold">0</span> artículos
       </div>
 
       <div class="flex items-center gap-1.5">
@@ -202,7 +194,7 @@
           Anterior
         </button>
 
-        <span class="px-3 py-1.5 rounded-xl bg-slate-900/60 font-semibold border border-slate-800">
+        <span class="px-3 py-1.5 rounded-xl bg-slate-900 font-semibold border border-slate-800">
           Pág. <span id="currentPageNum" class="text-emerald-400 font-bold">1</span> de <span id="totalPagesNum">1</span>
         </span>
 
@@ -219,61 +211,52 @@
 
   </main>
 
-  <!-- TWEET DRAFT MODAL -->
-  <div id="tweetModal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm hidden items-center justify-center p-4">
+  <!-- APA CITATION MODAL -->
+  <div id="citeModal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm hidden items-center justify-center p-4">
     <div class="bg-slate-900 border border-slate-800 w-full max-w-lg rounded-2xl p-5 shadow-2xl flex flex-col gap-4 animate-in fade-in zoom-in-95 duration-150">
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-2">
-          <div class="w-7 h-7 rounded-lg bg-sky-500/10 text-sky-400 flex items-center justify-center">
-            <i data-lucide="twitter" class="w-4 h-4"></i>
+          <div class="w-7 h-7 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center">
+            <i data-lucide="quote" class="w-4 h-4"></i>
           </div>
-          <h3 class="font-bold text-sm text-slate-100">Borrador de Tweet listo</h3>
+          <h3 class="font-bold text-sm text-slate-100">Cita Bibliográfica</h3>
         </div>
-        <button onclick="closeTweetModal()" class="text-slate-400 hover:text-slate-200">
+        <button onclick="closeCiteModal()" class="text-slate-400 hover:text-slate-200">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
 
-      <p class="text-xs text-slate-400">Podés editar el texto antes de copiarlo o abrir X/Twitter directamente:</p>
-
-      <div class="relative">
-        <textarea 
-          id="tweetModalTextarea" 
-          rows="6" 
-          class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs text-slate-200 focus:outline-none focus:ring-2 focus:ring-sky-500/50 focus:border-sky-500 resize-none font-mono"
-        ></textarea>
-        <div class="absolute bottom-2.5 right-3 text-[10px] text-slate-500 font-mono">
-          <span id="tweetCharCount">0</span> / 280
-        </div>
+      <!-- Format selector -->
+      <div class="flex items-center gap-2 border-b border-slate-800 pb-2">
+        <button id="citeFormatApaBtn" onclick="switchCiteFormat('apa')" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+          Formato APA (7ª ed.)
+        </button>
+        <button id="citeFormatBibBtn" onclick="switchCiteFormat('bibtex')" class="text-xs font-semibold px-2.5 py-1 rounded-lg text-slate-400 hover:text-slate-200">
+          BibTeX
+        </button>
       </div>
 
-      <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-800/80">
+      <!-- Citation Display Box -->
+      <div class="relative bg-slate-950 border border-slate-800 rounded-xl p-3.5">
+        <p id="citeModalText" class="text-xs text-slate-200 leading-relaxed font-mono select-all break-words"></p>
+      </div>
+
+      <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-800">
         <button 
-          id="markTweetedCheckboxBtn"
-          onclick="toggleMarkTweeted()" 
-          class="flex items-center gap-2 text-xs text-slate-400 hover:text-slate-200 cursor-pointer"
+          onclick="downloadRisFromModal()" 
+          class="flex items-center gap-1.5 px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold rounded-xl border border-slate-700 transition-all cursor-pointer"
         >
-          <input type="checkbox" id="markTweetedCheckbox" checked class="rounded bg-slate-950 border-slate-700 text-sky-500 focus:ring-0">
-          <span>Marcar como "Tuiteado" en el radar</span>
+          <i data-lucide="download" class="w-3.5 h-3.5 text-emerald-400"></i>
+          Descargar RIS (Zotero)
         </button>
 
-        <div class="flex items-center gap-2">
-          <button 
-            onclick="copyTweetText()" 
-            class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold rounded-xl border border-slate-700 transition-all flex items-center gap-1.5 cursor-pointer"
-          >
-            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-            <span id="copyBtnLabel">Copiar</span>
-          </button>
-
-          <button 
-            onclick="openInTwitter()" 
-            class="px-3.5 py-1.5 bg-sky-500 hover:bg-sky-400 text-white text-xs font-semibold rounded-xl shadow-lg shadow-sky-900/30 transition-all flex items-center gap-1.5 cursor-pointer"
-          >
-            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-            Abrir X
-          </button>
-        </div>
+        <button 
+          onclick="copyCiteText()" 
+          class="flex items-center gap-1.5 px-4 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold rounded-xl shadow-md transition-all cursor-pointer"
+        >
+          <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+          <span id="copyCiteBtnLabel">Copiar Cita APA</span>
+        </button>
       </div>
     </div>
   </div>
@@ -291,10 +274,11 @@
       category: 'all',
       search: '',
       page: 1,
-      pageSize: 12,
+      pageSize: 15,
       totalPages: 1,
       total: 0,
-      activeModalPaperId: null
+      activeModalPaper: null,
+      activeCiteFormat: 'apa'
     };
 
     let categoriesCache = [];
@@ -320,7 +304,6 @@
 
     function renderCategoryFilters() {
       const container = document.getElementById("categoryFiltersContainer");
-      // Keep "all" button, append categories
       const allBtn = document.getElementById("cat-all");
       container.innerHTML = '';
       container.appendChild(allBtn);
@@ -329,7 +312,7 @@
         const btn = document.createElement("button");
         btn.id = `cat-${cat.id}`;
         btn.onclick = () => setCategoryFilter(cat.id);
-        btn.className = "cat-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap bg-slate-900/60 hover:bg-slate-800 text-slate-400 border border-slate-800 transition-all";
+        btn.className = "cat-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap bg-slate-900/80 hover:bg-slate-800 text-slate-400 border border-slate-800 transition-all";
         btn.innerHTML = `
           <span class="inline-block w-2 h-2 rounded-full mr-1.5" style="background-color: ${cat.dot_color}"></span>
           ${cat.name}
@@ -343,7 +326,6 @@
         const res = await fetch('/api/stats');
         const stats = await res.json();
         document.getElementById("badge-inbox").innerText = stats.inbox || 0;
-        document.getElementById("badge-tweeted").innerText = stats.tweeted || 0;
         document.getElementById("badge-read").innerText = stats.read || 0;
         document.getElementById("badge-starred").innerText = stats.starred || 0;
         document.getElementById("totalPapersCount").innerText = stats.total || 0;
@@ -354,11 +336,11 @@
     }
 
     async function loadPapers() {
-      const grid = document.getElementById("papersGrid");
+      const list = document.getElementById("papersList");
       const emptyState = document.getElementById("emptyState");
       
-      grid.innerHTML = `
-        <div class="col-span-full py-16 flex flex-col items-center justify-center gap-3 text-slate-400">
+      list.innerHTML = `
+        <div class="py-16 flex flex-col items-center justify-center gap-3 text-slate-400">
           <i data-lucide="loader" class="w-8 h-8 animate-spin text-emerald-400"></i>
           <p class="text-xs">Cargando papers recomendados...</p>
         </div>
@@ -383,24 +365,25 @@
         updatePaginationUI(data);
 
         if (!data.papers || data.papers.length === 0) {
-          grid.innerHTML = '';
+          list.innerHTML = '';
           emptyState.classList.remove("hidden");
           emptyState.classList.add("flex");
         } else {
           emptyState.classList.add("hidden");
           emptyState.classList.remove("flex");
-          renderPaperCards(data.papers);
+          renderPaperRows(data.papers);
         }
       } catch (e) {
         console.error("Error fetching papers:", e);
-        grid.innerHTML = `<div class="col-span-full py-10 text-center text-rose-400 text-xs">Error al cargar datos del servidor.</div>`;
+        list.innerHTML = `<div class="py-10 text-center text-rose-400 text-xs">Error al conectar con el servidor.</div>`;
       }
       lucide.createIcons();
     }
 
-    function renderPaperCards(papers) {
-      const grid = document.getElementById("papersGrid");
-      grid.innerHTML = papers.map(paper => {
+    // RENDER LIST VIEW (ELEGANT & COMPACT)
+    function renderPaperRows(papers) {
+      const list = document.getElementById("papersList");
+      list.innerHTML = papers.map((paper, idx) => {
         const cat = categoriesCache.find(c => c.id === paper.category) || {
           name: paper.category,
           badge_bg: "bg-slate-800 text-slate-300 border-slate-700",
@@ -408,107 +391,90 @@
           dot_color: "#10b981"
         };
 
-        const scoreColor = paper.score >= 70 ? "text-emerald-400 bg-emerald-500/10 border-emerald-500/30" : 
-                           paper.score >= 40 ? "text-amber-400 bg-amber-500/10 border-amber-500/30" : 
-                           "text-slate-400 bg-slate-800 border-slate-700";
-
         const isStarred = paper.status === 'starred';
         const isRead = paper.status === 'read';
-        const isTweeted = paper.status === 'tweeted';
+        const hasZotero = localStorage.getItem(`zotero_added_${paper.id}`) === 'true';
 
         return `
-          <article class="bg-slate-900/70 border border-slate-800 hover:border-slate-700/80 rounded-2xl p-4.5 flex flex-col justify-between gap-3.5 transition-all duration-200 hover:shadow-xl hover:shadow-emerald-950/10 group">
+          <div class="bg-slate-900/70 border border-slate-800/90 hover:border-slate-700 rounded-xl p-3.5 flex flex-col gap-2 transition-all hover:bg-slate-900 group">
             
-            <!-- Card Header: Category & Source -->
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-2.5">
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold border ${cat.badge_bg}">
+            <!-- Row Top Line: Badges & Actions -->
+            <div class="flex items-center justify-between gap-3 flex-wrap sm:flex-nowrap">
+              
+              <!-- Left metadata: Category, Source, Date, Score -->
+              <div class="flex items-center gap-2 flex-wrap text-xs">
+                <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg text-[11px] font-semibold border ${cat.badge_bg}">
                   <span class="w-1.5 h-1.5 rounded-full" style="background-color: ${cat.dot_color}"></span>
                   ${cat.name}
                 </span>
 
-                <div class="flex items-center gap-1.5">
-                  <span class="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold border ${scoreColor}">
-                    ★ ${paper.score}
+                <span class="text-slate-300 font-semibold text-[11px]">
+                  ${paper.journal || 'Journal'}
+                </span>
+                
+                <span class="text-slate-500 text-[11px]">•</span>
+                
+                <span class="text-slate-400 text-[11px]">
+                  ${paper.published_date || '2026'}
+                </span>
+
+                <span class="px-1.5 py-0.2 rounded text-[10px] font-mono font-bold bg-slate-800 text-slate-400 border border-slate-700">
+                  ★ ${paper.score}
+                </span>
+
+                ${hasZotero ? `
+                  <span class="inline-flex items-center gap-1 px-1.5 py-0.2 rounded text-[10px] font-semibold bg-red-500/10 text-red-400 border border-red-500/30">
+                    <i data-lucide="check" class="w-3 h-3"></i> En Zotero
                   </span>
-                  <button 
-                    onclick="toggleStar('${paper.id}', ${!isStarred})" 
-                    title="${isStarred ? 'Quitar de favoritos' : 'Guardar en favoritos'}"
-                    class="p-1 rounded-lg text-slate-500 hover:text-amber-400 transition-colors cursor-pointer"
-                  >
-                    <i data-lucide="star" class="w-4 h-4 ${isStarred ? 'fill-amber-400 text-amber-400' : ''}"></i>
-                  </button>
-                </div>
+                ` : ''}
               </div>
 
-              <!-- Title -->
-              <h3 class="font-bold text-sm text-slate-100 group-hover:text-emerald-300 transition-colors leading-snug line-clamp-3 mb-1.5">
-                <a href="${paper.url || '#'}" target="_blank" rel="noopener noreferrer" class="hover:underline">
-                  ${paper.title}
-                </a>
-              </h3>
-
-              <!-- Authors & Journal -->
-              <p class="text-[11px] text-slate-400 flex items-center gap-1.5 flex-wrap">
-                <span class="font-semibold text-slate-300">${paper.journal || 'Preprint'}</span>
-                <span>•</span>
-                <span>${paper.published_date || ''}</span>
-              </p>
-            </div>
-
-            <!-- "Por qué te interesa" Highlight Box -->
-            <div class="bg-emerald-950/20 border border-emerald-500/20 rounded-xl p-3 flex items-start gap-2.5">
-              <div class="mt-0.5 text-emerald-400 flex-shrink-0">
-                <i data-lucide="lightbulb" class="w-4 h-4"></i>
-              </div>
-              <p class="text-xs text-emerald-200/90 leading-relaxed font-medium">
-                ${paper.why_relevant || 'Artículo de interés en metagenómica y análisis computacional.'}
-              </p>
-            </div>
-
-            <!-- Collapsible Abstract -->
-            ${paper.abstract ? `
-              <div>
-                <details class="group/abs text-xs">
-                  <summary class="cursor-pointer text-slate-500 hover:text-slate-300 select-none flex items-center gap-1 font-medium transition-colors">
-                    <span>Ver resumen</span>
-                    <i data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform group-open/abs:rotate-180"></i>
-                  </summary>
-                  <p class="mt-2 text-[11px] text-slate-400 leading-relaxed max-h-36 overflow-y-auto custom-scrollbar p-2 bg-slate-950/40 rounded-lg border border-slate-800/80">
-                    ${paper.abstract}
-                  </p>
-                </details>
-              </div>
-            ` : ''}
-
-            <!-- Actions Toolbar -->
-            <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between gap-1">
-              
-              <!-- Left Action: Tweet Draft -->
-              <button 
-                onclick="openTweetModal('${paper.id}', ${JSON.stringify(paper.tweet_draft || '').replace(/"/g, '&quot;')})" 
-                title="Borrador de tweet"
-                class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold ${isTweeted ? 'bg-sky-500/20 text-sky-300 border border-sky-500/30' : 'bg-slate-800 hover:bg-sky-950/40 hover:text-sky-400 text-slate-300 border border-slate-700/60'} transition-all cursor-pointer"
-              >
-                <i data-lucide="twitter" class="w-3.5 h-3.5 ${isTweeted ? 'text-sky-400' : ''}"></i>
-                <span>${isTweeted ? 'Tuiteado' : 'Tuitear'}</span>
-              </button>
-
-              <!-- Right Actions: Read & Dismiss -->
+              <!-- Right action buttons toolbar -->
               <div class="flex items-center gap-1">
+                
+                <!-- Zotero Export Button -->
                 <button 
-                  onclick="changePaperStatus('${paper.id}', '${isRead ? 'inbox' : 'read'}')" 
-                  title="${isRead ? 'Mover a inbox' : 'Marcar como leído'}"
-                  class="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold ${isRead ? 'bg-indigo-500/20 text-indigo-300 border border-indigo-500/30' : 'bg-slate-800 hover:bg-indigo-950/40 hover:text-indigo-400 text-slate-300 border border-slate-700/60'} transition-all cursor-pointer"
+                  onclick="addToZotero('${paper.id}')" 
+                  title="Agregar a Zotero (descarga .ris)"
+                  class="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold bg-slate-800 hover:bg-red-950/40 hover:text-red-400 text-slate-300 border border-slate-700/80 transition-all cursor-pointer"
                 >
-                  <i data-lucide="check" class="w-3.5 h-3.5"></i>
-                  <span>${isRead ? 'Archivado' : 'Leído'}</span>
+                  <i data-lucide="download" class="w-3 h-3 text-red-400"></i>
+                  <span>Zotero</span>
                 </button>
 
+                <!-- Citar en APA Button -->
+                <button 
+                  onclick="openCiteModal(${JSON.stringify(paper).replace(/"/g, '&quot;')})" 
+                  title="Citar en formato APA"
+                  class="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold bg-slate-800 hover:bg-emerald-950/40 hover:text-emerald-400 text-slate-300 border border-slate-700/80 transition-all cursor-pointer"
+                >
+                  <i data-lucide="quote" class="w-3 h-3 text-emerald-400"></i>
+                  <span>Citar (APA)</span>
+                </button>
+
+                <!-- Bookmark / Star -->
+                <button 
+                  onclick="toggleStar('${paper.id}', ${!isStarred})" 
+                  title="${isStarred ? 'Quitar de guardados' : 'Guardar en favoritos'}"
+                  class="p-1 rounded-lg text-slate-400 hover:text-amber-400 transition-colors cursor-pointer"
+                >
+                  <i data-lucide="bookmark" class="w-4 h-4 ${isStarred ? 'fill-amber-400 text-amber-400' : ''}"></i>
+                </button>
+
+                <!-- Marcar Leído -->
+                <button 
+                  onclick="changePaperStatus('${paper.id}', '${isRead ? 'inbox' : 'read'}')" 
+                  title="${isRead ? 'Mover a novedades' : 'Marcar como leído / archivar'}"
+                  class="p-1 rounded-lg text-slate-400 hover:text-indigo-400 transition-colors cursor-pointer"
+                >
+                  <i data-lucide="${isRead ? 'archive-restore' : 'check'}" class="w-4 h-4 ${isRead ? 'text-indigo-400' : ''}"></i>
+                </button>
+
+                <!-- Ocultar -->
                 <button 
                   onclick="changePaperStatus('${paper.id}', 'dismissed')" 
-                  title="No me interesa (ocultar y enseñar al algoritmo)"
-                  class="p-1.5 rounded-lg text-slate-500 hover:text-rose-400 hover:bg-rose-950/20 transition-all cursor-pointer"
+                  title="No me interesa (ocultar)"
+                  class="p-1 rounded-lg text-slate-500 hover:text-rose-400 transition-colors cursor-pointer"
                 >
                   <i data-lucide="eye-off" class="w-4 h-4"></i>
                 </button>
@@ -516,7 +482,38 @@
 
             </div>
 
-          </article>
+            <!-- Title & Authors -->
+            <div>
+              <h3 class="font-bold text-sm text-slate-100 group-hover:text-emerald-300 transition-colors leading-snug">
+                <a href="${paper.url || '#'}" target="_blank" rel="noopener noreferrer" class="hover:underline">
+                  ${paper.title}
+                </a>
+              </h3>
+              ${paper.authors ? `
+                <p class="text-[11px] text-slate-400 mt-0.5 truncate">${paper.authors}</p>
+              ` : ''}
+            </div>
+
+            <!-- Highlight: Por qué te interesa -->
+            <div class="flex items-center gap-2 text-xs text-emerald-300/90 bg-emerald-950/20 border border-emerald-500/20 px-2.5 py-1 rounded-lg">
+              <i data-lucide="lightbulb" class="w-3.5 h-3.5 text-emerald-400 flex-shrink-0"></i>
+              <span class="font-medium">${paper.why_relevant || 'Artículo de interés en metagenómica y análisis computacional.'}</span>
+            </div>
+
+            <!-- Expandable Abstract (Clean & Compact) -->
+            ${paper.abstract ? `
+              <details class="text-xs mt-0.5">
+                <summary class="cursor-pointer text-slate-500 hover:text-slate-300 select-none flex items-center gap-1 text-[11px] font-medium transition-colors">
+                  <span>Ver abstract</span>
+                  <i data-lucide="chevron-down" class="w-3 h-3"></i>
+                </summary>
+                <p class="mt-1.5 text-[11px] text-slate-400 leading-relaxed p-2.5 bg-slate-950/60 rounded-lg border border-slate-800/80 max-h-40 overflow-y-auto custom-scrollbar">
+                  ${paper.abstract}
+                </p>
+              </details>
+            ` : ''}
+
+          </div>
         `;
       }).join('');
     }
@@ -549,7 +546,6 @@
       state.status = newStatus;
       state.page = 1;
 
-      // Update Tab Styles
       document.querySelectorAll(".tab-btn").forEach(btn => {
         btn.classList.remove("active-tab", "bg-emerald-500/20", "text-emerald-300", "border", "border-emerald-500/30");
         btn.classList.add("text-slate-400");
@@ -569,12 +565,12 @@
 
       document.querySelectorAll(".cat-filter-btn").forEach(btn => {
         btn.classList.remove("bg-emerald-500/20", "text-emerald-300", "border-emerald-500/40");
-        btn.classList.add("bg-slate-900/60", "text-slate-400", "border-slate-800");
+        btn.classList.add("bg-slate-900/80", "text-slate-400", "border-slate-800");
       });
       const activeBtn = document.getElementById(`cat-${catId}`);
       if (activeBtn) {
         activeBtn.classList.add("bg-emerald-500/20", "text-emerald-300", "border-emerald-500/40");
-        activeBtn.classList.remove("bg-slate-900/60", "text-slate-400", "border-slate-800");
+        activeBtn.classList.remove("bg-slate-900/80", "text-slate-400", "border-slate-800");
       }
 
       loadPapers();
@@ -627,71 +623,95 @@
       await changePaperStatus(paperId, isStarred ? 'starred' : 'inbox');
     }
 
-    // TWEET MODAL FUNCTIONS
-    function openTweetModal(paperId, draftText) {
-      state.activeModalPaperId = paperId;
-      const modal = document.getElementById("tweetModal");
-      const textarea = document.getElementById("tweetModalTextarea");
-      textarea.value = draftText;
-      updateCharCount();
+    // ZOTERO EXPORT FUNCTION
+    function addToZotero(paperId) {
+      localStorage.setItem(`zotero_added_${paperId}`, 'true');
+      const url = `/api/papers/${encodeURIComponent(paperId)}/ris`;
+      // Trigger download of .ris which opens in Zotero
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
 
-      textarea.oninput = updateCharCount;
+      showToast("Descargando archivo RIS para Zotero...");
+      loadPapers();
+    }
 
+    // APA CITATION MODAL
+    function openCiteModal(paper) {
+      state.activeModalPaper = paper;
+      state.activeCiteFormat = 'apa';
+      updateCiteModalContent();
+
+      const modal = document.getElementById("citeModal");
       modal.classList.remove("hidden");
       modal.classList.add("flex");
       lucide.createIcons();
     }
 
-    function updateCharCount() {
-      const len = document.getElementById("tweetModalTextarea").value.length;
-      const countEl = document.getElementById("tweetCharCount");
-      countEl.innerText = len;
-      countEl.className = len > 280 ? "text-rose-400 font-bold" : "text-slate-500 font-mono";
-    }
-
-    function closeTweetModal() {
-      const modal = document.getElementById("tweetModal");
+    function closeCiteModal() {
+      const modal = document.getElementById("citeModal");
       modal.classList.add("hidden");
       modal.classList.remove("flex");
-      state.activeModalPaperId = null;
+      state.activeModalPaper = null;
     }
 
-    function toggleMarkTweeted() {
-      const cb = document.getElementById("markTweetedCheckbox");
-      cb.checked = !cb.checked;
-    }
-
-    async function copyTweetText() {
-      const text = document.getElementById("tweetModalTextarea").value;
-      await navigator.clipboard.writeText(text);
+    function switchCiteFormat(fmt) {
+      state.activeCiteFormat = fmt;
+      const apaBtn = document.getElementById("citeFormatApaBtn");
+      const bibBtn = document.getElementById("citeFormatBibBtn");
       
-      const label = document.getElementById("copyBtnLabel");
-      label.innerText = "¡Copiado!";
-      setTimeout(() => label.innerText = "Copiar", 2000);
-
-      const shouldMark = document.getElementById("markTweetedCheckbox").checked;
-      if (shouldMark && state.activeModalPaperId) {
-        await changePaperStatus(state.activeModalPaperId, 'tweeted');
+      if (fmt === 'apa') {
+        apaBtn.className = "text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/30";
+        bibBtn.className = "text-xs font-semibold px-2.5 py-1 rounded-lg text-slate-400 hover:text-slate-200";
+      } else {
+        bibBtn.className = "text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/30";
+        apaBtn.className = "text-xs font-semibold px-2.5 py-1 rounded-lg text-slate-400 hover:text-slate-200";
       }
-      showToast("Texto copiado al portapapeles");
+      updateCiteModalContent();
     }
 
-    function openInTwitter() {
-      const text = document.getElementById("tweetModalTextarea").value;
-      const shouldMark = document.getElementById("markTweetedCheckbox").checked;
-      if (shouldMark && state.activeModalPaperId) {
-        changePaperStatus(state.activeModalPaperId, 'tweeted');
+    function updateCiteModalContent() {
+      const p = state.activeModalPaper;
+      if (!p) return;
+      const textEl = document.getElementById("citeModalText");
+      const label = document.getElementById("copyCiteBtnLabel");
+      
+      if (state.activeCiteFormat === 'bibtex') {
+        const year = (p.published_date || "2026").slice(0, 4);
+        const doi = p.doi || "";
+        const pid = (doi.replace("/", "_") || p.id).replace(":", "_");
+        textEl.innerText = `@article{${pid},\n  title = {${p.title}},\n  author = {${p.authors}},\n  journal = {${p.journal}},\n  year = {${year}},\n  doi = {${doi}},\n  url = {${p.url}}\n}`;
+        label.innerText = "Copiar BibTeX";
+      } else {
+        textEl.innerText = p.citation_apa || `${p.authors} (${(p.published_date || '2026').slice(0,4)}). ${p.title}. ${p.journal}. ${p.url}`;
+        label.innerText = "Copiar Cita APA";
       }
-      const tweetUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`;
-      window.open(tweetUrl, '_blank');
-      closeTweetModal();
+    }
+
+    async function copyCiteText() {
+      const text = document.getElementById("citeModalText").innerText;
+      await navigator.clipboard.writeText(text);
+      const label = document.getElementById("copyCiteBtnLabel");
+      const orig = label.innerText;
+      label.innerText = "¡Copiado!";
+      setTimeout(() => label.innerText = orig, 2000);
+      showToast("Cita copiada al portapapeles");
+    }
+
+    function downloadRisFromModal() {
+      if (state.activeModalPaper) {
+        addToZotero(state.activeModalPaper.id);
+      }
     }
 
     // REFRESH & EXPORT
     async function triggerRefresh() {
       const icon = document.getElementById("refreshIcon");
       icon.classList.add("animate-spin");
-      showToast("Consultando bioRxiv, PubMed y arXiv...");
+      showToast("Consultando OpenAlex, PubMed, bioRxiv y arXiv...");
 
       try {
         const res = await fetch('/api/update', { method: 'POST' });

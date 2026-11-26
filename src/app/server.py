@@ -1,6 +1,6 @@
 """
 Lightweight REST & Web Server for Paper Radar.
-Zero external dependencies (uses standard library http.server).
+Features: Papers API, APA Citations, RIS for Zotero, Stats, and Pipeline trigger.
 """
 
 import os
@@ -13,8 +13,9 @@ PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(_
 if PROJECT_ROOT not in sys.path:
     sys.path.insert(0, PROJECT_ROOT)
 
-from src.data.database import get_papers, update_paper_status, get_stats
+from src.data.database import get_papers, update_paper_status, get_stats, get_connection
 from src.engine.classifier import get_all_categories
+from src.engine.citation import format_apa, generate_ris, generate_bibtex
 from src.engine.pipeline import run_pipeline
 
 
@@ -27,6 +28,15 @@ class RadarRequestHandler(BaseHTTPRequestHandler):
         self.send_header("Access-Control-Allow-Headers", "Content-Type")
         self.end_headers()
         self.wfile.write(json.dumps(data, ensure_ascii=False).encode("utf-8"))
+
+    def _send_text(self, text, content_type="text/plain; charset=utf-8", status_code=200, filename=None):
+        self.send_response(status_code)
+        self.send_header("Content-Type", content_type)
+        self.send_header("Access-Control-Allow-Origin", "*")
+        if filename:
+            self.send_header("Content-Disposition", f'attachment; filename="{filename}"')
+        self.end_headers()
+        self.wfile.write(text.encode("utf-8"))
 
     def _send_html(self, html_path):
         if not os.path.exists(html_path):
@@ -51,7 +61,7 @@ class RadarRequestHandler(BaseHTTPRequestHandler):
         path = parsed.path
         query = urllib.parse.parse_qs(parsed.query)
 
-        # Static / index
+        # Index page
         if path in ("/", "/index.html"):
             template_path = os.path.join(PROJECT_ROOT, "src", "app", "templates", "index.html")
             self._send_html(template_path)
@@ -67,13 +77,49 @@ class RadarRequestHandler(BaseHTTPRequestHandler):
             self._send_json(get_stats())
             return
 
-        # API: Papers
+        # API: Citation (APA / BibTeX)
+        if path.startswith("/api/papers/") and path.endswith("/citation"):
+            # format: /api/papers/<paper_id>/citation?format=apa|bibtex
+            parts = path.split("/")
+            paper_id = urllib.parse.unquote(parts[3])
+            fmt = query.get("format", ["apa"])[0].lower()
+            
+            with get_connection() as conn:
+                row = conn.execute("SELECT * FROM papers WHERE id = ?", (paper_id,)).fetchone()
+                if not row:
+                    self._send_json({"error": "Paper not found"}, status_code=404)
+                    return
+                p = dict(row)
+                if fmt == "bibtex":
+                    res = {"format": "bibtex", "citation": generate_bibtex(p)}
+                else:
+                    res = {"format": "apa", "citation": format_apa(p)}
+                self._send_json(res)
+                return
+
+        # API: Download RIS for Zotero
+        if path.startswith("/api/papers/") and path.endswith("/ris"):
+            # format: /api/papers/<paper_id>/ris
+            parts = path.split("/")
+            paper_id = urllib.parse.unquote(parts[3])
+            with get_connection() as conn:
+                row = conn.execute("SELECT * FROM papers WHERE id = ?", (paper_id,)).fetchone()
+                if not row:
+                    self.send_error(404, "Paper not found")
+                    return
+                p = dict(row)
+                ris_content = generate_ris(p)
+                clean_name = "".join(c for c in p["title"][:25] if c.isalnum() or c in " _-").strip() or "paper"
+                self._send_text(ris_content, content_type="application/x-research-info-systems", filename=f"{clean_name}.ris")
+                return
+
+        # API: Papers pagination
         if path == "/api/papers":
             status = query.get("status", ["inbox"])[0]
             category = query.get("category", ["all"])[0]
             search = query.get("search", [""])[0]
             page = int(query.get("page", [1])[0])
-            page_size = int(query.get("page_size", [12])[0])
+            page_size = int(query.get("page_size", [15])[0])
 
             res = get_papers(
                 status=status,
@@ -82,6 +128,10 @@ class RadarRequestHandler(BaseHTTPRequestHandler):
                 page=page,
                 page_size=page_size
             )
+            # Add APA citation string to each paper for instant UI rendering
+            for p in res["papers"]:
+                p["citation_apa"] = format_apa(p)
+                
             self._send_json(res)
             return
 
@@ -101,14 +151,13 @@ class RadarRequestHandler(BaseHTTPRequestHandler):
         # API: Update paper status
         if path.startswith("/api/papers/") and path.endswith("/status"):
             parts = path.split("/")
-            # format: /api/papers/<paper_id>/status
             paper_id = urllib.parse.unquote(parts[3])
             new_status = payload.get("status", "inbox")
             success = update_paper_status(paper_id, new_status)
             self._send_json({"success": success, "paper_id": paper_id, "new_status": new_status})
             return
 
-        # API: Update pipeline
+        # API: Run pipeline update
         if path == "/api/update":
             try:
                 result = run_pipeline(include_network=True, seed_zotero=False)

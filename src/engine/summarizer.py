@@ -1,125 +1,111 @@
 """
-Summarizer & Tweet Draft Generator.
+Summarizer Engine.
 Produces a punchy 1-line reason ("Por qué te interesa") in Spanish,
-plus a publication-ready tweet draft.
+specialized for environmental niches and bioinformatics methods.
 """
 
 import re
-from typing import Dict, Any, Tuple
+from typing import Dict, Any
 
 
 def generate_why_relevant(title: str, abstract: str, category: str, primary_match_terms: list = None) -> str:
-    """
-    Constructs a sharp 1-line summary in Spanish explaining why this paper
-    is relevant to someone working on metagenomics & bioinformatics.
-    """
     text = f"{title}. {abstract}".lower()
     
-    # 1. Action verbs and novel contributions in abstract
     is_tool = bool(re.search(r"\b(we present|we developed|we introduce|we propose|a new tool|a novel pipeline|software package|algorithm|open-source)\b", text))
     is_benchmark = bool(re.search(r"\b(benchmark|comparison|evaluated|benchmarking|systematic evaluation|performance of)\b", text))
-    is_database = bool(re.search(r"\b(database|curated reference|resource|compendium|repository)\b", text))
-    is_review = bool(re.search(r"\b(review|overview|perspectives|future directions|advances and challenges)\b", text))
     
-    # Category-specific rationale templates
-    if category == "environmental_soil":
+    # 1. Suelo
+    if category == "suelo":
         if re.search(r"\b(denitrif|n2o|nitrous oxide|nitrogen)\b", text):
-            return "Aporta evidencia clave sobre comunidades desnitrificantes y emisión de N2O en suelos."
+            return "Evidencia clave sobre comunidades desnitrificantes y emisiones de N2O en suelos."
         elif re.search(r"\b(methanog|mcra|methane)\b", text):
-            return "Enfocado en perfilado y bases de referencia para arqueas metanógenas (mcrA)."
+            return "Perfilado y bases de referencia para arqueas metanógenas (gen mcrA)."
         elif re.search(r"\b(rhizosphere|root)\b", text):
-            return "Estudia la estructura y funcionalidad del microbioma en la rizósfera bajo manejo o estrés."
+            return "Estructura y dinámica funcional del microbioma en la rizósfera bajo manejo o estrés."
         elif re.search(r"\b(verrucomicrobi|chthoniobacter)\b", text):
-            return "Relevante para el estudio de Verrucomicrobia y degradación de polímeros en suelos."
+            return "Aportes sobre ecología de Verrucomicrobia y degradación de polímeros en suelos."
+        elif re.search(r"\b(drought|climate|warming)\b", text):
+            return "Impacto del estrés hídrico o cambio climático sobre el microbioma edáfico."
         elif is_tool:
-            return "Nueva herramienta o metodología orientada al análisis de comunidades microbianas edáficas."
-        return "Investigación sobre dinámica comunitaria y biogeoquímica en suelos o ecosistemas terrestres."
+            return "Nueva metodología o software optimizado para metagenómica de suelos."
+        return "Dinámica comunitaria y ciclos biogeoquímicos en suelos y pastizales."
 
+    # 2. Océano / Marino
+    elif category == "oceano_marino":
+        if re.search(r"\b(coral|reef)\b", text):
+            return "Microbioma de arrecifes de coral y respuestas a variaciones térmicas/ambientales."
+        elif re.search(r"\b(pelagic|open ocean|tara)\b", text):
+            return "Estructura de comunidades microbianas y fotoautótrofas en aguas oceánicas abiertas."
+        elif re.search(r"\b(deep sea|hydrothermal)\b", text):
+            return "Adaptaciones metabólicas y genómicas en ambientes marinos profundos y extremos."
+        return "Metagenómica marina: diversidad funcional y biogeoquímica en aguas oceánicas."
+
+    # 3. Sedimentos
+    elif category == "sedimentos":
+        if re.search(r"\b(anoxic|sulfate|methan)\b", text):
+            return "Metabolismo anaerobio, sulfato-reducción y metanogénesis en sedimentos anóxicos."
+        elif re.search(r"\b(coastal|estuar)\b", text):
+            return "Composición comunitaria en sedimentos estuarinos y zonas de transición intermareal."
+        elif re.search(r"\b(benthic|benthos)\b", text):
+            return "Ecología bentónica y flujo de nutrientes mediado por microorganismos sedimentarios."
+        return "Dinámica de comunidades microbianas en sedimentos y fondos acuáticos."
+
+    # 4. Agua no oceánica / Dulce
+    elif category == "agua_dulce":
+        if re.search(r"\b(river|stream|fluvial)\b", text):
+            return "Variación espacio-temporal del microbioma y resistoma en sistemas fluviales."
+        elif re.search(r"\b(lake|lagoon|eutroph)\b", text):
+            return "Monitoreo de floraciones algales y ensamblaje microbiano en lagos y lagunas."
+        elif re.search(r"\b(groundwater|aquifer)\b", text):
+            return "Metagenómica de aguas subterráneas y acuíferos profundos."
+        return "Diversidad microbiana y calidad biológica en aguas continentales y humedales."
+
+    # 5. Metabarcoding
     elif category == "metabarcoding_amplicons":
-        if re.search(r"\b(primer|bias|mock|v4|v3-v4)\b", text):
-            return "Evalúa sesgo de primers y optimización de flujos de trabajo en secuenciación 16S/ITS."
-        elif re.search(r"\b(dada2|asv|denois)\b", text):
-            return "Mejoras o recomendaciones metodológicas en obtención de ASVs con DADA2 o filtros de quimeras."
+        if re.search(r"\b(primer|bias|v4|v3-v4)\b", text):
+            return "Evaluación de sesgos de primers y optimización de flujos 16S/ITS."
+        elif re.search(r"\b(dada2|asv|denois|qiime)\b", text):
+            return "Mejoras metodológicas para inferencia de ASVs con DADA2 o QIIME 2."
         elif is_benchmark:
-            return "Benchmark comparativo de pipelines de análisis para amplicones (ASVs vs OTUs)."
-        return "Novedades metodológicas en metabarcoding y perfiles taxonómicos por marcadores (16S/ITS)."
+            return "Benchmark comparativo de pipelines de amplicones y bases de datos taxonómicas."
+        return "Novedades metodológicas y analíticas en secuenciación por metabarcoding (16S/ITS)."
 
+    # 6. Shotgun Illumina
     elif category == "shotgun_illumina":
         if is_tool:
-            return "Nuevo software para perfilado taxonómico o funcional ultra-rápido en metagenomas de short-reads."
-        elif re.search(r"\b(k-mer|kmer|sketch|sourmash)\b", text):
-            return "Usa hashing/k-mers para indexación y comparación eficiente de muestras de ADN total."
-        return "Metodología para procesar y cuantificar datos de secuenciación de ADN total Illumina."
+            return "Software de alta velocidad para perfilado taxonómico o funcional en short-reads."
+        elif re.search(r"\b(k-mer|kmer|sketch)\b", text):
+            return "Uso de k-mers y bocetos genómicos para indexación masiva de muestras de ADN total."
+        return "Metodología y aplicaciones de secuenciación metagenómica shotgun con Illumina."
 
+    # 7. MAGs & Binning
     elif category == "mags_binning":
         if is_tool:
-            return "Nuevo binador o método de ensamblado para maximizar recuperación de MAGs de alta calidad."
-        elif re.search(r"\b(checkm|quality|contamination|completeness)\b", text):
-            return "Criterios y herramientas para control de calidad, completitud y desreplicación de MAGs."
-        return "Avances en ensamblado metagenómico y reconstrucción de genomas no cultivados."
+            return "Nuevo algoritmo de binning para aumentar recuperación de MAGs de alta completitud."
+        elif re.search(r"\b(checkm|quality|contamination)\b", text):
+            return "Criterios rigurosos y herramientas para control de calidad y desreplicación de MAGs."
+        return "Avances en ensamblado metagenómico y recuperación de genomas de no cultivados."
 
+    # 8. Long-reads
     elif category == "long_reads":
-        if re.search(r"\b(hybrid|polishing|short and long)\b", text):
-            return "Aprovecha combinación Nanopore/PacBio con Illumina para resolver regiones repetitivas y plásmidos."
-        return "Aplicación o pipeline de secuenciación por long-reads para resolución estructural de comunidades."
+        if re.search(r"\b(hybrid|polishing)\b", text):
+            return "Estrategias híbridas Nanopore/PacBio con Illumina para resolver genomas complejos."
+        return "Metagenómica con lecturas largas (ONT/PacBio) para cierre de genomas y plásmidos."
 
+    # 9. IA Genómica
     elif category == "ai_sequence_models":
         if re.search(r"\b(foundation model|transformer|llm|esm|dnabert)\b", text):
-            return "Aplica modelos de lenguaje biológicos (transformers/embeddings) para minería de secuencias."
-        return "Uso de Deep Learning o IA para clasificación y anotación genómica sin alineamiento clásico."
+            return "Aplica transformers biológicos y foundation models genómicos al análisis de secuencias."
+        return "Deep Learning y representaciones neuronales para minería y clasificación genómica."
 
+    # 10. Pipelines
     elif category == "pipelines_software":
         if re.search(r"\b(nextflow|nf-core|snakemake)\b", text):
-            return "Pipeline reproducible listo para producción en Nextflow o Snakemake para análisis ómicos."
-        return "Nueva herramienta computacional de alto rendimiento (Rust/C++/Python) para bioinformática."
+            return "Workflow reproducible listo para producción en Nextflow o Snakemake."
+        return "Nueva herramienta bioinformática de código abierto de alto rendimiento computacional."
 
-    elif category == "virome_phages":
-        return "Identificación y caracterización de fagos, profagos o elementos genéticos móviles en microbiomas."
-
-    elif category == "biostats_ecology":
-        return "Modelado estadístico robusto de datos composicionales y abundancia diferencial en metagenómica."
-
-    # General fallback
     if is_tool:
-        return "Presenta una nueva herramienta computacional y validación experimental para metagenómica."
+        return "Presenta una nueva herramienta bioinformática con código disponible."
     elif is_benchmark:
-        return "Benchmark y evaluación comparativa de métodos relevantes para el análisis bioinformático."
-    elif is_review:
-        return "Revisión exhaustiva del estado del arte, desafíos actuales y buenas prácticas."
-    return "Desarrollo metodológico con potencial aplicación a tu flujo de trabajo de bioinformática ambiental."
-
-
-def generate_tweet_draft(title: str, url: str, category: str, why_relevant: str, authors: str = "", journal: str = "") -> str:
-    """
-    Generates a concise, tweet-ready draft with title, highlight, link, and hashtags.
-    """
-    # Pick hashtags based on category
-    hashtags = ["#Metagenomics", "#Bioinformatics"]
-    if category == "environmental_soil":
-        hashtags.extend(["#SoilMicrobiome", "#MicrobialEcology"])
-    elif category == "metabarcoding_amplicons":
-        hashtags.extend(["#16S", "#Metabarcoding"])
-    elif category == "shotgun_illumina":
-        hashtags.extend(["#ShotgunMetagenomics", "#Illumina"])
-    elif category == "mags_binning":
-        hashtags.extend(["#MAGs", "#Genomics"])
-    elif category == "long_reads":
-        hashtags.extend(["#Nanopore", "#LongReads"])
-    elif category == "ai_sequence_models":
-        hashtags.extend(["#GenomicAI", "#DeepLearning"])
-    elif category == "pipelines_software":
-        hashtags.extend(["#Nextflow", "#OpenScience"])
-        
-    tag_str = " ".join(hashtags[:4])
-    
-    # Format
-    journal_str = f" ({journal})" if journal else ""
-    draft = f"📄 {title}{journal_str}\n\n💡 {why_relevant}\n\n🔗 {url}\n\n{tag_str}"
-    
-    # If too long, trim title
-    if len(draft) > 280:
-        max_title_len = max(50, len(title) - (len(draft) - 275))
-        short_title = title[:max_title_len].rsplit(" ", 1)[0] + "..."
-        draft = f"📄 {short_title}{journal_str}\n\n💡 {why_relevant}\n\n🔗 {url}\n\n{tag_str}"
-        
-    return draft
+        return "Benchmark comparativo de metodologías metagenómicas."
+    return "Artículo de interés reciente en genómica y bioinformática ambiental."

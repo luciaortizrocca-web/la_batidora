@@ -1,7 +1,7 @@
 """
 Static Site Exporter for GitHub Pages.
 Generates an interactive standalone site in the `docs/` directory
-with all data compiled into JSON and embedded client-side logic.
+with precomputed APA citations and client-side RIS generation.
 """
 
 import os
@@ -14,6 +14,7 @@ if PROJECT_ROOT not in sys.path:
 
 from src.data.database import get_papers, get_stats
 from src.engine.classifier import get_all_categories
+from src.engine.citation import format_apa
 
 DOCS_DIR = os.path.join(PROJECT_ROOT, "docs")
 
@@ -21,8 +22,11 @@ DOCS_DIR = os.path.join(PROJECT_ROOT, "docs")
 def export_static_site() -> str:
     os.makedirs(DOCS_DIR, exist_ok=True)
     
-    # 1. Export all papers
-    all_papers_res = get_papers(status="all", page=1, page_size=1000)
+    # 1. Export all papers with APA citations precomputed
+    all_papers_res = get_papers(status="all", page=1, page_size=2000)
+    for p in all_papers_res["papers"]:
+        p["citation_apa"] = format_apa(p)
+        
     categories = get_all_categories()
     stats = get_stats()
     
@@ -41,7 +45,7 @@ def export_static_site() -> str:
     with open(template_path, "r", encoding="utf-8") as f:
         html_content = f.read()
         
-    # Inject static data handler replacement into the HTML script
+    # Static mode overrides
     static_override = """
     // --- GITHUB PAGES STATIC MODE OVERRIDES ---
     let staticData = null;
@@ -53,7 +57,6 @@ def export_static_site() -> str:
         categoriesCache = staticData.categories;
         renderCategoryFilters();
         
-        // Restore local statuses if user has marked them in browser
         const localOverrides = JSON.parse(localStorage.getItem('metaRadar_statuses') || '{}');
         staticData.papers.forEach(p => {
           if (localOverrides[p.id]) {
@@ -70,19 +73,17 @@ def export_static_site() -> str:
 
     function recalculateStaticStats() {
       if (!staticData) return;
-      const counts = { inbox: 0, tweeted: 0, read: 0, starred: 0, total: staticData.papers.length };
+      const counts = { inbox: 0, read: 0, starred: 0, total: staticData.papers.length };
       staticData.papers.forEach(p => {
         if (counts[p.status] !== undefined) counts[p.status]++;
       });
       document.getElementById("badge-inbox").innerText = counts.inbox;
-      document.getElementById("badge-tweeted").innerText = counts.tweeted;
       document.getElementById("badge-read").innerText = counts.read;
       document.getElementById("badge-starred").innerText = counts.starred;
       document.getElementById("totalPapersCount").innerText = counts.total;
       document.getElementById("mobileInboxCount").innerText = counts.inbox;
     }
 
-    // Override loadPapers to work completely client-side in static mode
     const originalLoadPapers = loadPapers;
     loadPapers = async function() {
       if (!staticData) {
@@ -102,7 +103,6 @@ def export_static_site() -> str:
         return true;
       });
 
-      // Sort by score descending
       filtered.sort((a, b) => (b.score || 0) - (a.score || 0));
 
       const total = filtered.length;
@@ -120,21 +120,20 @@ def export_static_site() -> str:
         total_pages: state.totalPages
       });
 
-      const grid = document.getElementById("papersGrid");
+      const list = document.getElementById("papersList");
       const emptyState = document.getElementById("emptyState");
       if (pageSlice.length === 0) {
-        grid.innerHTML = '';
+        list.innerHTML = '';
         emptyState.classList.remove("hidden");
         emptyState.classList.add("flex");
       } else {
         emptyState.classList.add("hidden");
         emptyState.classList.remove("flex");
-        renderPaperCards(pageSlice);
+        renderPaperRows(pageSlice);
       }
       lucide.createIcons();
     };
 
-    // Override changePaperStatus to save to localStorage
     const originalChangeStatus = changePaperStatus;
     changePaperStatus = async function(paperId, newStatus) {
       if (staticData) {
@@ -144,7 +143,7 @@ def export_static_site() -> str:
           const overrides = JSON.parse(localStorage.getItem('metaRadar_statuses') || '{}');
           overrides[paperId] = newStatus;
           localStorage.setItem('metaRadar_statuses', JSON.stringify(overrides));
-          showToast(`Guardado localmente: ${newStatus}`);
+          showToast(`Guardado: ${newStatus}`);
           recalculateStaticStats();
           loadPapers();
           return;
@@ -153,7 +152,44 @@ def export_static_site() -> str:
       return originalChangeStatus(paperId, newStatus);
     };
 
-    // If running from file:// or GitHub Pages without backend server, switch to static mode
+    // Client-side RIS generator for Zotero in static mode
+    const originalAddToZotero = addToZotero;
+    addToZotero = function(paperId) {
+      if (staticData) {
+        const p = staticData.papers.find(item => item.id === paperId);
+        if (p) {
+          localStorage.setItem(`zotero_added_${paperId}`, 'true');
+          const lines = [
+            'TY  - JOUR',
+            `TI  - ${p.title || ''}`,
+            `JO  - ${p.journal || ''}`,
+            `PY  - ${(p.published_date || '2026').slice(0, 4)}`,
+            `DO  - ${p.doi || ''}`,
+            `UR  - ${p.url || ''}`,
+            `AB  - ${p.abstract || ''}`,
+            `KW  - ${p.category || ''}`,
+            `KW  - Metagenomics`
+          ];
+          if (p.authors) {
+            p.authors.split(',').forEach(a => lines.push(`AU  - ${a.trim()}`));
+          }
+          lines.push('ER  - ');
+          const blob = new Blob([lines.join('\\r\\n')], { type: 'application/x-research-info-systems' });
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          const cleanName = (p.title || 'paper').slice(0, 25).replace(/[^a-zA-Z0-9]/g, '_');
+          a.download = `${cleanName}.ris`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          showToast('Descargando archivo RIS para Zotero...');
+          loadPapers();
+          return;
+        }
+      }
+      return originalAddToZotero(paperId);
+    };
+
     if (window.location.protocol === 'file:' || !window.location.port || window.location.hostname.includes('github.io')) {
       document.addEventListener("DOMContentLoaded", () => {
         initStaticMode();
@@ -161,7 +197,6 @@ def export_static_site() -> str:
     }
     """
     
-    # Inject before </script></body>
     html_content = html_content.replace("</script>\n</body>", f"\n{static_override}\n</script>\n</body>")
     
     index_path = os.path.join(DOCS_DIR, "index.html")

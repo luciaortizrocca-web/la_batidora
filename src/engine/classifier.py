@@ -1,26 +1,71 @@
 """
-Classification engine for Metagenomics & Bioinformatics papers.
-Maps papers to one or more curated categories with custom colors, icons, and priority weights.
+Classification engine for Metagenomics & Environmental Bioinformatics papers.
+Specialized environmental niches: Suelo, Océano, Sedimentos, Agua Dulce/No oceánica,
+plus core bioinformatics technologies: Metabarcoding, Shotgun, MAGs, Long-reads, IA, Pipelines.
 """
 
 import re
 from typing import Dict, List, Tuple, Any
 
 CATEGORIES: Dict[str, Dict[str, Any]] = {
-    "environmental_soil": {
-        "id": "environmental_soil",
-        "name": "Ambiental & Suelos",
+    "suelo": {
+        "id": "suelo",
+        "name": "Suelo & Rizósfera",
         "icon": "sprout",
         "badge_bg": "bg-emerald-500/10 text-emerald-400 border-emerald-500/30",
         "dot_color": "#10b981",
-        "description": "Microbioma de suelos, pastizales, turberas, rizósfera y ciclos biogeoquímicos (C, N, N2O, CH4)",
-        "priority_boost": 1.4,
+        "description": "Microbioma del suelo, pastizales, turberas, rizósfera, sequía y ciclos C/N/N2O/CH4",
+        "priority_boost": 1.45,
         "keywords": [
-            r"\bsoil\b", r"\bsuelos?\b", r"\brhizosphere\b", r"\bpeatlands?\b", r"\barable\b",
-            r"\bgrassland\b", r"\bpastizales?\b", r"\bpasture\b", r"\bagricultur\w*",
-            r"\bdenitrif\w*", r"\bnitrous oxide\b", r"\bn2o\b", r"\bmethanog\w*", r"\bmcra\b",
-            r"\bchthoniobacter\w*", r"\bverrucomicrobi\w*", r"\bmycorrhiz\w*", r"\bdrought\b",
-            r"\bcarbon cycle\b", r"\bnitrogen cycle\b", r"\bterrestrial microbiome\b"
+            r"\bsoil\b", r"\bsoils\b", r"\bsuelos?\b", r"\brhizosphere\b", r"\brizosfera\b",
+            r"\bpeatland\w*", r"\bturbera\w*", r"\barable\b", r"\bgrassland\b", r"\bpastizales?\b",
+            r"\bpasture\b", r"\bagricultur\w*", r"\bdenitrif\w*", r"\bnitrous oxide\b", r"\bn2o\b",
+            r"\bmethanog\w*", r"\bmcra\b", r"\bchthoniobacter\w*", r"\bverrucomicrobi\w*",
+            r"\bmycorrhiz\w*", r"\bdrought\b", r"\bcarbon cycle\b", r"\bnitrogen cycle\b"
+        ]
+    },
+    "oceano_marino": {
+        "id": "oceano_marino",
+        "name": "Agua de Océano & Marino",
+        "icon": "waves",
+        "badge_bg": "bg-blue-500/10 text-blue-400 border-blue-500/30",
+        "dot_color": "#3b82f6",
+        "description": "Metagenómica marina, microbioma pelágico, arrecifes, agua de mar y océanos",
+        "priority_boost": 1.35,
+        "keywords": [
+            r"\bocean\w*", r"\bmarine\b", r"\bmarino\b", r"\bmarina\b", r"\bseawater\b",
+            r"\bpelagic\b", r"\bcoral reef\w*", r"\btara oceans?\b", r"\bopen ocean\b",
+            r"\bphytoplankton\b", r"\bmarine microbiome\b", r"\bdeep sea\b", r"\bsalinity\b",
+            r"\bmarine bacteria\b", r"\bcoastal water\w*", r"\boceanic\b"
+        ]
+    },
+    "sedimentos": {
+        "id": "sedimentos",
+        "name": "Sedimentos",
+        "icon": "mountain",
+        "badge_bg": "bg-amber-500/10 text-amber-400 border-amber-500/30",
+        "dot_color": "#f59e0b",
+        "description": "Sedimentos marinos, estuarinos, fluviales, lacustres, bentos y zonas anóxicas",
+        "priority_boost": 1.35,
+        "keywords": [
+            r"\bsediment\w*", r"\bsedimento\w*", r"\bbenthic\b", r"\bbentos\b", r"\bestuar\w*",
+            r"\banoxic sediment\w*", r"\bintertidal sediment\w*", r"\bcoastal sediment\w*",
+            r"\bmarine sediment\w*", r"\blake sediment\w*", r"\bsedimentary\b", r"\bmud\b"
+        ]
+    },
+    "agua_dulce": {
+        "id": "agua_dulce",
+        "name": "Agua No Oceánica (Dulce)",
+        "icon": "droplet",
+        "badge_bg": "bg-sky-500/10 text-sky-400 border-sky-500/30",
+        "dot_color": "#0ea5e9",
+        "description": "Ríos, lagos, lagunas, acuíferos, aguas subterráneas, glaciares y humedales continentales",
+        "priority_boost": 1.35,
+        "keywords": [
+            r"\bfreshwater\b", r"\bagua dulce\b", r"\briver\w*", r"\bríos?\b", r"\blake\w*",
+            r"\blagos?\b", r"\blagoon\w*", r"\blagunas?\b", r"\bgroundwater\b", r"\bacuífer\w*",
+            r"\baquifer\w*", r"\bwetland\w*", r"\bhumedal\w*", r"\bglacier\w*", r"\bglaciar\w*",
+            r"\bstream\w*", r"\barroyo\w*", r"\bwastewater\b", r"\bpond\w*"
         ]
     },
     "metabarcoding_amplicons": {
@@ -29,7 +74,7 @@ CATEGORIES: Dict[str, Dict[str, Any]] = {
         "icon": "dna",
         "badge_bg": "bg-cyan-500/10 text-cyan-400 border-cyan-500/30",
         "dot_color": "#06b6d4",
-        "description": "Secuenciación de amplicones 16S, ITS, 18S, primers, DADA2, ASVs y bases de referencia",
+        "description": "16S rRNA, ITS, 18S, primers, DADA2, ASVs, QIIME 2 y bases de referencia (SILVA, UNITE)",
         "priority_boost": 1.35,
         "keywords": [
             r"\b16s\b", r"\b16s rrna\b", r"\bits\b", r"\bits1\b", r"\bits2\b", r"\b18s\b",
@@ -44,7 +89,7 @@ CATEGORIES: Dict[str, Dict[str, Any]] = {
         "icon": "microscope",
         "badge_bg": "bg-indigo-500/10 text-indigo-400 border-indigo-500/30",
         "dot_color": "#6366f1",
-        "description": "Secuenciación de ADN total, metagenómica shotgun, short-reads, k-mers y perfiles taxonómicos",
+        "description": "Secuenciación de ADN total, short-reads, k-mers, perfiles taxonómicos/funcionales (Kraken, MetaPhlAn)",
         "priority_boost": 1.35,
         "keywords": [
             r"\bshotgun metagenom\w*", r"\bwhole metagenome\b", r"\badn total\b", r"\btotal dna\b",
@@ -59,22 +104,22 @@ CATEGORIES: Dict[str, Dict[str, Any]] = {
         "icon": "layers",
         "badge_bg": "bg-purple-500/10 text-purple-400 border-purple-500/30",
         "dot_color": "#a855f7",
-        "description": "Metagenome-Assembled Genomes (MAGs), binning, CheckM y recuperación de genomas no cultivados",
+        "description": "Metagenome-Assembled Genomes (MAGs), algoritmos de binning (MetaBAT, SemiBin), CheckM",
         "priority_boost": 1.3,
         "keywords": [
             r"\bmags?\b", r"\bmetagenome-assembled genomes?\b", r"\bbinning\b", r"\bbinner\w*",
             r"\bmetabat\w*", r"\bmaxbin\w*", r"\bsemibin\w*", r"\bconcoct\b", r"\bvamb\b",
             r"\bcheckm\w*", r"\bgtdb\w*", r"\bdrep\b", r"\buncultivated\b", r"\bgenome recovery\b",
-            r"\bco-assembly\b", r"\bcompleteness and contamination\b"
+            r"\bco-assembly\b"
         ]
     },
     "long_reads": {
         "id": "long_reads",
         "name": "Long-Reads & Híbridos",
         "icon": "zap",
-        "badge_bg": "bg-amber-500/10 text-amber-400 border-amber-500/30",
-        "dot_color": "#f59e0b",
-        "description": "Oxford Nanopore (ONT), PacBio HiFi, grafos de ensamblado y metagenómica híbrida",
+        "badge_bg": "bg-yellow-500/10 text-yellow-400 border-yellow-500/30",
+        "dot_color": "#eab308",
+        "description": "Oxford Nanopore (ONT), PacBio HiFi, metagenómica en tiempo real y grafos de ensamblado",
         "priority_boost": 1.3,
         "keywords": [
             r"\bnanopore\b", r"\bont\b", r"\bpacbio\b", r"\bhifi\b", r"\blong-reads?\b",
@@ -88,28 +133,13 @@ CATEGORIES: Dict[str, Dict[str, Any]] = {
         "icon": "cpu",
         "badge_bg": "bg-fuchsia-500/10 text-fuchsia-400 border-fuchsia-500/30",
         "dot_color": "#d946ef",
-        "description": "Foundation models, embeddings de secuencias, transformers biológicos y deep learning en genómica",
+        "description": "Foundation models genómicos, transformers biológicos, embeddings y deep learning",
         "priority_boost": 1.3,
         "keywords": [
             r"\bfoundation models?\b", r"\bgenomic foundation\b", r"\bdnabert\w*", r"\besm\b",
             r"\bhyenadna\b", r"\btransformers?\b", r"\bdeep learning\b", r"\blarge language models?\b",
             r"\bllms?\b", r"\bsequence representations?\b", r"\bembeddings?\b", r"\bneural network\w*",
-            r"\bmachine learning\b", r"\bcontrastive learning\b", r"\bzero-shot\b"
-        ]
-    },
-    "virome_phages": {
-        "id": "virome_phages",
-        "name": "Viroma, Fagos & MGEs",
-        "icon": "virus",
-        "badge_bg": "bg-rose-500/10 text-rose-400 border-rose-500/30",
-        "dot_color": "#f43f5e",
-        "description": "Metagenómica viral, fagos, profagos, plásmidos, resistoma (AMR) y CRISPR-Cas",
-        "priority_boost": 1.15,
-        "keywords": [
-            r"\bvirom\w*", r"\bphages?\b", r"\bbacteriophages?\b", r"\bprophages?\b",
-            r"\bviral metagenom\w*", r"\bcrispr\w*", r"\bplasmids?\b", r"\bplasmidome\b",
-            r"\bmobile genetic elements?\b", r"\bmges?\b", r"\bamr\b", r"\bresistome\b",
-            r"\bantimicrobial resistance\b"
+            r"\bmachine learning\b"
         ]
     },
     "pipelines_software": {
@@ -118,54 +148,18 @@ CATEGORIES: Dict[str, Dict[str, Any]] = {
         "icon": "terminal",
         "badge_bg": "bg-slate-500/10 text-slate-400 border-slate-500/30",
         "dot_color": "#94a3b8",
-        "description": "Workflows en Nextflow, Snakemake, software en Rust/C++/Python, benchmarks y reproducibilidad",
+        "description": "Nextflow (nf-core), Snakemake, software en Rust/C++/Python, benchmarks y reproducibilidad",
         "priority_boost": 1.25,
         "keywords": [
             r"\bnextflow\b", r"\bnf-core\b", r"\bsnakemake\b", r"\bpipelines?\b", r"\bworkflow\b",
             r"\bsoftware package\b", r"\bopen-source tool\b", r"\bcli tool\b", r"\brust\b",
-            r"\bbenchmark\w*", r"\bscalab\w*", r"\breproducib\w*", r"\bconda\b", r"\bsingularity\b"
-        ]
-    },
-    "biostats_ecology": {
-        "id": "biostats_ecology",
-        "name": "Bioestadística & Ecología",
-        "icon": "bar-chart-3",
-        "badge_bg": "bg-teal-500/10 text-teal-400 border-teal-500/30",
-        "dot_color": "#14b8a6",
-        "description": "Abundancia diferencial (ANCOM, ALDEx), diversidad alfa/beta, redes ecológicas y composición",
-        "priority_boost": 1.15,
-        "keywords": [
-            r"\bdifferential abundance\b", r"\bancom\w*", r"\baldex\w*", r"\bdeseq\w*",
-            r"\bcompositional data\b", r"\bco-occurrence\b", r"\becological networks?\b",
-            r"\bbeta diversity\b", r"\balpha diversity\b", r"\bmicrobiome ecology\b",
-            r"\bmultivariate analysis\b"
-        ]
-    },
-    "clinical_health": {
-        "id": "clinical_health",
-        "name": "Clínica & Salud",
-        "icon": "heart-pulse",
-        "badge_bg": "bg-pink-500/10 text-pink-400 border-pink-500/30",
-        "dot_color": "#ec4899",
-        "description": "Metagenómica diagnóstica, patógenos, microbioma intestinal humano e infecciones",
-        "priority_boost": 0.9,  # User explicitly noted they focus on environmental, but wants the category
-        "keywords": [
-            r"\bclinical metagenom\w*", r"\bhuman gut\b", r"\bgut microbiome\b", r"\bpatient\w*",
-            r"\bhospital\b", r"\bpathogen detection\b", r"\binfectious disease\b", r"\bbloodstream\b",
-            r"\bcancer\b", r"\btumor\b", r"\bhost-associated\b"
+            r"\bbenchmark\w*", r"\bscalab\w*", r"\breproducib\w*"
         ]
     }
 }
 
 
 def classify_paper(title: str, abstract: str = "", metadata: Dict[str, Any] = None) -> Tuple[str, List[str], float]:
-    """
-    Classifies a paper based on title, abstract, and metadata keywords.
-    Returns:
-        primary_category (str)
-        secondary_categories (List[str])
-        category_boost (float)
-    """
     text = f"{title} {abstract}".lower()
     scores = {}
     
@@ -174,7 +168,6 @@ def classify_paper(title: str, abstract: str = "", metadata: Dict[str, Any] = No
         for pattern in cat_info["keywords"]:
             matches = len(re.findall(pattern, text))
             if matches > 0:
-                # Title matches have higher weight
                 title_matches = len(re.findall(pattern, title.lower()))
                 score += (title_matches * 3) + matches
                 
@@ -182,8 +175,7 @@ def classify_paper(title: str, abstract: str = "", metadata: Dict[str, Any] = No
             scores[cat_id] = score * cat_info["priority_boost"]
             
     if not scores:
-        # Fallback category
-        return "environmental_soil", [], 1.0
+        return "suelo", [], 1.0
         
     sorted_cats = sorted(scores.items(), key=lambda x: x[1], reverse=True)
     primary_category = sorted_cats[0][0]
@@ -194,7 +186,7 @@ def classify_paper(title: str, abstract: str = "", metadata: Dict[str, Any] = No
 
 
 def get_category_info(category_id: str) -> Dict[str, Any]:
-    return CATEGORIES.get(category_id, CATEGORIES["environmental_soil"])
+    return CATEGORIES.get(category_id, CATEGORIES["suelo"])
 
 
 def get_all_categories() -> List[Dict[str, Any]]:

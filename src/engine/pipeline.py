@@ -1,12 +1,10 @@
 """
-End-to-end Pipeline.
-Orchestrates fetching, classification, summarization, scoring, and storage.
+End-to-end Pipeline with OpenAlex, PubMed, bioRxiv, and arXiv.
 """
 
 import os
 import sys
 
-# Ensure project root is in sys.path
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 if PROJECT_ROOT not in sys.path:
     sys.path.insert(0, PROJECT_ROOT)
@@ -17,15 +15,15 @@ from typing import Dict, Any, List
 from src.data.database import init_db, upsert_paper, get_stats, get_connection
 from src.engine.zotero_ingest import extract_zotero_profile, PROFILE_OUTPUT, find_zotero_db
 from src.engine.classifier import classify_paper
-from src.engine.summarizer import generate_why_relevant, generate_tweet_draft
+from src.engine.summarizer import generate_why_relevant
 from src.engine.scorer import PaperScorer, compute_feedback_weights
-from src.fetchers.biorxiv_fetcher import fetch_biorxiv_papers
+from src.fetchers.openalex_fetcher import fetch_openalex_papers
 from src.fetchers.pubmed_fetcher import fetch_pubmed_papers
+from src.fetchers.biorxiv_fetcher import fetch_biorxiv_papers
 from src.fetchers.arxiv_fetcher import fetch_arxiv_papers
 
 
 def seed_from_zotero(max_items: int = 50) -> List[Dict[str, Any]]:
-    """Seeds database with items directly from user's Zotero library as 'read' (Archive)."""
     zotero_path = find_zotero_db()
     conn = sqlite3.connect(zotero_path)
     cur = conn.cursor()
@@ -68,7 +66,7 @@ def seed_from_zotero(max_items: int = 50) -> List[Dict[str, Any]]:
             "published_date": date,
             "url": url,
             "source": "zotero",
-            "status": "read",  # Placed in Reading Archive, NOT Inbox!
+            "status": "read",
             "metadata": {"zotero_id": r[0]}
         })
         if len(papers) >= max_items:
@@ -79,13 +77,10 @@ def seed_from_zotero(max_items: int = 50) -> List[Dict[str, Any]]:
 
 
 def run_pipeline(include_network: bool = True, seed_zotero: bool = False) -> Dict[str, Any]:
-    """Runs the full paper radar discovery and update pipeline."""
-    print("🚀 Initializing Paper Radar pipeline...")
+    print("🚀 Running Paper Radar discovery pipeline...")
     init_db()
     
-    # 1. Ensure Zotero profile is extracted
     if not os.path.exists(PROFILE_OUTPUT):
-        print("📖 Extracting research profile from local Zotero...")
         extract_zotero_profile()
         
     scorer = PaperScorer()
@@ -94,35 +89,36 @@ def run_pipeline(include_network: bool = True, seed_zotero: bool = False) -> Dic
         
     all_raw_papers = []
     
-    # 2. Seed from Zotero into 'read' archive if requested
     if seed_zotero:
-        print("🌱 Seeding papers from Zotero collection into archive...")
+        print("🌱 Seeding Zotero library papers into archive...")
         try:
             z_papers = seed_from_zotero(max_items=50)
             all_raw_papers.extend(z_papers)
-            print(f"   Loaded {len(z_papers)} papers from Zotero into archive.")
         except Exception as e:
-            print(f"   Notice: Zotero seed skipped ({e})")
+            print(f"Notice: Zotero seed skipped ({e})")
             
-    # 3. Fetch fresh papers from online sources (default status: 'inbox')
     if include_network:
-        print("📚 Fetching recent peer-reviewed articles from NCBI PubMed (2026)...")
+        print("🌐 [1/4] Fetching from OpenAlex (Consensus & Academic search)...")
+        alex_papers = fetch_openalex_papers(max_per_query=6)
+        print(f"   OpenAlex returned {len(alex_papers)} papers.")
+        all_raw_papers.extend(alex_papers)
+
+        print("📚 [2/4] Fetching peer-reviewed literature from NCBI PubMed...")
         pmc_papers = fetch_pubmed_papers(max_total=50)
         print(f"   PubMed returned {len(pmc_papers)} papers.")
         all_raw_papers.extend(pmc_papers)
 
-        print("🌐 Fetching preprints from bioRxiv (last 10 days)...")
+        print("🧬 [3/4] Fetching preprints from bioRxiv...")
         bx_papers = fetch_biorxiv_papers(days_back=10, max_papers=35)
         print(f"   bioRxiv returned {len(bx_papers)} papers.")
         all_raw_papers.extend(bx_papers)
         
-        print("🤖 Fetching genomics & AI preprints from arXiv...")
+        print("🤖 [4/4] Fetching genomics & AI preprints from arXiv...")
         ax_papers = fetch_arxiv_papers(max_results=15)
         print(f"   arXiv returned {len(ax_papers)} papers.")
         all_raw_papers.extend(ax_papers)
         
-    # 4. Classify, summarize, score, and upsert
-    print(f"🔍 Processing and categorizing {len(all_raw_papers)} papers...")
+    print(f"🔍 Classifying and scoring {len(all_raw_papers)} papers...")
     new_count = 0
     updated_count = 0
     
@@ -130,24 +126,13 @@ def run_pipeline(include_network: bool = True, seed_zotero: bool = False) -> Dic
         title = raw["title"]
         abstract = raw.get("abstract", "")
         
-        # Classification
         category, secondary, boost = classify_paper(title, abstract, raw.get("metadata"))
         raw["category"] = category
         raw["secondary_categories"] = secondary
         
-        # Scoring
         score = scorer.score_paper(raw, feedback_weights)
         raw["score"] = score
-        
-        # Summaries
         raw["why_relevant"] = generate_why_relevant(title, abstract, category)
-        raw["tweet_draft"] = generate_tweet_draft(
-            title=title,
-            url=raw.get("url", ""),
-            category=category,
-            why_relevant=raw["why_relevant"],
-            journal=raw.get("journal", "")
-        )
         
         inserted = upsert_paper(raw)
         if inserted:
