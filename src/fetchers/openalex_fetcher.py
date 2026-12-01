@@ -4,6 +4,7 @@ Queries OpenAlex API for recent 2026 literature across specific environmental ni
 Suelos, Océano/Marino, Sedimentos, Agua Dulce, Amplicones, Shotgun, MAGs e IA.
 """
 
+import os
 import requests
 import datetime
 from typing import List, Dict, Any
@@ -32,14 +33,17 @@ def fetch_openalex_papers(max_per_query: int = 6) -> List[Dict[str, Any]]:
     headers = {
         "User-Agent": "LaBatidora/2.0 (mailto:luciaortizrocca@gmail.com)"
     }
+    api_key = os.environ.get("OPENALEX_API_KEY", "").strip()
+    if api_key:
+        headers["Authorization"] = f"Bearer {api_key}"
 
     for q in TARGET_QUERIES:
         params = {
-            "search": q,
-            "filter": f"publication_year:{current_year},type:article|preprint",
-            "sort": "publication_date:desc",
+            "filter": f"title_and_abstract.search:{q},publication_year:{current_year},type:article|preprint",
+            "sort": "relevance_score:desc",
             "per_page": max_per_query,
-            "select": "id,doi,title,abstract_inverted_index,publication_year,publication_date,primary_location,authorships"
+            "select": "id,doi,title,abstract_inverted_index,publication_year,publication_date,primary_location,authorships",
+            "mailto": "luciaortizrocca@gmail.com"
         }
 
         try:

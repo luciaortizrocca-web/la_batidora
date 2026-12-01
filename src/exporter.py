@@ -99,11 +99,17 @@ def export_static_site() -> str:
         if (state.status !== 'all' && p.status !== state.status) return false;
         if (state.category !== 'all' && p.category !== state.category && !(p.secondary_categories || []).includes(state.category)) return false;
         if (state.search) {
-          const s = state.search.toLowerCase();
-          const match = (p.title || '').toLowerCase().includes(s) || 
-                        (p.abstract || '').toLowerCase().includes(s) || 
-                        (p.authors || '').toLowerCase().includes(s);
-          if (!match) return false;
+          const tokens = state.search.toLowerCase().trim().split(/\\s+/).filter(Boolean);
+          const haystack = [
+            p.title || '',
+            p.abstract || '',
+            p.authors || '',
+            p.journal || '',
+            p.published_date || '',
+            p.doi || '',
+            p.why_relevant || ''
+          ].join(' ').toLowerCase();
+          if (!tokens.every(tok => haystack.includes(tok))) return false;
         }
         return true;
       });

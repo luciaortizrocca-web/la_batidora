@@ -12,6 +12,7 @@ También permite importar la lista de referencias de un manuscrito (.docx)
 buscando cada referencia por DOI (o por título si no tiene DOI) en OpenAlex.
 """
 
+import os
 import re
 import time
 import zipfile
@@ -19,10 +20,13 @@ import requests
 from typing import List, Dict, Any, Optional, Tuple
 
 OPENALEX_API = "https://api.openalex.org/works"
+OPENALEX_API_KEY = os.environ.get("OPENALEX_API_KEY", "").strip()
 HEADERS = {
     "User-Agent": "LaBatidora/2.0 (mailto:luciaortizrocca@gmail.com)",
     "Accept-Encoding": "gzip, deflate",
 }
+if OPENALEX_API_KEY:
+    HEADERS["Authorization"] = f"Bearer {OPENALEX_API_KEY}"
 
 # ---------------------------------------------------------------------------
 # Grupos temáticos. Cada clave es el id de categoría que se ve en la pantalla
@@ -52,8 +56,8 @@ THEMATIC_QUERIES: Dict[str, List[str]] = {
     ],
     "tm_acoplamiento": [
         "cross-kingdom co-occurrence network bacteria fungi soil",
-        "bacterial fungal community coupling procrustes mantel",
-        "inter-kingdom interactions bacteria fungi network",
+        "bacterial fungal soil community coupling procrustes mantel",
+        "inter-kingdom interactions bacteria fungi soil rhizosphere",
     ],
     "tm_metodos": [
         "SPIEC-EASI microbial network inference",
@@ -132,26 +136,68 @@ SELECT_FIELDS = ("id,doi,title,abstract_inverted_index,publication_year,publicat
                  "primary_location,authorships,cited_by_count")
 
 
+_OFF_TOPIC_RE = re.compile(
+    r"\b(patients?|clinical trial|colorectal|carcinoma|tumor|cancer|airways?|asthma|"
+    r"human gut|gut microbiota|fecal|faecal|mouse|mice|murine|rats?|rodent|"
+    r"garlic bulbs?|cold storage|pork|sausage|fish sauce|oral microbiome|saliva|vaginal)\b",
+    re.IGNORECASE,
+)
+
+_GROUP_REQUIRED_RE: Dict[str, re.Pattern] = {
+    "tm_cana": re.compile(r"\b(sugarcane|saccharum)\b", re.IGNORECASE),
+    "tm_suelo": re.compile(r"\b(soil|soils|rhizosphere|mycobiome)\b", re.IGNORECASE),
+    "tm_manejo": re.compile(r"\b(soil|soils|rhizosphere|tillage|residue|straw|agricultural|cropland)\b", re.IGNORECASE),
+    "tm_temporal": re.compile(r"\b(soil|soils|rhizosphere)\b", re.IGNORECASE),
+    "tm_acoplamiento": re.compile(r"\b(soil|soils|rhizosphere|plant microbiome)\b", re.IGNORECASE),
+    "tm_subtropical": re.compile(r"\b(subtropic\w*|tropic\w*|paddy|rice)\b", re.IGNORECASE),
+}
+
+
+def _is_relevant_for_group(group: str, title: str, abstract: str) -> bool:
+    text = f"{title} {abstract}"
+    req = _GROUP_REQUIRED_RE.get(group)
+    if req and not req.search(text):
+        return False
+    if group != "tm_metodos" and _OFF_TOPIC_RE.search(text):
+        # Allow only if sugarcane or soil is explicitly in the title
+        if not re.search(r"\b(soil|soils|rhizosphere|sugarcane|paddy)\b", title, re.IGNORECASE):
+            return False
+    return True
+
+
 def fetch_thematic_papers(per_query: int = 30, from_year: int = 2022) -> List[Dict[str, Any]]:
     """Corre todas las consultas temáticas. Devuelve papers con 'category' ya asignada."""
     papers, seen = [], set()
     for group, queries in THEMATIC_QUERIES.items():
         for q in queries:
             params = {
-                "search": q,
-                "filter": f"from_publication_date:{from_year}-01-01,type:article|preprint|review",
+                "filter": f"title_and_abstract.search:{q},from_publication_date:{from_year}-01-01,type:article|preprint|review",
                 "sort": "relevance_score:desc",
                 "per_page": per_query,
                 "select": SELECT_FIELDS,
+                "mailto": "luciaortizrocca@gmail.com",
             }
-            try:
-                r = requests.get(OPENALEX_API, params=params, headers=HEADERS, timeout=20)
-                if r.status_code != 200:
-                    print(f"   [!] OpenAlex {r.status_code} para '{q}'")
-                    continue
-                results = r.json().get("results", [])
-            except Exception as e:
-                print(f"   [!] Error en '{q}': {e}")
+            results = []
+            for attempt in range(4):
+                try:
+                    r = requests.get(OPENALEX_API, params=params, headers=HEADERS, timeout=20)
+                    if r.status_code == 200:
+                        results = r.json().get("results", [])
+                        break
+                    elif r.status_code == 429:
+                        wait_s = 2.0 * (attempt + 1)
+                        time.sleep(wait_s)
+                        continue
+                    else:
+                        print(f"   [!] OpenAlex {r.status_code} para '{q}'")
+                        break
+                except Exception as e:
+                    print(f"   [!] Error en '{q}': {e}")
+                    break
+
+            if not results:
+                print(f"   {group:16s} |   0 nuevos | {q}")
+                time.sleep(1.0)
                 continue
 
             added = 0
@@ -159,18 +205,20 @@ def fetch_thematic_papers(per_query: int = 30, from_year: int = 2022) -> List[Di
                 p = _parse_work(item)
                 if not p:
                     continue
+                if not _is_relevant_for_group(group, p["title"], p["abstract"]):
+                    continue
                 key = p["doi"] or p["id"]
                 if key in seen:
                     continue
                 seen.add(key)
                 p["category"] = group
                 p["why_relevant"] = f'Búsqueda temática: "{q}"'
-                p["score"] = round(max(1.0, 5.0 - rank * 0.1), 2)
+                p["score"] = round(max(55.0, 92.0 - rank * 1.1), 1)
                 p["metadata"]["thematic_query"] = q
                 papers.append(p)
                 added += 1
             print(f"   {group:16s} | {added:3d} nuevos | {q}")
-            time.sleep(0.2)
+            time.sleep(1.0)
     return papers
 
 
@@ -241,7 +289,7 @@ def fetch_reference_papers(docx_path: str, label: str = "short communication") -
             continue
         p["category"] = classify_thematic(p["title"], p["abstract"])
         p["why_relevant"] = f"Citado en tu {label}"
-        p["score"] = 5.0
+        p["score"] = 95.0
         p["source"] = "referencias_manuscrito"
         p["metadata"]["cited_in"] = label
         found.append(p)

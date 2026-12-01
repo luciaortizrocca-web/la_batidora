@@ -185,9 +185,15 @@ def get_papers(
             params.extend([category, f"%{category}%"])
             
         if search and search.strip():
-            term = f"%{search.strip().lower()}%"
-            query += " AND (lower(title) LIKE ? OR lower(abstract) LIKE ? OR lower(authors) LIKE ?)"
-            params.extend([term, term, term])
+            tokens = [t for t in search.strip().lower().split() if t]
+            for tok in tokens:
+                term = f"%{tok}%"
+                query += (
+                    " AND (lower(title) LIKE ? OR lower(abstract) LIKE ? OR lower(authors) LIKE ?"
+                    " OR lower(journal) LIKE ? OR lower(published_date) LIKE ? OR lower(doi) LIKE ?"
+                    " OR lower(why_relevant) LIKE ?)"
+                )
+                params.extend([term, term, term, term, term, term, term])
             
         # Total count
         count_query = query.replace("SELECT *", "SELECT COUNT(*)", 1)

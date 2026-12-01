@@ -127,6 +127,11 @@ def run_pipeline(include_network: bool = True, seed_zotero: bool = False) -> Dic
         abstract = raw.get("abstract", "")
         
         category, secondary, boost = classify_paper(title, abstract, raw.get("metadata"))
+        if category is None:
+            if raw.get("source") == "zotero":
+                category = "suelo"
+            else:
+                continue
         raw["category"] = category
         raw["secondary_categories"] = secondary
         

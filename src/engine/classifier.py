@@ -219,11 +219,34 @@ CATEGORIES: Dict[str, Dict[str, Any]] = {
 }
 
 
-def classify_paper(title: str, abstract: str = "", metadata: Dict[str, Any] = None) -> Tuple[str, List[str], float]:
+OFF_TOPIC_PATTERNS = re.compile(
+    r"\b(patients?|clinical trial|colorectal|carcinoma|tumor|cancer|airways?|asthma|"
+    r"human gut|gut microbiota|fecal|faecal|mouse|mice|murine|rats?|rodent|zebrafish|"
+    r"culex|mosquito|west nile|dengue|malaria|sars-cov-2|covid-19|"
+    r"decoction|rhinitis|biliary|omeprazole|pork|sausage|fish sauce|garlic bulbs?|cold storage)\b",
+    re.IGNORECASE,
+)
+
+ENV_OR_BIOINFO_GUARD = re.compile(
+    r"\b(soil|soils|rhizosphere|sugarcane|paddy|sediment|ocean|marine|seawater|freshwater|"
+    r"river|lake|wetland|aquifer|metabarcoding|dada2|qiime|mags?|binning|nextflow|snakemake|"
+    r"spiec-easi|funguild|ancom-bc|aldex2|metagenome-assembled)\b",
+    re.IGNORECASE,
+)
+
+
+def classify_paper(title: str, abstract: str = "", metadata: Dict[str, Any] = None) -> Tuple[Any, List[str], float]:
     text = f"{title} {abstract}".lower()
+
+    # Reject obvious clinical / veterinary / food-only noise unless it explicitly mentions environmental/bioinfo terms
+    if OFF_TOPIC_PATTERNS.search(text) and not ENV_OR_BIOINFO_GUARD.search(text):
+        return None, [], 0.0
+
     scores = {}
     
     for cat_id, cat_info in CATEGORIES.items():
+        if cat_info.get("thematic"):
+            continue
         score = 0
         for pattern in cat_info["keywords"]:
             matches = len(re.findall(pattern, text))
@@ -235,11 +258,14 @@ def classify_paper(title: str, abstract: str = "", metadata: Dict[str, Any] = No
             scores[cat_id] = score * cat_info["priority_boost"]
             
     if not scores:
-        return "suelo", [], 1.0
+        return None, [], 0.0
         
     sorted_cats = sorted(scores.items(), key=lambda x: x[1], reverse=True)
-    primary_category = sorted_cats[0][0]
-    secondary_categories = [c[0] for c in sorted_cats[1:3] if c[1] > 2.0]
+    primary_category, best_score = sorted_cats[0]
+    if best_score < 2.0:
+        return None, [], 0.0
+
+    secondary_categories = [c[0] for c in sorted_cats[1:3] if c[1] > 2.5]
     boost = CATEGORIES[primary_category]["priority_boost"]
     
     return primary_category, secondary_categories, boost
