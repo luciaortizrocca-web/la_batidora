@@ -44,6 +44,15 @@ def main():
     # Command: stats
     stats_parser = subparsers.add_parser("stats", help="Show current radar statistics")
 
+    # Command: tematico
+    tem_parser = subparsers.add_parser("tematico", help="Búsqueda temática para armar la bibliografía de un paper")
+    tem_parser.add_argument("--por-consulta", type=int, default=30, help="Resultados por consulta (default: 30)")
+    tem_parser.add_argument("--desde", type=int, default=2022, help="Año mínimo de publicación (default: 2022)")
+    tem_parser.add_argument("--referencias", type=str, default=None,
+                            help="Ruta a un manuscrito .docx: importa su lista de referencias por DOI")
+    tem_parser.add_argument("--etiqueta", type=str, default="short communication",
+                            help="Nombre del manuscrito para el campo 'por qué te interesa'")
+
     args = parser.parse_args()
 
     if not args.command or args.command == "server":
@@ -61,6 +70,12 @@ def main():
         extract_zotero_profile(args.path)
 
     elif args.command == "export":
+        export_static_site()
+
+    elif args.command == "tematico":
+        from src.engine.thematic_pipeline import run_thematic
+        run_thematic(per_query=args.por_consulta, from_year=args.desde,
+                     references_docx=args.referencias, references_label=args.etiqueta)
         export_static_site()
 
     elif args.command == "stats":

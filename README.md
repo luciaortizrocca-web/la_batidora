@@ -47,9 +47,32 @@ Abre tu navegador en <http://localhost:8000>.
 |:-----------------------------------|:-----------------------------------|
 | `python run.py server` | Inicia el servidor web interactivo local en el puerto 8000 (o `--port 8080`). |
 | `python run.py update` | Consulta nuevas publicaciones en **OpenAlex**, **PubMed**, **bioRxiv** y **arXiv**, clasifica y actualiza el ranking. |
+| `python run.py tematico` | Modo de búsqueda temática en OpenAlex por relevancia, desde un año configurable y con abstracts completos. Permite además importar referencias de un manuscrito `.docx`. |
 | `python run.py zotero` | Re-analiza la base de datos local de Zotero y recalibra el perfil de intereses. |
 | `python run.py export` | Genera la versión estática auto-contenida en `docs/` para GitHub Pages. |
 | `python run.py stats` | Muestra en consola el resumen de papers indexados y por categoría. |
+
+### Modo Búsqueda Temática (`tematico`)
+
+A diferencia del radar (`update`, orientado a novedades recientes), el modo `tematico` arma bibliografía focalizada para un artículo científico: busca en OpenAlex por relevancia desde un año mínimo, descarga abstracts completos y evita duplicar artículos ya existentes (respetando el estado de los papers ya curados).
+
+``` bash
+# Búsqueda temática estándar (30 resultados por consulta, desde 2022)
+python run.py tematico
+
+# Con parámetros personalizados e importación de referencias de un manuscrito (.docx)
+python run.py tematico --por-consulta 30 --desde 2022 --referencias ruta/al/manuscrito.docx --etiqueta "short communication"
+```
+
+Categorías temáticas incluidas (editables en `src/fetchers/thematic_fetcher.py` y `src/engine/classifier.py`):
+
+- **Temático: Caña de azúcar** (`tm_cana`)
+- **Temático: Microbioma del suelo** (`tm_suelo`)
+- **Temático: Manejo del suelo** (`tm_manejo`)
+- **Temático: Dinámica temporal** (`tm_temporal`)
+- **Temático: Bacterias-hongos** (`tm_acoplamiento`)
+- **Temático: Métodos** (`tm_metodos`)
+- **Temático: Subtropicales y arroz** (`tm_subtropical`)
 
 ------------------------------------------------------------------------
 
@@ -141,9 +164,11 @@ la_batidora/
 │   │   ├── summarizer.py       # Generador del 'Por qué te interesa'
 │   │   ├── citation.py         # Generador de citas APA (7ª ed.) y OpenURL COinS
 │   │   ├── scorer.py           # Ponderación semántica y adaptación por feedback
-│   │   └── pipeline.py         # Orquestador del flujo de búsqueda y scoring
+│   │   ├── pipeline.py         # Orquestador del flujo de búsqueda y scoring (radar)
+│   │   └── thematic_pipeline.py # Orquestador del modo búsqueda temática
 │   ├── fetchers/
 │   │   ├── openalex_fetcher.py # API de OpenAlex (Consensus & Academic search)
+│   │   ├── thematic_fetcher.py # Búsqueda temática por relevancia e importación de referencias .docx
 │   │   ├── pubmed_fetcher.py   # API de NCBI PubMed / Europe PMC
 │   │   ├── biorxiv_fetcher.py  # API oficial de bioRxiv
 │   │   └── arxiv_fetcher.py    # API de arXiv (q-bio, cs, eess)

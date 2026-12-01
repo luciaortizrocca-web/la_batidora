@@ -167,6 +167,54 @@ CATEGORIES: Dict[str, Dict[str, Any]] = {
             r"\bsoftware package\b", r"\bopen-source tool\b", r"\bcli tool\b", r"\brust\b",
             r"\bbenchmark\w*", r"\bscalab\w*", r"\breproducib\w*"
         ]
+    },
+
+    # ------------------------------------------------------------------
+    # Categorías del modo "búsqueda temática" (python run.py tematico).
+    # Tienen keywords vacías a propósito: el radar nunca las asigna,
+    # solo las asigna src/fetchers/thematic_fetcher.py.
+    # ------------------------------------------------------------------
+    "tm_cana": {
+        "id": "tm_cana", "name": "Temático: Caña de azúcar", "icon": "wheat",
+        "badge_bg": "bg-lime-500/10 text-lime-400 border-lime-500/30", "dot_color": "#84cc16",
+        "description": "Microbioma del suelo y rizósfera en caña; rastrojo, quema y cosecha",
+        "priority_boost": 1.0, "thematic": True, "keywords": []
+    },
+    "tm_suelo": {
+        "id": "tm_suelo", "name": "Temático: Microbioma del suelo", "icon": "sprout",
+        "badge_bg": "bg-emerald-500/10 text-emerald-300 border-emerald-500/30", "dot_color": "#34d399",
+        "description": "Bacterias y hongos del suelo con 16S/ITS",
+        "priority_boost": 1.0, "thematic": True, "keywords": []
+    },
+    "tm_manejo": {
+        "id": "tm_manejo", "name": "Temático: Manejo del suelo", "icon": "tractor",
+        "badge_bg": "bg-orange-500/10 text-orange-400 border-orange-500/30", "dot_color": "#f97316",
+        "description": "Labranza, residuos y prácticas agrícolas vs. microbioma",
+        "priority_boost": 1.0, "thematic": True, "keywords": []
+    },
+    "tm_temporal": {
+        "id": "tm_temporal", "name": "Temático: Dinámica temporal", "icon": "calendar",
+        "badge_bg": "bg-teal-500/10 text-teal-400 border-teal-500/30", "dot_color": "#14b8a6",
+        "description": "Estacionalidad y variación temporal del microbioma del suelo",
+        "priority_boost": 1.0, "thematic": True, "keywords": []
+    },
+    "tm_acoplamiento": {
+        "id": "tm_acoplamiento", "name": "Temático: Bacterias-hongos", "icon": "git-merge",
+        "badge_bg": "bg-rose-500/10 text-rose-400 border-rose-500/30", "dot_color": "#f43f5e",
+        "description": "Acoplamiento e interacciones inter-dominio (Procrustes, Mantel, redes)",
+        "priority_boost": 1.0, "thematic": True, "keywords": []
+    },
+    "tm_metodos": {
+        "id": "tm_metodos", "name": "Temático: Métodos", "icon": "flask-conical",
+        "badge_bg": "bg-violet-500/10 text-violet-400 border-violet-500/30", "dot_color": "#8b5cf6",
+        "description": "SPIEC-EASI, FUNGuild, ANCOM-BC/LinDA/ALDEx2, turnover vs. nestedness (cualquier ambiente)",
+        "priority_boost": 1.0, "thematic": True, "keywords": []
+    },
+    "tm_subtropical": {
+        "id": "tm_subtropical", "name": "Temático: Subtropicales y arroz", "icon": "sun",
+        "badge_bg": "bg-yellow-500/10 text-yellow-300 border-yellow-500/30", "dot_color": "#facc15",
+        "description": "Suelos subtropicales y arrozales con pipelines de amplicones",
+        "priority_boost": 1.0, "thematic": True, "keywords": []
     }
 }
 
