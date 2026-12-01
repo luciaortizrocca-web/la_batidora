@@ -16,11 +16,11 @@
       ],
       "score": 100.0,
       "why_relevant": "Estructura y dinámica funcional del microbioma en la rizósfera bajo manejo o estrés.",
-      "status": "inbox",
+      "status": "read",
       "tweet_draft": "",
       "metadata_json": "{\"openalex_id\": \"https://openalex.org/W7241626272\"}",
       "created_at": "2026-12-01T15:44:19.072611",
-      "updated_at": "2026-12-01T15:44:19.072611",
+      "updated_at": "2026-12-01T18:25:38.200480",
       "citation_apa": "Chen, Z., Sun, Y., Wu, M., Ding, X., & Mu, Y. (2026). Pumpkin rootstock grafting is associated with rhizosphere microbial community composition and soil functional traits in cucumber under high-dose polystyrene nanoplastic exposure. *Frontiers in Plant Science*. https://doi.org/10.3389/fpls.2026.1997032"
     },
     {
@@ -37,11 +37,11 @@
       "secondary_categories": [],
       "score": 100.0,
       "why_relevant": "Estructura y dinámica funcional del microbioma en la rizósfera bajo manejo o estrés.",
-      "status": "inbox",
+      "status": "read",
       "tweet_draft": "",
       "metadata_json": "{\"openalex_id\": \"https://openalex.org/W7241663771\"}",
       "created_at": "2026-12-01T15:44:19.140203",
-      "updated_at": "2026-12-01T15:44:19.140203",
+      "updated_at": "2026-12-01T18:27:12.162981",
       "citation_apa": "Catry, A., Abrouk, D., Passelergue, A., Serrano-Mendoza, A., & Rey, M. (2026). Integrated plant metabolic and microbiome signatures distinguish phytoprotection mechanisms underpinning single- vs dual-pathosystem soil suppressiveness. *npj Biofilms and Microbiomes*. https://doi.org/10.1038/s41522-026-01195-1"
     },
     {
@@ -58,11 +58,11 @@
       "secondary_categories": [],
       "score": 100.0,
       "why_relevant": "Evidencia clave sobre comunidades desnitrificantes y emisiones de N2O en suelos.",
-      "status": "inbox",
+      "status": "read",
       "tweet_draft": "",
       "metadata_json": "{\"openalex_id\": \"https://openalex.org/W7240245849\"}",
       "created_at": "2026-12-01T15:44:19.084179",
-      "updated_at": "2026-12-01T15:44:19.084179",
+      "updated_at": "2026-12-01T18:27:15.224540",
       "citation_apa": "Zhang, Y., Yang, T., Nie, L., Zhang, Y., & Huang, P. (2026). Microplastic polymer hazard is associated with soil microbial community structure and functionality. *Communications Earth & Environment*. https://doi.org/10.1038/s43247-026-04237-w"
     },
     {
@@ -126,11 +126,11 @@
       ],
       "score": 100.0,
       "why_relevant": "Nueva herramienta bioinformática de código abierto de alto rendimiento computacional.",
-      "status": "inbox",
+      "status": "read",
       "tweet_draft": "",
       "metadata_json": "{\"server\": \"biorxiv\", \"category\": \"bioinformatics\", \"version\": \"1\"}",
       "created_at": "2026-12-01T15:44:19.355122",
-      "updated_at": "2026-12-01T15:44:19.355122",
+      "updated_at": "2026-12-01T18:25:43.680036",
       "citation_apa": "Li, Z., WANG, J., Wang, C., Ding, & et al. (2026). MicroBioAgent: an AI agent for automated microbiome analysis. *bioRxiv (Bioinformatics)*. https://doi.org/10.64898/2026.11.17.767465"
     },
     {
@@ -147,11 +147,11 @@
       "secondary_categories": [],
       "score": 100.0,
       "why_relevant": "Evaluación de sesgos de primers y optimización de flujos 16S/ITS.",
-      "status": "inbox",
+      "status": "read",
       "tweet_draft": "",
       "metadata_json": "{\"server\": \"biorxiv\", \"category\": \"bioinformatics\", \"version\": \"1\"}",
       "created_at": "2026-12-01T15:44:19.359459",
-      "updated_at": "2026-12-01T15:44:19.359459",
+      "updated_at": "2026-12-01T18:25:49.396101",
       "citation_apa": "Christensen, N., R., Gilliland, M., Young, J., Manning-Neal, & et al. (2026). RADSuite: Improving Species-Level Identification in Microbiome Research. *bioRxiv (Bioinformatics)*. https://doi.org/10.64898/2026.11.18.767742"
     },
     {
@@ -309,11 +309,11 @@
       ],
       "score": 96.8,
       "why_relevant": "Dinámica comunitaria y ciclos biogeoquímicos en suelos y pastizales.",
-      "status": "inbox",
+      "status": "read",
       "tweet_draft": "",
       "metadata_json": "{\"openalex_id\": \"https://openalex.org/W7241606755\"}",
       "created_at": "2026-12-01T15:44:19.150399",
-      "updated_at": "2026-12-01T15:44:19.150399",
+      "updated_at": "2026-12-01T18:27:20.498483",
       "citation_apa": "Zou, Y., Gong, M., Lei, Y., Wang, X., & Ma, H. (2026). Plant and Microbial Communities and Ecosystem Attributes Along a Soil Environmental Gradient in an Inland Saline Wetland. *Ecology and Evolution*. https://doi.org/10.1002/ece3.74851"
     },
     {
@@ -5725,11 +5725,11 @@
       "secondary_categories": [],
       "score": 82.4,
       "why_relevant": "Mejoras metodológicas para inferencia de ASVs con DADA2 o QIIME 2.",
-      "status": "inbox",
+      "status": "read",
       "tweet_draft": "",
       "metadata_json": "{\"openalex_id\": \"https://openalex.org/W7240222587\"}",
       "created_at": "2026-12-01T15:44:19.188925",
-      "updated_at": "2026-12-01T15:44:19.188925",
+      "updated_at": "2026-12-01T18:25:53.451980",
       "citation_apa": "Bioinformatics, H. (2026). Ferment: microbial analysis workflows and methods. *Zenodo (CERN European Organization for Nuclear Research)*. https://doi.org/10.5281/zenodo.24574938"
     },
     {
@@ -7159,11 +7159,11 @@
       ],
       "score": 79.2,
       "why_relevant": "Novedades metodológicas y analíticas en secuenciación por metabarcoding (16S/ITS).",
-      "status": "inbox",
+      "status": "read",
       "tweet_draft": "",
       "metadata_json": "{\"openalex_id\": \"https://openalex.org/W7240268730\"}",
       "created_at": "2026-12-01T15:44:19.158216",
-      "updated_at": "2026-12-01T15:44:19.158216",
+      "updated_at": "2026-12-01T18:25:57.332058",
       "citation_apa": "Ayriss, N., Hoffbeck, C., West, A. G., Digby, A., & Team, K. R. (2026). Metagenome‐Based Characterisation of Tyzzerella, a Prevalent Bacterium in the Gut of the Critically Endangered Kākāpō. *New Zealand Journal of Zoology*. https://doi.org/10.1002/njz2.70078"
     },
     {
@@ -11159,11 +11159,11 @@
       ],
       "score": 70.8,
       "why_relevant": "Evidencia clave sobre comunidades desnitrificantes y emisiones de N2O en suelos.",
-      "status": "inbox",
+      "status": "read",
       "tweet_draft": "",
       "metadata_json": "{\"openalex_id\": \"https://openalex.org/W7149372341\"}",
       "created_at": "2026-12-01T15:44:19.076618",
-      "updated_at": "2026-12-01T15:44:19.076618",
+      "updated_at": "2026-12-01T18:26:03.421960",
       "citation_apa": "Peng, J., Sun, Y., Zhang, H., & Hu, X. (2026). Spatiotemporal Dynamics of the Suaeda salsa Rhizosphere-Endophyte Microbiota and Driving Forces for N-P Cycling. *Research Square*. https://doi.org/10.21203/rs.3.rs-11055057/v1"
     },
     {
@@ -12467,11 +12467,11 @@
       "secondary_categories": [],
       "score": 68.7,
       "why_relevant": "Novedades metodológicas y analíticas en secuenciación por metabarcoding (16S/ITS).",
-      "status": "inbox",
+      "status": "read",
       "tweet_draft": "",
       "metadata_json": "{\"openalex_id\": \"https://openalex.org/W7241571696\"}",
       "created_at": "2026-12-01T15:44:19.068207",
-      "updated_at": "2026-12-01T15:44:19.068207",
+      "updated_at": "2026-12-01T18:26:08.889830",
       "citation_apa": "Payel, A., Dutta, S., Soumen, P., Das, S., & Barman, A. R. (2026). Microbiome in inner plant environment: Diversity and application in plant growth promotion and stress management. *Plant Science Today*. https://doi.org/10.14719/pst.12204"
     },
     {
@@ -13962,11 +13962,11 @@
       "secondary_categories": [],
       "score": 65.5,
       "why_relevant": "Mejoras metodológicas para inferencia de ASVs con DADA2 o QIIME 2.",
-      "status": "inbox",
+      "status": "read",
       "tweet_draft": "",
       "metadata_json": "{\"openalex_id\": \"https://openalex.org/W7140309036\"}",
       "created_at": "2026-12-01T15:44:19.136712",
-      "updated_at": "2026-12-01T15:44:19.136712",
+      "updated_at": "2026-12-01T18:26:14.707611",
       "citation_apa": "Sevatdal, S. G., Sønstebø, J. H., Krabberød, A. K., & Støren, M. S. (2026). From field to sequencer: methodological impacts of sampling, ethanol storage, and DNA extraction on equine fecal microbiota (16S amplicon sequencing). *BMC Microbiology*. https://doi.org/10.1186/s12866-026-05809-8"
     },
     {
@@ -14682,11 +14682,11 @@
       "secondary_categories": [],
       "score": 62.2,
       "why_relevant": "Novedades metodológicas y analíticas en secuenciación por metabarcoding (16S/ITS).",
-      "status": "inbox",
+      "status": "read",
       "tweet_draft": "",
       "metadata_json": "{\"openalex_id\": \"https://openalex.org/W7240532415\"}",
       "created_at": "2026-12-01T15:44:19.205830",
-      "updated_at": "2026-12-01T15:44:19.205830",
+      "updated_at": "2026-12-01T18:26:31.811074",
       "citation_apa": "Mamiňák, K., Kovář, D., Prášilová, A., Janoušková, K., & Holý, R. (2026). Sinonasal microbiome restructuring in chronic rhinosinusitis with nasal polyps without prior corticosteroid and antibiotics exposure. *European Archives of Oto-Rhino-Laryngology*. https://doi.org/10.1007/s00405-026-10856-y"
     },
     {
@@ -15155,11 +15155,11 @@
       "secondary_categories": [],
       "score": 53.3,
       "why_relevant": "Novedades metodológicas y analíticas en secuenciación por metabarcoding (16S/ITS).",
-      "status": "inbox",
+      "status": "read",
       "tweet_draft": "",
       "metadata_json": "{\"openalex_id\": \"https://openalex.org/W7240073130\"}",
       "created_at": "2026-12-01T15:44:19.116496",
-      "updated_at": "2026-12-01T15:44:19.116496",
+      "updated_at": "2026-12-01T18:26:49.788921",
       "citation_apa": "Shulga, N. A., Simakova, U., Lisun, V., Dara, O. M., & Natalia, C. (2026). Microbe-mineral interactions drive the geochemical and microbial divergence of fast-growing ferromanganese nodules in the Baltic Sea. *Frontiers in Marine Science*. https://doi.org/10.3389/fmars.2026.2011555"
     },
     {
@@ -18330,8 +18330,8 @@
   ],
   "stats": {
     "total": 848,
-    "inbox": 730,
-    "read": 111,
+    "inbox": 717,
+    "read": 124,
     "tweeted": 0,
     "starred": 2,
     "dismissed": 5,
